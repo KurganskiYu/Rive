@@ -231,6 +231,9 @@ def layout_option_js(ctx, scale=1.0):
         return ""
     return f'layout: new rive.Layout({{ fit: rive.Fit.Layout, layoutScaleFactor: {scale:.6g} }}),'
 
+def gpu_option_js(row):
+    return " enableGPUCanvas: true," if row.get("gpu") else ""
+
 def resize_call_js(var_name, canvas_id, ctx, scale=1.0):
     if not is_layout(ctx):
         return f'{var_name}.resizeDrawingSurfaceToCanvas();'
@@ -516,7 +519,7 @@ def generate_rive_config(idx, row):
 const r{idx} = new rive.Rive({{
   src: "{src}",
   canvas: document.getElementById("{canvas_id}"),
-  autoplay: true, autoBind: true,{artboard_line}{state_machine_line}
+  autoplay: true, autoBind: true,{artboard_line}{state_machine_line}{gpu_option_js(row)}
   onLoad: () => {{
     r{idx}.resizeDrawingSurfaceToCanvas();
   }},
@@ -742,7 +745,7 @@ def generate_rive_js_block(var_name, canvas_id, src, artboard, state_machine, tr
 const {var_name} = new rive.Rive({{
     src: "{src}",
     canvas: document.getElementById("{canvas_id}"),
-    autoplay: true, autoBind: true,{artboard_line}{state_machine_line}
+    autoplay: true, autoBind: true,{artboard_line}{state_machine_line}{gpu_option_js(row)}
     {layout_option_js(row, layout_scale)}
 {asset_loader}
     onLoad: () => {{
@@ -984,7 +987,7 @@ def generate_animation_js(row, main_rive, preview_ctx):
 const mainRive = new rive.Rive({{
   src: "{main_rive}",
   canvas: document.getElementById("main_canvas"),
-  autoplay: true,autoBind: true,{f' artboard: "{row["artboard"]}",' if row.get("artboard") else ""}{f' stateMachines: "{row["state_machine"]}",' if row.get("state_machine") else ""}
+  autoplay: true,autoBind: true,{f' artboard: "{row["artboard"]}",' if row.get("artboard") else ""}{f' stateMachines: "{row["state_machine"]}",' if row.get("state_machine") else ""}{gpu_option_js(row)}
   {layout_option_js(row)}
 {asset_loader}
   onLoad: () => {{
@@ -1060,7 +1063,7 @@ def generate_preview_animation_js(row, preview_ctx):
 const previewRive = new rive.Rive({{
   src: "{preview_ctx["src"]}",
   canvas: document.getElementById("preview_canvas"),
-  autoplay: true, autoBind: true,{artboard_prop}{f' stateMachines: "{row["state_machine"]}",' if row.get("state_machine") else ""}
+  autoplay: true, autoBind: true,{artboard_prop}{f' stateMachines: "{row["state_machine"]}",' if row.get("state_machine") else ""}{gpu_option_js(row)}
   {layout_option_js(preview_ctx)}
 {asset_loader}
   onLoad: () => {{

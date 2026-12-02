@@ -135,4 +135,4 @@ src,size,preview,params...
 91_cybermondayhand_v4,393x206,393x206,
 91_cybermondayhand_b_v3,457x687,457x687,
 92_softbodyblobs_v1,500x500,,v_num:size1(300:10-400),v_num:size2(200:10-400),v_num:size3(150:10-400),v_num:size4(260:10-400)
-93_heatmap_v2,393x520,,
+93_heatmap_v2,393x520,,gpu

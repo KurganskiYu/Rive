@@ -64,6 +64,16 @@ class CatalogTests(unittest.TestCase):
         self.assertEqual(snapshot["entries"][0]["fields"][-3:], ["future:value", "malformed", ""])
         self.assertEqual(len(snapshot["diagnostics"]), 2)
 
+    def test_gpu_flag_is_not_a_control_or_warning(self):
+        self.write_rows([["01_demo_v1", "80x80", "", " gpu ", "txt:Name", "malformed"]])
+        output = io.StringIO()
+        with contextlib.redirect_stdout(output):
+            row = core.load_csv_rows(self.table)[0]
+        self.assertTrue(row["gpu"])
+        self.assertEqual(row["inputs"], ["txt:Name"])
+        self.assertEqual(output.getvalue(), "Warning: ignoring malformed token 'malformed' for 01_demo_v1\n")
+        self.assertEqual(len(read_catalog(self.root)["diagnostics"]), 1)
+
     def test_loading_does_not_write_names_or_tables(self):
         self.write_rows([["01_demo_v1", "80x80", ""]])
         before = self.table.read_bytes()
@@ -242,6 +252,39 @@ class CustomCatalogTests(unittest.TestCase):
     def generate(self):
         with contextlib.redirect_stdout(io.StringIO()):
             generator.main()
+
+    def test_gpu_flag_applies_to_catalog_and_detail_instances(self):
+        self.write_catalog(
+            [
+                ["01_plain_v1", "80x80", ""],
+                ["02_gpu_v1", "80x80", "100x100", "gpu", "txt:Name"],
+                ["03_layout_v1", "80xlayout", "100x100", "gpu"],
+            ],
+            [["01_plain", "", ""], ["02_gpu", "", ""], ["03_layout", "", ""]],
+        )
+        (self.root / "riv" / "02_gpu_v1_preview.riv").write_bytes(b"fixture")
+        self.sets.write_text("client,01,02,03\n", encoding="utf-8")
+        self.generate()
+
+        for path in (self.root / "index.html", self.root / "client" / "index.html"):
+            catalog = path.read_text(encoding="utf-8")
+            gpu_block = catalog.split('riv/02_gpu_v1.riv"', 1)[1].split("onLoad:", 1)[0]
+            plain_block = catalog.split('riv/01_plain_v1.riv"', 1)[1].split("onLoad:", 1)[0]
+            self.assertIn("enableGPUCanvas: true,", gpu_block)
+            self.assertNotIn("enableGPUCanvas", plain_block)
+            self.assertNotIn("enableGPUCanvas", catalog.split("const bgRive", 1)[1].split("onLoad:", 1)[0])
+
+        for directory in ("pages", "client"):
+            gpu_page = (self.root / directory / "02_gpu_v1.html").read_text(encoding="utf-8")
+            plain_page = (self.root / directory / "01_plain_v1.html").read_text(encoding="utf-8")
+            self.assertIn('src: "../riv/02_gpu_v1_preview.riv"', gpu_page)
+            self.assertEqual(gpu_page.count("enableGPUCanvas: true,"), 2)
+            self.assertNotIn("Input: gpu", gpu_page)
+            self.assertNotIn("enableGPUCanvas", plain_page)
+            layout_page = (self.root / directory / "03_layout_v1.html").read_text(encoding="utf-8")
+            self.assertEqual(layout_page.count('src: "../riv/03_layout_v1.riv"'), 2)
+            self.assertEqual(layout_page.count("enableGPUCanvas: true,"), 2)
+            self.assertIn("layout: new rive.Layout(", layout_page)
 
     def test_custom_content_uses_variants_without_changing_links_or_labels(self):
         self.write_catalog(

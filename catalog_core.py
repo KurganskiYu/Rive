@@ -48,6 +48,7 @@ def strip_quotes(value):
 
 
 def parse_csv_row(values: list[str], warn: Callable[[str], None] = print):
+    """Parse a catalog row; the standalone `gpu` parameter enables GPU Canvas."""
     source = values[0].strip() if len(values) > 0 else ""
     row = {
         "src": source[1:] if source.startswith("-") else source,
@@ -62,6 +63,9 @@ def parse_csv_row(values: list[str], warn: Callable[[str], None] = print):
     for raw_token in values[3:]:
         token = raw_token.strip()
         if not token:
+            continue
+        if token == "gpu":
+            row["gpu"] = True
             continue
         key, sep, rest = token.partition(":")
         if not sep:
