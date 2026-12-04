@@ -134,7 +134,7 @@ src,size,preview,params...
 90_watchfloat_v2,375x812,375x812,
 91_cybermondayhand_v4,393x206,393x206,
 91_cybermondayhand_b_v3,457x687,457x687,
-92_softbodyblobs_v4,500x500,,v_num:size1(300:10-400),v_num:size2(200:10-400),v_num:size3(150:10-400),v_num:size4(260:10-400),font:"NovemberLC-Regular.otf"
+92_softbodyblobs_v5,500x500,,v_num:size1(300:10-400),v_num:size2(200:10-400),v_num:size3(150:10-400),v_num:size4(260:10-400),font:"NovemberLC-Regular.otf"
 93_heatmap_v2,393x520,,gpu
 94_blackgradient_v1,393x852,393x852,
 95_textcards_v2,393x520,393x520,v_num:hoursNum(256:2-400),enum:mode(Moving:Moving|Stress|Recovery|Sleep)
