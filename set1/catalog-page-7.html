@@ -114,10 +114,10 @@
           <li><a href="04_New_v2.html">04 New</a></li>
           <li><a href="04_EyeNew_v6.html">04 Eye New</a></li>
           <li><a href="52_tagvessels_v3.html">52 Tag Vessels</a></li>
-          <li><a href="52_tagclouds_v4.html">52 Tag Clouds</a></li>
-          <li><a href="52_tagsnumber_v3.html">52 Tags Number</a></li>
-          <li><a href="52_tagliquid_v3.html">52 Tag Liquid</a></li>
-          <li><a href="52_tagfire_v4.html">52 Tag Fire</a></li>
+          <li><a href="52_tagclouds_v5.html">52 Tag Clouds</a></li>
+          <li><a href="52_tagsnumber_v4.html">52 Tags Number</a></li>
+          <li><a href="52_tagliquid_v4.html">52 Tag Liquid</a></li>
+          <li><a href="52_tagfire_v5.html">52 Tag Fire</a></li>
           <li><a href="45_activityring_v6.html">45 Activity Ring</a></li>
           <li><a href="41_fatgraph_v3.html">41 Fat Graph</a></li>
           <li><a href="39_godraycomment_v6.html">39 God Ray Comment</a></li>
@@ -138,7 +138,7 @@
           <li><a href="18_SleepWavesNew_v5.html">18 Sleep Waves New</a></li>
           <li><a href="16_dragoncateyes_v3.html">16 Dragon Cat Eyes</a></li>
           <li><a href="16_DragonCat_v3.html">16 Dragon Cat</a></li>
-          <li><a href="14_BatteryWidget_v6.html">14 Battery Widget</a></li>
+          <li><a href="14_BatteryWidget_v8.html">14 Battery Widget</a></li>
           <li><a href="11_HeaderTextAnim_v5.html">11 Header Text Animation</a></li>
           <li><a href="11_TextAnim_v5.html">11 Text Animation</a></li>
           <li><a href="12_flowerparticles_v4.html">12 Flower Particles</a></li>
@@ -155,7 +155,7 @@
           <li><a href="08_Particles_v2.html">08 Particles</a></li>
           <li><a href="08_Welcome_v3.html">08 Welcome</a></li>
           <li><a href="08_Recovery_v4.html">08 Recovery</a></li>
-          <li><a href="08_ActivityRecovery_v5.html">08 Activity Recovery</a></li>
+          <li><a href="08_ActivityRecovery_v6.html">08 Activity Recovery</a></li>
           <li><a href="08_OnboardingStrings_v4.html">08 Onboarding Strings</a></li>
           <li><a href="08_ExerciseBubbles_v4.html">08 Exercise Bubbles</a></li>
           <li><a href="08_SleepLines_v5.html">08 Sleep Lines</a></li>
@@ -210,8 +210,17 @@
           
       <div style="display: flex; flex-direction: column; align-items: stretch;">
         <div class="custom-heading">
-          <div><a class="custom-name" href="08_ActivityRecovery_v5.html">08 Activity Recovery</a></div>
+          <div><a class="custom-name" href="08_ActivityRecovery_v6.html">08 Activity Recovery</a></div>
           
+        </div>
+        
+        <div class="controls-column" style="display:flex;flex-direction:column;align-items:flex-end;margin-top:8px;">
+            
+        <div style="display:flex;align-items:center;gap:4px;">
+            <label for="btn2_input0">NovemberLC-Bold:</label>
+            <input type="text" id="btn2_input0" placeholder="font.otf" value="NovemberLC-Bold.otf" style="width:90px;" />
+        </div>
+        
         </div>
         
       </div>
@@ -337,10 +346,35 @@ const r1 = new rive.Rive({
 });
 
 const r2 = new rive.Rive({
-    src: "../riv/08_ActivityRecovery_v5.riv",
+    src: "../riv/08_ActivityRecovery_v6.riv",
     canvas: document.getElementById("canvas2"),
     autoplay: true, autoBind: true,artboard: "activity", stateMachines: "State Machine 1",
     
+    assetLoader: (asset) => {
+      const fontFields = {"NovemberLC-Bold": "btn2_input0"};
+      if (asset.isFont && fontFields[asset.name]) {
+        const field = document.getElementById(fontFields[asset.name]);
+        const loadFont = (file) => {
+          const name = (file || "").trim();
+          if (!name) return;
+          fetch("../fonts/" + name)
+            .then(response => {
+              if (!response.ok) throw new Error("HTTP " + response.status);
+              return response.arrayBuffer();
+            })
+            .then(bytes => rive.decodeFont(new Uint8Array(bytes)))
+            .then(font => {
+              asset.setFont(font);
+              font.unref();
+            })
+            .catch(error => console.error("Failed to load Rive font asset:", name, error));
+        };
+        loadFont(field && field.value);
+        if (field) field.addEventListener("change", () => loadFont(field.value));
+        return true;
+      }
+      return false;
+    },
 
     onLoad: () => {
         r2.resizeDrawingSurfaceToCanvas();

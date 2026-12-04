@@ -25,7 +25,7 @@ src,size,preview,params...
 08_SleepLines_v5,375x812,,trigger:"Trigger 1"
 08_ExerciseBubbles_v4,500x812,,trigger:"Trigger 1"
 08_OnboardingStrings_v4,375x812,,
-08_ActivityRecovery_v5,375x812,,artboard:"activity",note:"activity; activityEsp; recovery; recoveryEsp artboards for localizations"
+08_ActivityRecovery_v6,375x812,,artboard:"activity",note:"activity; activityEsp; recovery; recoveryEsp artboards for localizations",font:"NovemberLC-Bold.otf"
 08_Recovery_v4,375x812,,
 08_Welcome_v3,375x812,,trigger:"Trigger 1"
 08_Particles_v2,375x812,,
@@ -42,12 +42,12 @@ src,size,preview,params...
 12_flowerparticles_v4,300x300,,col:color1,col:color2,col:color3,col:color4,col:color5,col:color6
 11_TextAnim_v5,393x100,,trigger:"Trigger 1",txt:Text("Your Heart Rate Wave shows how last nights heart rate compares to your restful nights. We also track if you met your sleep need how long you were awake and how consistent your sleep schedule is.")
 11_HeaderTextAnim_v5,393x393,375x720,trigger:"Trigger 1",txt:Text("Yesterdays workout demands met — your solid sleep gave you that boost.")
-14_BatteryWidget_v6,196x187,,trigger:"Trigger 1",v_num:BatteryPercentFrom(10:1-100),v_num:BatteryPercentTo(80:1-100)
-13_BatteryReport_v16,346x336,,trigger:"Trigger 1",txt:CurrentTime("19:04"),txt:CurrentPercent("27%"),v_bol:12h,v_num:CurrentPosition(79.4:0-100),v_num:NightPosition(34.7:0-100),list:BarList[num:BarHeight]
+14_BatteryWidget_v8,196x187,,trigger:"Trigger 1",v_num:BatteryPercentFrom(10:1-100),v_num:BatteryPercentTo(80:1-100)
+13_BatteryReport_v19,346x336,,trigger:"Trigger 1",txt:CurrentTime("19:04"),txt:CurrentPercent("27%"),v_bol:12h,v_num:CurrentPosition(79.4:0-100),v_num:NightPosition(34.7:0-100),list:BarList[num:BarHeight],font:"NovemberLC-Regular.otf",font:"NovemberLC-Bold.otf"
 15_liquidanimation_v2,375x396,,trigger:"Trigger 1"
 16_DragonCat_v3,500x500,,
 16_dragoncateyes_v3,100x70,,trigger:"Trigger 1"
-17_LaborEffect_v5,375x812,,trigger:"Trigger 1",note:"mainEsp artboard for localization"
+17_LaborEffect_v6,375x812,,trigger:"Trigger 1",note:"mainEsp artboard for localization",font:"NovemberLC-Bold.otf"
 18_SleepWavesNew_v5,375x812,,trigger:"Trigger 1"
 19_keyhole_v7,393x852,,trigger:"Trigger 1",img:MagicImage(MagicRiver.png)
 20_StressImpact_v3,375x812,,trigger:"Trigger 1"
@@ -81,15 +81,15 @@ src,size,preview,params...
 45_activityring_v6,393x620,,trigger:"start",v_num:goal(35:5-100),v_num:activeMinutes(66:5-90),v_num:size2mult(1.0:0.3-1.0)
 46_dictationbutton_v7,393x286,,v_bol:pressed
 47_activitytags_v3,393x388,,note:"Scripting"
-48_stressbatterygraph_v11,393x852,,v_num:stressStart(15:0-100),v_num:stressNow(55:0-100),v_num:bar1(97:0-100),v_num:bar5(65:0-100),txt:duration("120 min"),txt:timeBefore("9:00am")
-49_experimentprogressbar_v4,393x80,,v_num:percent(52:0-100),txt:time("23:15"),txt:timeLeft("1 h 27 min left"),txt:text("Experiment ongoing ")
+48_stressbatterygraph_v12,393x852,,v_num:stressStart(15:0-100),v_num:stressNow(55:0-100),v_num:bar1(97:0-100),v_num:bar5(65:0-100),txt:duration("120 min"),txt:timeBefore("9:00am"),font:"NovemberLC-Regular.otf",font:"NovemberLC-Bold.otf"
+49_experimentprogressbar_v5,393x80,,v_num:percent(52:0-100),txt:time("23:15"),txt:timeLeft("1 h 27 min left"),txt:text("Experiment ongoing "),font:"NovemberLC-Regular.otf",font:"NovemberLC-Bold.otf"
 50_energy_liquid_v3,393x450,,artboard:energy,v_num:PercentFrom(5:0-100),v_num:PercentTo(100:0-100)
 50_stress_liquid_v3,393x450,,artboard:stress,v_num:PercentFrom(5:0-100),v_num:PercentTo(100:0-100)
 51_glints_v3,256x256,256x256,note:"Scripting"
-52_tagfire_v4,393x300,393x596,txt:tag("[tag_name]"),note:"Scripting"
-52_tagliquid_v3,393x300,393x596,txt:tag("[tag_name]"),note:"Scripting"
-52_tagsnumber_v3,393x300,393x596,v_num:tagsNumber(300:10-300),note:"Scripting"
-52_tagclouds_v4,393x300,393x596,txt:tag("[tag_name]")
+52_tagfire_v5,393x300,,txt:tag("[tag_name]"),note:"Scripting",font:"NovemberLC-Bold.otf"
+52_tagliquid_v4,393x300,,txt:tag("[tag_name]"),note:"Scripting",font:"NovemberLC-Bold.otf"
+52_tagsnumber_v4,393x300,,v_num:tagsNumber(300:10-300),note:"Scripting",font:"NovemberLC-Regular.otf",font:"NovemberLC-Heavy.otf"
+52_tagclouds_v5,393x300,,txt:tag("[tag_name]"),font:"NovemberLC-Bold.otf"
 52_tagvessels_v3,393x300,393x596,note:"Scripting"
 53_insightcardclock_v4,393x300,393x596,v_num:hours(4:0-12),v_num:minutes(45:0-59),v_num:blueHourStart(4:0-12),v_num:blueHourEnd(8:0-12),v_num:redHourStart(0:0-12),v_num:redHourEnd(4:0-12),note:"Scripting"
 54_compass31_v4,393x393,393x480,v_num:colorNum(3:1-6),v_num:state(65:0-100),note:"Scripting"
@@ -115,11 +115,11 @@ src,size,preview,params...
 75_awakesclock_v3,393x300,393x524,,v_num:hours(4:0-12),v_num:minutes(0:0-59),v_num:state(1:1-3)
 76_allowaccess_v4,375x328,375x812,v_bol:secondScreen(True),enum:language(EN:EN|ES|RU)
 77_migrainechart_v7,393x150,393x353,v_bol:jumps(False),txt:row1("1 1 2 1 2 1 1"),txt:row2("2 1 0 0 1 2 1"),txt:row3("1 2 1 1 2 2 1"),txt:rowName1("Stress Impact"),note:"+'dates' and 'days' parameters in CSV format | row#pressed triggers for each row tap"
-77_migrainechartmini_v1,393x150,393x150,v_num:state1(2:0-2),v_num:state2(2:0-2),v_num:state3(1:0-2),txt:name1("Stress Impact"),txt:name2("Active Time"),txt:name3("Sleep Score")
-77_chartmatrix_v8,393xlayout,393xlayout,v_bol:jumps(False),v_num:rowHeight(40:30-50),v_num:tapIndex(0:0-9),note:"+'dates' and 'days' parameters in CSV format"
+77_migrainechartmini_v2,393x150,393x150,v_num:state1(2:0-2),v_num:state2(2:0-2),v_num:state3(1:0-2),txt:name1("Stress Impact"),txt:name2("Active Time"),txt:name3("Sleep Score"),font:"NovemberLC-Regular.otf"
+77_chartmatrix_v9,393xlayout,393xlayout,v_bol:jumps(False),v_num:rowHeight(40:30-50),v_num:tapIndex(0:0-9),note:"+'dates' and 'days' parameters in CSV format",font:"NovemberLC-Regular.otf"
 78_cardpocket_v10,393x530,393x530,trigger:"start",font:"NovemberLC-Regular.otf",font:"NovemberLC-Heavy.otf",txt:text1("Make sense of your days. together"),txt:text2("You’ve started tracking your crashes. Care helps you look at what was happening around them over time. with guidance from medical experts and people who understand what crashes feel like.")
 79_buttonhand_v15,393x226,,trigger:"start",v_bol:background(False),v_bol:pressed(False),txt:buttonText("Explore patterns in Welltory Care"),font:"NovemberLC-Bold.otf",note:"'press' trigger"
-77_migrainelog_v3,393x100,393x206,v_bol:tenScale(True),txt:row1("0 99 5 99 99 10 7"),txt:rowName1("Episode logged"),note:"+'dates' and 'days' parameters in CSV format",note:"trigger# for each day tap"
+77_migrainelog_v4,393x100,393x206,v_bol:tenScale(True),txt:row1("0 99 5 99 99 10 7"),txt:rowName1("Episode logged"),note:"+'dates' and 'days' parameters in CSV format",note:"trigger# for each day tap",font:"NovemberLC-Regular.otf",font:"NovemberLC-Bold.otf"
 80_heartzones_v1,393x300,393x524,trigger:"start",v_num:which(1:1-5)
 81_rainbowbird_v2,393x300,393x524,
 82_carecorner_v3,393x300,393x520, 
