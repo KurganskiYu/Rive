@@ -517,5 +517,99 @@ class CustomCatalogTests(unittest.TestCase):
         self.assertEqual(detail.read_text(encoding="utf-8"), "Manually written page.")
 
 
+class SyncOldPagesTests(unittest.TestCase):
+    def setUp(self):
+        temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(temporary.cleanup)
+        self.root = Path(temporary.name)
+        self.pages = self.root / "pages"
+        self.archive = self.root / "pages_old"
+        self.pages.mkdir()
+        self.table = self.root / "_anim_list.csv"
+        self.table.write_text(
+            "src,size,preview,params...\n"
+            "demo_v10,80x80,,artboard:One\n"
+            "demo_v10,80x80,,artboard:Two\n"
+            "-hidden_v2.riv,80x80,\n",
+            encoding="utf-8",
+        )
+        self.patches = (
+            patch.object(sync_files, "PAGES_DIR", self.pages),
+            patch.object(sync_files, "OLD_PAGES_DIR", self.archive),
+        )
+        for item in self.patches:
+            item.start()
+            self.addCleanup(item.stop)
+
+    def page(self, name):
+        path = self.pages / name
+        path.write_text(name, encoding="utf-8")
+        return path
+
+    def test_archives_only_inactive_versioned_animation_pages(self):
+        old = [self.page(name) for name in (
+            "demo_v9.html", "demo_v9--One.html", "removed_v1.html",
+        )]
+        kept = [self.page(name) for name in (
+            "demo_v10.html", "demo_v10--One.html", "demo_v10--Two.html",
+            "hidden_v2.html", "page1.html", "demo_v9_test.html", "notes.html",
+        )]
+        link = self.pages / "linked_v1.html"
+        link.symlink_to(kept[0])
+
+        sync_files.archive_old_pages(sync_files.active_sources(self.table))
+
+        for page in old:
+            self.assertFalse(page.exists())
+            self.assertEqual((self.archive / page.name).read_text(), page.name)
+        for page in kept:
+            self.assertTrue(page.exists())
+        self.assertTrue(link.is_symlink())
+
+    def test_collision_stops_before_moving_any_pages(self):
+        first = self.page("demo_v1.html")
+        second = self.page("demo_v2.html")
+        self.archive.mkdir()
+        destination = self.archive / second.name
+        destination.write_text("existing", encoding="utf-8")
+
+        with self.assertRaises(FileExistsError):
+            sync_files.archive_old_pages({"demo_v10"})
+
+        self.assertTrue(first.exists())
+        self.assertTrue(second.exists())
+        self.assertEqual(destination.read_text(), "existing")
+
+    def test_empty_catalog_stops_before_moving_pages(self):
+        old = self.page("demo_v1.html")
+        with self.assertRaisesRegex(ValueError, "empty animation catalog"):
+            sync_files.archive_old_pages(set())
+        self.assertTrue(old.exists())
+        self.assertFalse(self.archive.exists())
+
+    def test_main_archives_pages_before_syncing_project(self):
+        old_page = self.page("demo_v1.html")
+        riv_dir = self.root / "riv"
+        old_riv_dir = self.root / "riv_old"
+        project = self.root / "project"
+        riv_dir.mkdir()
+        project.mkdir()
+        old_riv = riv_dir / "demo_v1.riv"
+        old_riv.write_bytes(b"old")
+        (riv_dir / "demo_v10.riv").write_bytes(b"active")
+        with (
+            patch.object(sync_files, "CSV_FILE", self.table),
+            patch.object(sync_files, "RIV_DIR", riv_dir),
+            patch.object(sync_files, "OLD_DIR", old_riv_dir),
+            patch.object(sync_files, "PROJECT_DIR", project),
+            contextlib.redirect_stdout(io.StringIO()),
+        ):
+            sync_files.main()
+        self.assertFalse(old_page.exists())
+        self.assertTrue((self.archive / old_page.name).exists())
+        self.assertTrue((old_riv_dir / old_riv.name).exists())
+        self.assertEqual((project / "riv" / "demo_v10.riv").read_bytes(), b"active")
+
+
 if __name__ == "__main__":
     unittest.main()
