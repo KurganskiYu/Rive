@@ -105,7 +105,7 @@
       <details open>
         <summary>Animations</summary>
         <ul>
-          <li><a href="pages/95_textcards_v4.html">95 textcards</a></li>
+          <li><a href="pages/95_textcards_v6.html">95 textcards</a></li>
           <li><a href="pages/94_blackgradient_v1.html">94 blackgradient</a></li>
           <li><a href="pages/93_heatmap_v2.html">93 heatmap</a></li>
           <li><a href="pages/92_softbodyblobs_v5.html">92 softbodyblobs</a></li>
@@ -245,8 +245,8 @@
           
       <div style="display: flex; flex-direction: column; align-items: stretch;">
         <div style="display: flex; align-items: center; width: 100%;">
-          <div style="white-space: nowrap;"><a href="pages/95_textcards_v4.html" style="color: #888888;">95 textcards</a><span class="riv-file-size">&nbsp&nbsp;56 KB</span></div>
-          
+          <div style="white-space: nowrap;"><a href="pages/95_textcards_v6.html" style="color: #888888;">95 textcards</a><span class="riv-file-size">&nbsp&nbsp;57 KB</span></div>
+          <button id="btn0" class="rive-btn" style="margin-left:auto;">Trigger</button>
         </div>
         
         <div class="controls-column" style="display:flex;flex-direction:column;align-items:flex-end;margin-top:8px;">
@@ -445,7 +445,7 @@
 <script>
 
 const r0 = new rive.Rive({
-    src: "riv/95_textcards_v4.riv",
+    src: "riv/95_textcards_v6.riv",
     canvas: document.getElementById("canvas0"),
     autoplay: true, autoBind: true,artboard: "main", stateMachines: "State Machine 1",
     
@@ -533,6 +533,23 @@ const r0 = new rive.Rive({
       });
     }
   },
+});
+document.getElementById("btn0").addEventListener("click", () => {
+    const currentVmi = r0.viewModelInstance;
+    if (currentVmi) {
+        const vmTrigger = currentVmi.trigger("start");
+        if (vmTrigger) {
+            vmTrigger.trigger();
+            return;
+        }
+    }
+    const inputs = r0.stateMachineInputs("State Machine 1");
+    const smTrigger = inputs && inputs.find(input => input.name === "start");
+    if (smTrigger) {
+        smTrigger.fire();
+    } else {
+        console.warn("Trigger not found (view model or state machine): start");
+    }
 });
 
 const r1 = new rive.Rive({
