@@ -105,7 +105,7 @@
       <details open>
         <summary>Animations</summary>
         <ul>
-          <li><a href="pages/95_textcards_v8.html">95 textcards</a></li>
+          <li><a href="pages/95_textcards_v9.html">95 textcards</a></li>
           <li><a href="pages/94_blackgradient_v1.html">94 blackgradient</a></li>
           <li><a href="pages/93_heatmap_v2.html">93 heatmap</a></li>
           <li><a href="pages/92_softbodyblobs_v5.html">92 softbodyblobs</a></li>
@@ -245,7 +245,7 @@
           
       <div style="display: flex; flex-direction: column; align-items: stretch;">
         <div style="display: flex; align-items: center; width: 100%;">
-          <div style="white-space: nowrap;"><a href="pages/95_textcards_v8.html" style="color: #888888;">95 textcards</a><span class="riv-file-size">&nbsp&nbsp;66 KB</span></div>
+          <div style="white-space: nowrap;"><a href="pages/95_textcards_v9.html" style="color: #888888;">95 textcards</a><span class="riv-file-size">&nbsp&nbsp;66 KB</span></div>
           <button id="btn0" class="rive-btn" style="margin-left:auto;">Trigger</button>
         </div>
         
@@ -261,28 +261,33 @@
         </div>
         
         <div style="display:flex;align-items:center;gap:4px;">
-            <label for="btn0_input1">mode:</label>
-            <select id="btn0_input1"><option value="Moving" selected>Moving</option><option value="Stress">Stress</option><option value="Recovery">Recovery</option><option value="Sleep">Sleep</option></select>
+            <label for="btn0_input1">hText:</label>
+            <input type="text" id="btn0_input1" value="h" style="width:90px;" />
         </div>
         
         <div style="display:flex;align-items:center;gap:4px;">
-            <label for="btn0_input2">switchText:</label>
-            <input type="checkbox" id="btn0_input2" />
+            <label for="btn0_input2">mode:</label>
+            <select id="btn0_input2"><option value="Moving" selected>Moving</option><option value="Stress">Stress</option><option value="Recovery">Recovery</option><option value="Sleep">Sleep</option></select>
         </div>
         
         <div style="display:flex;align-items:center;gap:4px;">
-            <label for="btn0_input3">text2:</label>
-            <input type="text" id="btn0_input3" value="5.6 days" style="width:90px;" />
+            <label for="btn0_input3">switchText:</label>
+            <input type="checkbox" id="btn0_input3" />
         </div>
         
         <div style="display:flex;align-items:center;gap:4px;">
-            <label for="btn0_input4">mainText:</label>
-            <input type="text" id="btn0_input4" value="Wednesdays were your most restful days" style="width:90px;" />
+            <label for="btn0_input4">text2:</label>
+            <input type="text" id="btn0_input4" value="5.6 days" style="width:90px;" />
         </div>
         
         <div style="display:flex;align-items:center;gap:4px;">
-            <label for="btn0_input5">NovemberLC-Heavy:</label>
-            <input type="text" id="btn0_input5" placeholder="font.otf" value="NovemberLC-Heavy.otf" style="width:90px;" />
+            <label for="btn0_input5">mainText:</label>
+            <input type="text" id="btn0_input5" value="Wednesdays were your most restful days" style="width:90px;" />
+        </div>
+        
+        <div style="display:flex;align-items:center;gap:4px;">
+            <label for="btn0_input6">NovemberLC-Heavy:</label>
+            <input type="text" id="btn0_input6" placeholder="font.otf" value="NovemberLC-Heavy.otf" style="width:90px;" />
         </div>
         
         </div>
@@ -445,12 +450,12 @@
 <script>
 
 const r0 = new rive.Rive({
-    src: "riv/95_textcards_v8.riv",
+    src: "riv/95_textcards_v9.riv",
     canvas: document.getElementById("canvas0"),
     autoplay: true, autoBind: true,artboard: "main", stateMachines: "State Machine 1",
     
     assetLoader: (asset) => {
-      const fontFields = {"NovemberLC-Heavy": "btn0_input5"};
+      const fontFields = {"NovemberLC-Heavy": "btn0_input6"};
       if (asset.isFont && fontFields[asset.name]) {
         const field = document.getElementById(fontFields[asset.name]);
         const loadFont = (file) => {
@@ -499,37 +504,44 @@ const r0 = new rive.Rive({
     }
     let inputFieldBtn0_1 = document.getElementById("btn0_input1");
     if (inputFieldBtn0_1 && vmi) {
-      const enumProp_btn0_1 = vmi.enum("mode");
-      if (enumProp_btn0_1) {
-        enumProp_btn0_1.value = inputFieldBtn0_1.value;
-        inputFieldBtn0_1.addEventListener("change", () => {
-          enumProp_btn0_1.value = inputFieldBtn0_1.value;
+      vmi.string("hText").value = inputFieldBtn0_1.value;
+      inputFieldBtn0_1.addEventListener("input", () => {
+        vmi.string("hText").value = inputFieldBtn0_1.value;
+      });
+    }
+    let inputFieldBtn0_2 = document.getElementById("btn0_input2");
+    if (inputFieldBtn0_2 && vmi) {
+      const enumProp_btn0_2 = vmi.enum("mode");
+      if (enumProp_btn0_2) {
+        enumProp_btn0_2.value = inputFieldBtn0_2.value;
+        inputFieldBtn0_2.addEventListener("change", () => {
+          enumProp_btn0_2.value = inputFieldBtn0_2.value;
         });
       } else {
         console.warn("Enum not found in view model: mode");
       }
     }
-    let inputFieldBtn0_2 = document.getElementById("btn0_input2");
-    if (inputFieldBtn0_2 && vmi) {
-      // Update boolean ViewModel variable
-      inputFieldBtn0_2.addEventListener("change", () => {
-        vmi.boolean("switchText").value = inputFieldBtn0_2.checked;
-      });
-      // Set initial value
-      vmi.boolean("switchText").value = inputFieldBtn0_2.checked;
-    }
     let inputFieldBtn0_3 = document.getElementById("btn0_input3");
     if (inputFieldBtn0_3 && vmi) {
-      vmi.string("text2").value = inputFieldBtn0_3.value;
-      inputFieldBtn0_3.addEventListener("input", () => {
-        vmi.string("text2").value = inputFieldBtn0_3.value;
+      // Update boolean ViewModel variable
+      inputFieldBtn0_3.addEventListener("change", () => {
+        vmi.boolean("switchText").value = inputFieldBtn0_3.checked;
       });
+      // Set initial value
+      vmi.boolean("switchText").value = inputFieldBtn0_3.checked;
     }
     let inputFieldBtn0_4 = document.getElementById("btn0_input4");
     if (inputFieldBtn0_4 && vmi) {
-      vmi.string("mainText").value = inputFieldBtn0_4.value;
+      vmi.string("text2").value = inputFieldBtn0_4.value;
       inputFieldBtn0_4.addEventListener("input", () => {
-        vmi.string("mainText").value = inputFieldBtn0_4.value;
+        vmi.string("text2").value = inputFieldBtn0_4.value;
+      });
+    }
+    let inputFieldBtn0_5 = document.getElementById("btn0_input5");
+    if (inputFieldBtn0_5 && vmi) {
+      vmi.string("mainText").value = inputFieldBtn0_5.value;
+      inputFieldBtn0_5.addEventListener("input", () => {
+        vmi.string("mainText").value = inputFieldBtn0_5.value;
       });
     }
   },

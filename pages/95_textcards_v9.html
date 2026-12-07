@@ -107,10 +107,10 @@
         <canvas id="main_canvas" width="393" height="520"></canvas>
         <div class="description">
           <div style="display:flex;align-items:center;width:100%;">
-            <div><span style="white-space: nowrap;"><a href="../riv/95_textcards_v8.riv" target="_blank" style="color: white;">95 textcards</a><span class="riv-file-size">&nbsp&nbsp;66 KB</span></span></div>
+            <div><span style="white-space: nowrap;"><a href="../riv/95_textcards_v9.riv" target="_blank" style="color: white;">95 textcards</a><span class="riv-file-size">&nbsp&nbsp;66 KB</span></span></div>
             <button id="btn_main" class="rive-btn" style="margin-left:auto;">Trigger</button>
           </div>
-          Size: 393px × 520px<br>State Machine: State Machine 1<br>Artboard: main<br>Trigger: start<br>Input: v_num:hoursNum(256:2-400)<br>Input: enum:mode(Moving:Moving|Stress|Recovery|Sleep)<br>Input: v_bol:switchText(False)<br>Input: txt:text2("5.6 days")<br>Input: txt:mainText("Wednesdays were your most restful days")<br>Input: font:"NovemberLC-Heavy.otf"<br>
+          Size: 393px × 520px<br>State Machine: State Machine 1<br>Artboard: main<br>Trigger: start<br>Input: v_num:hoursNum(256:2-400)<br>Input: txt:hText("h")<br>Input: enum:mode(Moving:Moving|Stress|Recovery|Sleep)<br>Input: v_bol:switchText(False)<br>Input: txt:text2("5.6 days")<br>Input: txt:mainText("Wednesdays were your most restful days")<br>Input: font:"NovemberLC-Heavy.otf"<br>
           <div class="controls-column" style="margin-top:8px;">
         <div class="range-control" style="width:100%;--slider-progress:63.8191%;">
             <output for="btn_main_input0">256</output>
@@ -122,28 +122,33 @@
         </div>
         
         <div style="display:flex;align-items:center;gap:4px;">
-            <label for="btn_main_input1">mode:</label>
-            <select id="btn_main_input1"><option value="Moving" selected>Moving</option><option value="Stress">Stress</option><option value="Recovery">Recovery</option><option value="Sleep">Sleep</option></select>
+            <label for="btn_main_input1">hText:</label>
+            <input type="text" id="btn_main_input1" value="h" style="width:90px;" />
         </div>
         
         <div style="display:flex;align-items:center;gap:4px;">
-            <label for="btn_main_input2">switchText:</label>
-            <input type="checkbox" id="btn_main_input2" />
+            <label for="btn_main_input2">mode:</label>
+            <select id="btn_main_input2"><option value="Moving" selected>Moving</option><option value="Stress">Stress</option><option value="Recovery">Recovery</option><option value="Sleep">Sleep</option></select>
         </div>
         
         <div style="display:flex;align-items:center;gap:4px;">
-            <label for="btn_main_input3">text2:</label>
-            <input type="text" id="btn_main_input3" value="5.6 days" style="width:90px;" />
+            <label for="btn_main_input3">switchText:</label>
+            <input type="checkbox" id="btn_main_input3" />
         </div>
         
         <div style="display:flex;align-items:center;gap:4px;">
-            <label for="btn_main_input4">mainText:</label>
-            <input type="text" id="btn_main_input4" value="Wednesdays were your most restful days" style="width:90px;" />
+            <label for="btn_main_input4">text2:</label>
+            <input type="text" id="btn_main_input4" value="5.6 days" style="width:90px;" />
         </div>
         
         <div style="display:flex;align-items:center;gap:4px;">
-            <label for="btn_main_input5">NovemberLC-Heavy:</label>
-            <input type="text" id="btn_main_input5" placeholder="font.otf" value="NovemberLC-Heavy.otf" style="width:90px;" />
+            <label for="btn_main_input5">mainText:</label>
+            <input type="text" id="btn_main_input5" value="Wednesdays were your most restful days" style="width:90px;" />
+        </div>
+        
+        <div style="display:flex;align-items:center;gap:4px;">
+            <label for="btn_main_input6">NovemberLC-Heavy:</label>
+            <input type="text" id="btn_main_input6" placeholder="font.otf" value="NovemberLC-Heavy.otf" style="width:90px;" />
         </div>
         </div>
         </div>
@@ -169,28 +174,33 @@
         </div>
         
         <div style="display:flex;align-items:center;gap:4px;">
-            <label for="btn_preview_input1">mode:</label>
-            <select id="btn_preview_input1"><option value="Moving" selected>Moving</option><option value="Stress">Stress</option><option value="Recovery">Recovery</option><option value="Sleep">Sleep</option></select>
+            <label for="btn_preview_input1">hText:</label>
+            <input type="text" id="btn_preview_input1" value="h" style="width:90px;" />
         </div>
         
         <div style="display:flex;align-items:center;gap:4px;">
-            <label for="btn_preview_input2">switchText:</label>
-            <input type="checkbox" id="btn_preview_input2" />
+            <label for="btn_preview_input2">mode:</label>
+            <select id="btn_preview_input2"><option value="Moving" selected>Moving</option><option value="Stress">Stress</option><option value="Recovery">Recovery</option><option value="Sleep">Sleep</option></select>
         </div>
         
         <div style="display:flex;align-items:center;gap:4px;">
-            <label for="btn_preview_input3">text2:</label>
-            <input type="text" id="btn_preview_input3" value="5.6 days" style="width:90px;" />
+            <label for="btn_preview_input3">switchText:</label>
+            <input type="checkbox" id="btn_preview_input3" />
         </div>
         
         <div style="display:flex;align-items:center;gap:4px;">
-            <label for="btn_preview_input4">mainText:</label>
-            <input type="text" id="btn_preview_input4" value="Wednesdays were your most restful days" style="width:90px;" />
+            <label for="btn_preview_input4">text2:</label>
+            <input type="text" id="btn_preview_input4" value="5.6 days" style="width:90px;" />
         </div>
         
         <div style="display:flex;align-items:center;gap:4px;">
-            <label for="btn_preview_input5">NovemberLC-Heavy:</label>
-            <input type="text" id="btn_preview_input5" placeholder="font.otf" value="NovemberLC-Heavy.otf" style="width:90px;" />
+            <label for="btn_preview_input5">mainText:</label>
+            <input type="text" id="btn_preview_input5" value="Wednesdays were your most restful days" style="width:90px;" />
+        </div>
+        
+        <div style="display:flex;align-items:center;gap:4px;">
+            <label for="btn_preview_input6">NovemberLC-Heavy:</label>
+            <input type="text" id="btn_preview_input6" placeholder="font.otf" value="NovemberLC-Heavy.otf" style="width:90px;" />
         </div>
         </div>
         </div>
@@ -200,12 +210,12 @@
 <script>
 
 const mainRive = new rive.Rive({
-  src: "../riv/95_textcards_v8.riv",
+  src: "../riv/95_textcards_v9.riv",
   canvas: document.getElementById("main_canvas"),
   autoplay: true,autoBind: true, artboard: "main", stateMachines: "State Machine 1",
   
     assetLoader: (asset) => {
-      const fontFields = {"NovemberLC-Heavy": "btn_main_input5"};
+      const fontFields = {"NovemberLC-Heavy": "btn_main_input6"};
       if (asset.isFont && fontFields[asset.name]) {
         const field = document.getElementById(fontFields[asset.name]);
         const loadFont = (file) => {
@@ -254,37 +264,44 @@ const mainRive = new rive.Rive({
     }
     let inputFieldBtn_Main_1 = document.getElementById("btn_main_input1");
     if (inputFieldBtn_Main_1 && vmi) {
-      const enumProp_btn_main_1 = vmi.enum("mode");
-      if (enumProp_btn_main_1) {
-        enumProp_btn_main_1.value = inputFieldBtn_Main_1.value;
-        inputFieldBtn_Main_1.addEventListener("change", () => {
-          enumProp_btn_main_1.value = inputFieldBtn_Main_1.value;
+      vmi.string("hText").value = inputFieldBtn_Main_1.value;
+      inputFieldBtn_Main_1.addEventListener("input", () => {
+        vmi.string("hText").value = inputFieldBtn_Main_1.value;
+      });
+    }
+    let inputFieldBtn_Main_2 = document.getElementById("btn_main_input2");
+    if (inputFieldBtn_Main_2 && vmi) {
+      const enumProp_btn_main_2 = vmi.enum("mode");
+      if (enumProp_btn_main_2) {
+        enumProp_btn_main_2.value = inputFieldBtn_Main_2.value;
+        inputFieldBtn_Main_2.addEventListener("change", () => {
+          enumProp_btn_main_2.value = inputFieldBtn_Main_2.value;
         });
       } else {
         console.warn("Enum not found in view model: mode");
       }
     }
-    let inputFieldBtn_Main_2 = document.getElementById("btn_main_input2");
-    if (inputFieldBtn_Main_2 && vmi) {
-      // Update boolean ViewModel variable
-      inputFieldBtn_Main_2.addEventListener("change", () => {
-        vmi.boolean("switchText").value = inputFieldBtn_Main_2.checked;
-      });
-      // Set initial value
-      vmi.boolean("switchText").value = inputFieldBtn_Main_2.checked;
-    }
     let inputFieldBtn_Main_3 = document.getElementById("btn_main_input3");
     if (inputFieldBtn_Main_3 && vmi) {
-      vmi.string("text2").value = inputFieldBtn_Main_3.value;
-      inputFieldBtn_Main_3.addEventListener("input", () => {
-        vmi.string("text2").value = inputFieldBtn_Main_3.value;
+      // Update boolean ViewModel variable
+      inputFieldBtn_Main_3.addEventListener("change", () => {
+        vmi.boolean("switchText").value = inputFieldBtn_Main_3.checked;
       });
+      // Set initial value
+      vmi.boolean("switchText").value = inputFieldBtn_Main_3.checked;
     }
     let inputFieldBtn_Main_4 = document.getElementById("btn_main_input4");
     if (inputFieldBtn_Main_4 && vmi) {
-      vmi.string("mainText").value = inputFieldBtn_Main_4.value;
+      vmi.string("text2").value = inputFieldBtn_Main_4.value;
       inputFieldBtn_Main_4.addEventListener("input", () => {
-        vmi.string("mainText").value = inputFieldBtn_Main_4.value;
+        vmi.string("text2").value = inputFieldBtn_Main_4.value;
+      });
+    }
+    let inputFieldBtn_Main_5 = document.getElementById("btn_main_input5");
+    if (inputFieldBtn_Main_5 && vmi) {
+      vmi.string("mainText").value = inputFieldBtn_Main_5.value;
+      inputFieldBtn_Main_5.addEventListener("input", () => {
+        vmi.string("mainText").value = inputFieldBtn_Main_5.value;
       });
     }
   },
@@ -309,12 +326,12 @@ document.getElementById("btn_main").addEventListener("click", () => {
 } );
 
 const previewRive = new rive.Rive({
-  src: "../riv/95_textcards_v8.riv",
+  src: "../riv/95_textcards_v9.riv",
   canvas: document.getElementById("preview_canvas"),
   autoplay: true, autoBind: true, artboard: "preview", stateMachines: "State Machine 1",
   
     assetLoader: (asset) => {
-      const fontFields = {"NovemberLC-Heavy": "btn_preview_input5"};
+      const fontFields = {"NovemberLC-Heavy": "btn_preview_input6"};
       if (asset.isFont && fontFields[asset.name]) {
         const field = document.getElementById(fontFields[asset.name]);
         const loadFont = (file) => {
@@ -363,37 +380,44 @@ const previewRive = new rive.Rive({
     }
     let inputFieldBtn_Preview_1 = document.getElementById("btn_preview_input1");
     if (inputFieldBtn_Preview_1 && vmi) {
-      const enumProp_btn_preview_1 = vmi.enum("mode");
-      if (enumProp_btn_preview_1) {
-        enumProp_btn_preview_1.value = inputFieldBtn_Preview_1.value;
-        inputFieldBtn_Preview_1.addEventListener("change", () => {
-          enumProp_btn_preview_1.value = inputFieldBtn_Preview_1.value;
+      vmi.string("hText").value = inputFieldBtn_Preview_1.value;
+      inputFieldBtn_Preview_1.addEventListener("input", () => {
+        vmi.string("hText").value = inputFieldBtn_Preview_1.value;
+      });
+    }
+    let inputFieldBtn_Preview_2 = document.getElementById("btn_preview_input2");
+    if (inputFieldBtn_Preview_2 && vmi) {
+      const enumProp_btn_preview_2 = vmi.enum("mode");
+      if (enumProp_btn_preview_2) {
+        enumProp_btn_preview_2.value = inputFieldBtn_Preview_2.value;
+        inputFieldBtn_Preview_2.addEventListener("change", () => {
+          enumProp_btn_preview_2.value = inputFieldBtn_Preview_2.value;
         });
       } else {
         console.warn("Enum not found in view model: mode");
       }
     }
-    let inputFieldBtn_Preview_2 = document.getElementById("btn_preview_input2");
-    if (inputFieldBtn_Preview_2 && vmi) {
-      // Update boolean ViewModel variable
-      inputFieldBtn_Preview_2.addEventListener("change", () => {
-        vmi.boolean("switchText").value = inputFieldBtn_Preview_2.checked;
-      });
-      // Set initial value
-      vmi.boolean("switchText").value = inputFieldBtn_Preview_2.checked;
-    }
     let inputFieldBtn_Preview_3 = document.getElementById("btn_preview_input3");
     if (inputFieldBtn_Preview_3 && vmi) {
-      vmi.string("text2").value = inputFieldBtn_Preview_3.value;
-      inputFieldBtn_Preview_3.addEventListener("input", () => {
-        vmi.string("text2").value = inputFieldBtn_Preview_3.value;
+      // Update boolean ViewModel variable
+      inputFieldBtn_Preview_3.addEventListener("change", () => {
+        vmi.boolean("switchText").value = inputFieldBtn_Preview_3.checked;
       });
+      // Set initial value
+      vmi.boolean("switchText").value = inputFieldBtn_Preview_3.checked;
     }
     let inputFieldBtn_Preview_4 = document.getElementById("btn_preview_input4");
     if (inputFieldBtn_Preview_4 && vmi) {
-      vmi.string("mainText").value = inputFieldBtn_Preview_4.value;
+      vmi.string("text2").value = inputFieldBtn_Preview_4.value;
       inputFieldBtn_Preview_4.addEventListener("input", () => {
-        vmi.string("mainText").value = inputFieldBtn_Preview_4.value;
+        vmi.string("text2").value = inputFieldBtn_Preview_4.value;
+      });
+    }
+    let inputFieldBtn_Preview_5 = document.getElementById("btn_preview_input5");
+    if (inputFieldBtn_Preview_5 && vmi) {
+      vmi.string("mainText").value = inputFieldBtn_Preview_5.value;
+      inputFieldBtn_Preview_5.addEventListener("input", () => {
+        vmi.string("mainText").value = inputFieldBtn_Preview_5.value;
       });
     }
   },
