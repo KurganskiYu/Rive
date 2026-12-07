@@ -105,50 +105,55 @@
         <canvas id="main_canvas" width="500" height="500"></canvas>
         <div class="description">
           <div style="display:flex;align-items:center;width:100%;">
-            <div><span style="white-space: nowrap;"><a href="../riv/92_softbodyblobs_v5.riv" target="_blank" style="color: white;">92 softbodyblobs</a><span class="riv-file-size">&nbsp&nbsp;36 KB</span></span></div>
+            <div><span style="white-space: nowrap;"><a href="../riv/92_softbodyblobs_v6.riv" target="_blank" style="color: white;">92 softbodyblobs</a><span class="riv-file-size">&nbsp&nbsp;36 KB</span></span></div>
             
           </div>
-          Size: 500px × 500px<br>State Machine: State Machine 1<br>Artboard: main<br>Input: v_num:size1(300:10-400)<br>Input: v_num:size2(200:10-400)<br>Input: v_num:size3(150:10-400)<br>Input: v_num:size4(260:10-400)<br>Input: font:"NovemberLC-Regular.otf"<br>
+          Size: 500px × 500px<br>State Machine: State Machine 1<br>Artboard: main<br>Input: txt:hText("h")<br>Input: v_num:size1(300:10-400)<br>Input: v_num:size2(200:10-400)<br>Input: v_num:size3(150:10-400)<br>Input: v_num:size4(260:10-400)<br>Input: font:"NovemberLC-Regular.otf"<br>
           <div class="controls-column" style="margin-top:8px;">
+        <div style="display:flex;align-items:center;gap:4px;">
+            <label for="btn_main_input0">hText:</label>
+            <input type="text" id="btn_main_input0" value="h" style="width:90px;" />
+        </div>
+        
         <div class="range-control" style="width:100%;--slider-progress:74.3590%;">
-            <output for="btn_main_input0">300</output>
+            <output for="btn_main_input1">300</output>
             <span class="range-ticks" aria-hidden="true"><span style="left:2.05128205%;"></span><span style="left:4.10256410%;"></span><span style="left:6.15384615%;"></span><span style="left:8.20512821%;"></span><span style="left:10.25641026%;"></span><span style="left:12.30769231%;"></span><span style="left:14.35897436%;"></span><span style="left:16.41025641%;"></span><span style="left:18.46153846%;"></span><span style="left:20.51282051%;"></span><span style="left:22.56410256%;"></span><span style="left:24.61538462%;"></span><span style="left:26.66666667%;"></span><span style="left:28.71794872%;"></span><span style="left:30.76923077%;"></span><span style="left:32.82051282%;"></span><span style="left:34.87179487%;"></span><span style="left:36.92307692%;"></span><span style="left:38.97435897%;"></span><span style="left:41.02564103%;"></span><span style="left:43.07692308%;"></span><span style="left:45.12820513%;"></span><span style="left:47.17948718%;"></span><span style="left:49.23076923%;"></span><span style="left:51.28205128%;"></span><span style="left:53.33333333%;"></span><span style="left:55.38461538%;"></span><span style="left:57.43589744%;"></span><span style="left:59.48717949%;"></span><span style="left:61.53846154%;"></span><span style="left:63.58974359%;"></span><span style="left:65.64102564%;"></span><span style="left:67.69230769%;"></span><span style="left:69.74358974%;"></span><span style="left:71.79487179%;"></span><span style="left:73.84615385%;"></span><span style="left:75.89743590%;"></span><span style="left:77.94871795%;"></span><span style="left:80.00000000%;"></span><span style="left:82.05128205%;"></span><span style="left:84.10256410%;"></span><span style="left:86.15384615%;"></span><span style="left:88.20512821%;"></span><span style="left:90.25641026%;"></span><span style="left:92.30769231%;"></span><span style="left:94.35897436%;"></span><span style="left:96.41025641%;"></span><span style="left:98.46153846%;"></span></span>
-            <input type="range" id="btn_main_input0" value="300" min="10" max="400" step="1" aria-label="size1" />
+            <input type="range" id="btn_main_input1" value="300" min="10" max="400" step="1" aria-label="size1" />
             <span class="range-hint" aria-hidden="true">size1</span>
             <span class="range-bound range-min">10</span>
             <span class="range-bound range-max">400</span>
         </div>
         
         <div class="range-control" style="width:100%;--slider-progress:48.7179%;">
-            <output for="btn_main_input1">200</output>
+            <output for="btn_main_input2">200</output>
             <span class="range-ticks" aria-hidden="true"><span style="left:2.05128205%;"></span><span style="left:4.10256410%;"></span><span style="left:6.15384615%;"></span><span style="left:8.20512821%;"></span><span style="left:10.25641026%;"></span><span style="left:12.30769231%;"></span><span style="left:14.35897436%;"></span><span style="left:16.41025641%;"></span><span style="left:18.46153846%;"></span><span style="left:20.51282051%;"></span><span style="left:22.56410256%;"></span><span style="left:24.61538462%;"></span><span style="left:26.66666667%;"></span><span style="left:28.71794872%;"></span><span style="left:30.76923077%;"></span><span style="left:32.82051282%;"></span><span style="left:34.87179487%;"></span><span style="left:36.92307692%;"></span><span style="left:38.97435897%;"></span><span style="left:41.02564103%;"></span><span style="left:43.07692308%;"></span><span style="left:45.12820513%;"></span><span style="left:47.17948718%;"></span><span style="left:49.23076923%;"></span><span style="left:51.28205128%;"></span><span style="left:53.33333333%;"></span><span style="left:55.38461538%;"></span><span style="left:57.43589744%;"></span><span style="left:59.48717949%;"></span><span style="left:61.53846154%;"></span><span style="left:63.58974359%;"></span><span style="left:65.64102564%;"></span><span style="left:67.69230769%;"></span><span style="left:69.74358974%;"></span><span style="left:71.79487179%;"></span><span style="left:73.84615385%;"></span><span style="left:75.89743590%;"></span><span style="left:77.94871795%;"></span><span style="left:80.00000000%;"></span><span style="left:82.05128205%;"></span><span style="left:84.10256410%;"></span><span style="left:86.15384615%;"></span><span style="left:88.20512821%;"></span><span style="left:90.25641026%;"></span><span style="left:92.30769231%;"></span><span style="left:94.35897436%;"></span><span style="left:96.41025641%;"></span><span style="left:98.46153846%;"></span></span>
-            <input type="range" id="btn_main_input1" value="200" min="10" max="400" step="1" aria-label="size2" />
+            <input type="range" id="btn_main_input2" value="200" min="10" max="400" step="1" aria-label="size2" />
             <span class="range-hint" aria-hidden="true">size2</span>
             <span class="range-bound range-min">10</span>
             <span class="range-bound range-max">400</span>
         </div>
         
         <div class="range-control" style="width:100%;--slider-progress:35.8974%;">
-            <output for="btn_main_input2">150</output>
+            <output for="btn_main_input3">150</output>
             <span class="range-ticks" aria-hidden="true"><span style="left:2.05128205%;"></span><span style="left:4.10256410%;"></span><span style="left:6.15384615%;"></span><span style="left:8.20512821%;"></span><span style="left:10.25641026%;"></span><span style="left:12.30769231%;"></span><span style="left:14.35897436%;"></span><span style="left:16.41025641%;"></span><span style="left:18.46153846%;"></span><span style="left:20.51282051%;"></span><span style="left:22.56410256%;"></span><span style="left:24.61538462%;"></span><span style="left:26.66666667%;"></span><span style="left:28.71794872%;"></span><span style="left:30.76923077%;"></span><span style="left:32.82051282%;"></span><span style="left:34.87179487%;"></span><span style="left:36.92307692%;"></span><span style="left:38.97435897%;"></span><span style="left:41.02564103%;"></span><span style="left:43.07692308%;"></span><span style="left:45.12820513%;"></span><span style="left:47.17948718%;"></span><span style="left:49.23076923%;"></span><span style="left:51.28205128%;"></span><span style="left:53.33333333%;"></span><span style="left:55.38461538%;"></span><span style="left:57.43589744%;"></span><span style="left:59.48717949%;"></span><span style="left:61.53846154%;"></span><span style="left:63.58974359%;"></span><span style="left:65.64102564%;"></span><span style="left:67.69230769%;"></span><span style="left:69.74358974%;"></span><span style="left:71.79487179%;"></span><span style="left:73.84615385%;"></span><span style="left:75.89743590%;"></span><span style="left:77.94871795%;"></span><span style="left:80.00000000%;"></span><span style="left:82.05128205%;"></span><span style="left:84.10256410%;"></span><span style="left:86.15384615%;"></span><span style="left:88.20512821%;"></span><span style="left:90.25641026%;"></span><span style="left:92.30769231%;"></span><span style="left:94.35897436%;"></span><span style="left:96.41025641%;"></span><span style="left:98.46153846%;"></span></span>
-            <input type="range" id="btn_main_input2" value="150" min="10" max="400" step="1" aria-label="size3" />
+            <input type="range" id="btn_main_input3" value="150" min="10" max="400" step="1" aria-label="size3" />
             <span class="range-hint" aria-hidden="true">size3</span>
             <span class="range-bound range-min">10</span>
             <span class="range-bound range-max">400</span>
         </div>
         
         <div class="range-control" style="width:100%;--slider-progress:64.1026%;">
-            <output for="btn_main_input3">260</output>
+            <output for="btn_main_input4">260</output>
             <span class="range-ticks" aria-hidden="true"><span style="left:2.05128205%;"></span><span style="left:4.10256410%;"></span><span style="left:6.15384615%;"></span><span style="left:8.20512821%;"></span><span style="left:10.25641026%;"></span><span style="left:12.30769231%;"></span><span style="left:14.35897436%;"></span><span style="left:16.41025641%;"></span><span style="left:18.46153846%;"></span><span style="left:20.51282051%;"></span><span style="left:22.56410256%;"></span><span style="left:24.61538462%;"></span><span style="left:26.66666667%;"></span><span style="left:28.71794872%;"></span><span style="left:30.76923077%;"></span><span style="left:32.82051282%;"></span><span style="left:34.87179487%;"></span><span style="left:36.92307692%;"></span><span style="left:38.97435897%;"></span><span style="left:41.02564103%;"></span><span style="left:43.07692308%;"></span><span style="left:45.12820513%;"></span><span style="left:47.17948718%;"></span><span style="left:49.23076923%;"></span><span style="left:51.28205128%;"></span><span style="left:53.33333333%;"></span><span style="left:55.38461538%;"></span><span style="left:57.43589744%;"></span><span style="left:59.48717949%;"></span><span style="left:61.53846154%;"></span><span style="left:63.58974359%;"></span><span style="left:65.64102564%;"></span><span style="left:67.69230769%;"></span><span style="left:69.74358974%;"></span><span style="left:71.79487179%;"></span><span style="left:73.84615385%;"></span><span style="left:75.89743590%;"></span><span style="left:77.94871795%;"></span><span style="left:80.00000000%;"></span><span style="left:82.05128205%;"></span><span style="left:84.10256410%;"></span><span style="left:86.15384615%;"></span><span style="left:88.20512821%;"></span><span style="left:90.25641026%;"></span><span style="left:92.30769231%;"></span><span style="left:94.35897436%;"></span><span style="left:96.41025641%;"></span><span style="left:98.46153846%;"></span></span>
-            <input type="range" id="btn_main_input3" value="260" min="10" max="400" step="1" aria-label="size4" />
+            <input type="range" id="btn_main_input4" value="260" min="10" max="400" step="1" aria-label="size4" />
             <span class="range-hint" aria-hidden="true">size4</span>
             <span class="range-bound range-min">10</span>
             <span class="range-bound range-max">400</span>
         </div>
         
         <div style="display:flex;align-items:center;gap:4px;">
-            <label for="btn_main_input4">NovemberLC-Regular:</label>
-            <input type="text" id="btn_main_input4" placeholder="font.otf" value="NovemberLC-Regular.otf" style="width:90px;" />
+            <label for="btn_main_input5">NovemberLC-Regular:</label>
+            <input type="text" id="btn_main_input5" placeholder="font.otf" value="NovemberLC-Regular.otf" style="width:90px;" />
         </div>
         </div>
         </div>
@@ -156,12 +161,12 @@
 <script>
 
 const mainRive = new rive.Rive({
-  src: "../riv/92_softbodyblobs_v5.riv",
+  src: "../riv/92_softbodyblobs_v6.riv",
   canvas: document.getElementById("main_canvas"),
   autoplay: true,autoBind: true, artboard: "main", stateMachines: "State Machine 1",
   
     assetLoader: (asset) => {
-      const fontFields = {"NovemberLC-Regular": "btn_main_input4"};
+      const fontFields = {"NovemberLC-Regular": "btn_main_input5"};
       if (asset.isFont && fontFields[asset.name]) {
         const field = document.getElementById(fontFields[asset.name]);
         const loadFont = (file) => {
@@ -191,29 +196,17 @@ const mainRive = new rive.Rive({
     const vmi = mainRive.viewModelInstance;
     let inputFieldBtn_Main_0 = document.getElementById("btn_main_input0");
     if (inputFieldBtn_Main_0 && vmi) {
-      // Update numeric ViewModel variable
+      vmi.string("hText").value = inputFieldBtn_Main_0.value;
       inputFieldBtn_Main_0.addEventListener("input", () => {
-        let val = parseFloat(inputFieldBtn_Main_0.value);
-                if (!isNaN(val)) vmi.number("size1").value = val;
-                const rangeControl = inputFieldBtn_Main_0.closest(".range-control");
-                if (rangeControl) {
-                    rangeControl.querySelector("output").value = inputFieldBtn_Main_0.value;
-                    const minimum = Number(inputFieldBtn_Main_0.min);
-                    const maximum = Number(inputFieldBtn_Main_0.max);
-                    const progress = maximum === minimum ? 0 : (inputFieldBtn_Main_0.value - minimum) / (maximum - minimum) * 100;
-                    rangeControl.style.setProperty("--slider-progress", `${progress}%`);
-                }
+        vmi.string("hText").value = inputFieldBtn_Main_0.value;
       });
-      // Set initial value if present
-      let initVal = parseFloat(inputFieldBtn_Main_0.value);
-      if (!isNaN(initVal)) vmi.number("size1").value = initVal;
     }
     let inputFieldBtn_Main_1 = document.getElementById("btn_main_input1");
     if (inputFieldBtn_Main_1 && vmi) {
       // Update numeric ViewModel variable
       inputFieldBtn_Main_1.addEventListener("input", () => {
         let val = parseFloat(inputFieldBtn_Main_1.value);
-                if (!isNaN(val)) vmi.number("size2").value = val;
+                if (!isNaN(val)) vmi.number("size1").value = val;
                 const rangeControl = inputFieldBtn_Main_1.closest(".range-control");
                 if (rangeControl) {
                     rangeControl.querySelector("output").value = inputFieldBtn_Main_1.value;
@@ -225,14 +218,14 @@ const mainRive = new rive.Rive({
       });
       // Set initial value if present
       let initVal = parseFloat(inputFieldBtn_Main_1.value);
-      if (!isNaN(initVal)) vmi.number("size2").value = initVal;
+      if (!isNaN(initVal)) vmi.number("size1").value = initVal;
     }
     let inputFieldBtn_Main_2 = document.getElementById("btn_main_input2");
     if (inputFieldBtn_Main_2 && vmi) {
       // Update numeric ViewModel variable
       inputFieldBtn_Main_2.addEventListener("input", () => {
         let val = parseFloat(inputFieldBtn_Main_2.value);
-                if (!isNaN(val)) vmi.number("size3").value = val;
+                if (!isNaN(val)) vmi.number("size2").value = val;
                 const rangeControl = inputFieldBtn_Main_2.closest(".range-control");
                 if (rangeControl) {
                     rangeControl.querySelector("output").value = inputFieldBtn_Main_2.value;
@@ -244,14 +237,14 @@ const mainRive = new rive.Rive({
       });
       // Set initial value if present
       let initVal = parseFloat(inputFieldBtn_Main_2.value);
-      if (!isNaN(initVal)) vmi.number("size3").value = initVal;
+      if (!isNaN(initVal)) vmi.number("size2").value = initVal;
     }
     let inputFieldBtn_Main_3 = document.getElementById("btn_main_input3");
     if (inputFieldBtn_Main_3 && vmi) {
       // Update numeric ViewModel variable
       inputFieldBtn_Main_3.addEventListener("input", () => {
         let val = parseFloat(inputFieldBtn_Main_3.value);
-                if (!isNaN(val)) vmi.number("size4").value = val;
+                if (!isNaN(val)) vmi.number("size3").value = val;
                 const rangeControl = inputFieldBtn_Main_3.closest(".range-control");
                 if (rangeControl) {
                     rangeControl.querySelector("output").value = inputFieldBtn_Main_3.value;
@@ -263,6 +256,25 @@ const mainRive = new rive.Rive({
       });
       // Set initial value if present
       let initVal = parseFloat(inputFieldBtn_Main_3.value);
+      if (!isNaN(initVal)) vmi.number("size3").value = initVal;
+    }
+    let inputFieldBtn_Main_4 = document.getElementById("btn_main_input4");
+    if (inputFieldBtn_Main_4 && vmi) {
+      // Update numeric ViewModel variable
+      inputFieldBtn_Main_4.addEventListener("input", () => {
+        let val = parseFloat(inputFieldBtn_Main_4.value);
+                if (!isNaN(val)) vmi.number("size4").value = val;
+                const rangeControl = inputFieldBtn_Main_4.closest(".range-control");
+                if (rangeControl) {
+                    rangeControl.querySelector("output").value = inputFieldBtn_Main_4.value;
+                    const minimum = Number(inputFieldBtn_Main_4.min);
+                    const maximum = Number(inputFieldBtn_Main_4.max);
+                    const progress = maximum === minimum ? 0 : (inputFieldBtn_Main_4.value - minimum) / (maximum - minimum) * 100;
+                    rangeControl.style.setProperty("--slider-progress", `${progress}%`);
+                }
+      });
+      // Set initial value if present
+      let initVal = parseFloat(inputFieldBtn_Main_4.value);
       if (!isNaN(initVal)) vmi.number("size4").value = initVal;
     }
   },
