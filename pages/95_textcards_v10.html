@@ -107,7 +107,7 @@
         <canvas id="main_canvas" width="393" height="520"></canvas>
         <div class="description">
           <div style="display:flex;align-items:center;width:100%;">
-            <div><span style="white-space: nowrap;"><a href="../riv/95_textcards_v9.riv" target="_blank" style="color: white;">95 textcards</a><span class="riv-file-size">&nbsp&nbsp;66 KB</span></span></div>
+            <div><span style="white-space: nowrap;"><a href="../riv/95_textcards_v10.riv" target="_blank" style="color: white;">95 textcards</a><span class="riv-file-size">&nbsp&nbsp;66 KB</span></span></div>
             <button id="btn_main" class="rive-btn" style="margin-left:auto;">Trigger</button>
           </div>
           Size: 393px × 520px<br>State Machine: State Machine 1<br>Artboard: main<br>Trigger: start<br>Input: v_num:hoursNum(256:2-400)<br>Input: txt:hText("h")<br>Input: enum:mode(Moving:Moving|Stress|Recovery|Sleep)<br>Input: v_bol:switchText(False)<br>Input: txt:text2("5.6 days")<br>Input: txt:mainText("Wednesdays were your most restful days")<br>Input: font:"NovemberLC-Heavy.otf"<br>
@@ -210,7 +210,7 @@
 <script>
 
 const mainRive = new rive.Rive({
-  src: "../riv/95_textcards_v9.riv",
+  src: "../riv/95_textcards_v10.riv",
   canvas: document.getElementById("main_canvas"),
   autoplay: true,autoBind: true, artboard: "main", stateMachines: "State Machine 1",
   
@@ -326,7 +326,7 @@ document.getElementById("btn_main").addEventListener("click", () => {
 } );
 
 const previewRive = new rive.Rive({
-  src: "../riv/95_textcards_v9.riv",
+  src: "../riv/95_textcards_v10.riv",
   canvas: document.getElementById("preview_canvas"),
   autoplay: true, autoBind: true, artboard: "preview", stateMachines: "State Machine 1",
   
