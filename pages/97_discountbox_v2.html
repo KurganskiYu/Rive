@@ -107,14 +107,34 @@
         <canvas id="main_canvas" width="393" height="524"></canvas>
         <div class="description">
           <div style="display:flex;align-items:center;width:100%;">
-            <div><span style="white-space: nowrap;"><a href="../riv/97_discountbox_v1.riv" target="_blank" style="color: white;">97 discountbox</a><span class="riv-file-size">&nbsp&nbsp;509 KB</span></span></div>
+            <div><span style="white-space: nowrap;"><a href="../riv/97_discountbox_v2.riv" target="_blank" style="color: white;">97 discountbox</a><span class="riv-file-size">&nbsp&nbsp;510 KB</span></span></div>
             <button id="btn_main" class="rive-btn" style="margin-left:auto;">Trigger</button>
           </div>
-          Size: 393px × 524px<br>State Machine: State Machine 1<br>Artboard: main<br>Trigger: start<br>Input: font:"NovemberLC-Heavy.otf"<br>
+          Size: 393px × 524px<br>State Machine: State Machine 1<br>Artboard: main<br>Trigger: start<br>Input: font:"NovemberLC-Heavy.otf"<br>Input: txt:text1("Up to")<br>Input: txt:text2("off Premium")<br>Input: txt:percentNumber("67")<br>Input: txt:percentSign("%")<br>
           <div class="controls-column" style="margin-top:8px;">
         <div style="display:flex;align-items:center;gap:4px;">
             <label for="btn_main_input0">NovemberLC-Heavy:</label>
             <input type="text" id="btn_main_input0" placeholder="font.otf" value="NovemberLC-Heavy.otf" style="width:90px;" />
+        </div>
+        
+        <div style="display:flex;align-items:center;gap:4px;">
+            <label for="btn_main_input1">text1:</label>
+            <input type="text" id="btn_main_input1" value="Up to" style="width:90px;" />
+        </div>
+        
+        <div style="display:flex;align-items:center;gap:4px;">
+            <label for="btn_main_input2">text2:</label>
+            <input type="text" id="btn_main_input2" value="off Premium" style="width:90px;" />
+        </div>
+        
+        <div style="display:flex;align-items:center;gap:4px;">
+            <label for="btn_main_input3">percentNumber:</label>
+            <input type="text" id="btn_main_input3" value="67" style="width:90px;" />
+        </div>
+        
+        <div style="display:flex;align-items:center;gap:4px;">
+            <label for="btn_main_input4">percentSign:</label>
+            <input type="text" id="btn_main_input4" value="%" style="width:90px;" />
         </div>
         </div>
         </div>
@@ -134,6 +154,26 @@
             <label for="btn_preview_input0">NovemberLC-Heavy:</label>
             <input type="text" id="btn_preview_input0" placeholder="font.otf" value="NovemberLC-Heavy.otf" style="width:90px;" />
         </div>
+        
+        <div style="display:flex;align-items:center;gap:4px;">
+            <label for="btn_preview_input1">text1:</label>
+            <input type="text" id="btn_preview_input1" value="Up to" style="width:90px;" />
+        </div>
+        
+        <div style="display:flex;align-items:center;gap:4px;">
+            <label for="btn_preview_input2">text2:</label>
+            <input type="text" id="btn_preview_input2" value="off Premium" style="width:90px;" />
+        </div>
+        
+        <div style="display:flex;align-items:center;gap:4px;">
+            <label for="btn_preview_input3">percentNumber:</label>
+            <input type="text" id="btn_preview_input3" value="67" style="width:90px;" />
+        </div>
+        
+        <div style="display:flex;align-items:center;gap:4px;">
+            <label for="btn_preview_input4">percentSign:</label>
+            <input type="text" id="btn_preview_input4" value="%" style="width:90px;" />
+        </div>
         </div>
         </div>
       </div>
@@ -142,7 +182,7 @@
 <script>
 
 const mainRive = new rive.Rive({
-  src: "../riv/97_discountbox_v1.riv",
+  src: "../riv/97_discountbox_v2.riv",
   canvas: document.getElementById("main_canvas"),
   autoplay: true,autoBind: true, artboard: "main", stateMachines: "State Machine 1",
   
@@ -174,6 +214,35 @@ const mainRive = new rive.Rive({
 
   onLoad: () => {
     mainRive.resizeDrawingSurfaceToCanvas();
+    const vmi = mainRive.viewModelInstance;
+    let inputFieldBtn_Main_1 = document.getElementById("btn_main_input1");
+    if (inputFieldBtn_Main_1 && vmi) {
+      vmi.string("text1").value = inputFieldBtn_Main_1.value;
+      inputFieldBtn_Main_1.addEventListener("input", () => {
+        vmi.string("text1").value = inputFieldBtn_Main_1.value;
+      });
+    }
+    let inputFieldBtn_Main_2 = document.getElementById("btn_main_input2");
+    if (inputFieldBtn_Main_2 && vmi) {
+      vmi.string("text2").value = inputFieldBtn_Main_2.value;
+      inputFieldBtn_Main_2.addEventListener("input", () => {
+        vmi.string("text2").value = inputFieldBtn_Main_2.value;
+      });
+    }
+    let inputFieldBtn_Main_3 = document.getElementById("btn_main_input3");
+    if (inputFieldBtn_Main_3 && vmi) {
+      vmi.string("percentNumber").value = inputFieldBtn_Main_3.value;
+      inputFieldBtn_Main_3.addEventListener("input", () => {
+        vmi.string("percentNumber").value = inputFieldBtn_Main_3.value;
+      });
+    }
+    let inputFieldBtn_Main_4 = document.getElementById("btn_main_input4");
+    if (inputFieldBtn_Main_4 && vmi) {
+      vmi.string("percentSign").value = inputFieldBtn_Main_4.value;
+      inputFieldBtn_Main_4.addEventListener("input", () => {
+        vmi.string("percentSign").value = inputFieldBtn_Main_4.value;
+      });
+    }
   },
 });
 
@@ -196,7 +265,7 @@ document.getElementById("btn_main").addEventListener("click", () => {
 } );
 
 const previewRive = new rive.Rive({
-  src: "../riv/97_discountbox_v1.riv",
+  src: "../riv/97_discountbox_v2.riv",
   canvas: document.getElementById("preview_canvas"),
   autoplay: true, autoBind: true, artboard: "preview", stateMachines: "State Machine 1",
   
@@ -228,6 +297,35 @@ const previewRive = new rive.Rive({
 
   onLoad: () => {
     previewRive.resizeDrawingSurfaceToCanvas();
+    const vmi = previewRive.viewModelInstance;
+    let inputFieldBtn_Preview_1 = document.getElementById("btn_preview_input1");
+    if (inputFieldBtn_Preview_1 && vmi) {
+      vmi.string("text1").value = inputFieldBtn_Preview_1.value;
+      inputFieldBtn_Preview_1.addEventListener("input", () => {
+        vmi.string("text1").value = inputFieldBtn_Preview_1.value;
+      });
+    }
+    let inputFieldBtn_Preview_2 = document.getElementById("btn_preview_input2");
+    if (inputFieldBtn_Preview_2 && vmi) {
+      vmi.string("text2").value = inputFieldBtn_Preview_2.value;
+      inputFieldBtn_Preview_2.addEventListener("input", () => {
+        vmi.string("text2").value = inputFieldBtn_Preview_2.value;
+      });
+    }
+    let inputFieldBtn_Preview_3 = document.getElementById("btn_preview_input3");
+    if (inputFieldBtn_Preview_3 && vmi) {
+      vmi.string("percentNumber").value = inputFieldBtn_Preview_3.value;
+      inputFieldBtn_Preview_3.addEventListener("input", () => {
+        vmi.string("percentNumber").value = inputFieldBtn_Preview_3.value;
+      });
+    }
+    let inputFieldBtn_Preview_4 = document.getElementById("btn_preview_input4");
+    if (inputFieldBtn_Preview_4 && vmi) {
+      vmi.string("percentSign").value = inputFieldBtn_Preview_4.value;
+      inputFieldBtn_Preview_4.addEventListener("input", () => {
+        vmi.string("percentSign").value = inputFieldBtn_Preview_4.value;
+      });
+    }
   },
 });
 
