@@ -139,3 +139,4 @@ src,size,preview,params...
 94_blackgradient_v1,393x852,393x852,
 95_textcards_v10,393x520,393x520,trigger:"start",v_num:hoursNum(256:2-400),txt:hText("h"),enum:mode(Moving:Moving|Stress|Recovery|Sleep),v_bol:switchText(False),txt:text2("5.6 days"),txt:mainText("Wednesdays were your most restful days"),font:"NovemberLC-Heavy.otf"
 96_handswipe_v2,393x524,,trigger:"start",
+97_discountbox_v1,393x524,393x524,trigger:"start",font:"NovemberLC-Heavy.otf"
