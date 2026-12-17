@@ -29,6 +29,36 @@ from catalog_core import (
 )
 
 PROTOCOL_VERSION = 1
+GROUPS_HEADER = ["filename", "artboard_mode", "artboard", "trigger", "group"]
+VALID_ARTBOARD_MODES = {"implicit", "named", "default"}
+
+
+def parse_group_assignments(contents, source="_anim_groups.csv"):
+    assignments = []
+    if contents is None:
+        return assignments
+    text = contents.decode("utf-8-sig")
+    if not text.strip():
+        return assignments
+    reader = csv.DictReader(io.StringIO(text, newline=""))
+    if reader.fieldnames != GROUPS_HEADER:
+        raise ValueError(f"{source} must have columns {', '.join(GROUPS_HEADER)}")
+    for row in reader:
+        if None in row or len(row) != len(GROUPS_HEADER):
+            raise ValueError(f"{source} contains an invalid group row")
+        filename = (row["filename"] or "").strip()
+        mode = (row["artboard_mode"] or "").strip()
+        artboard = row["artboard"] or ""
+        trigger = row["trigger"] or ""
+        group = (row["group"] or "").strip()
+        if not filename or mode not in VALID_ARTBOARD_MODES or not group or ";" in group:
+            raise ValueError(f"{source} contains an invalid group assignment")
+        assignments.append(((name_key(filename), mode, artboard, trigger), group))
+    return assignments
+
+
+def _group_identity(entry):
+    return (name_key(entry["src"]), entry["artboard_mode"], entry["artboard"], entry.get("trigger") or "")
 
 
 def read_catalog(root: Path, *, tables=None) -> dict:
@@ -69,6 +99,11 @@ def read_catalog(root: Path, *, tables=None) -> dict:
     keys = {row["page_stem"]: key for row, key in catalog}
     names = {key: name for key, name, _ in resolved_names}
     variants = {key: variant for key, _, variant in resolved_names}
+    groups_by_identity = {}
+    for identity_key, group in parse_group_assignments(tables.get("_anim_groups.csv")):
+        bucket = groups_by_identity.setdefault(identity_key, [])
+        if group not in bucket:
+            bucket.append(group)
     entries = []
     identities = set()
     for line_number, raw_line, values, row, mode in reversed(records):
@@ -89,10 +124,8 @@ def read_catalog(root: Path, *, tables=None) -> dict:
             size = parse_size_spec(row[field])
             if size["width"] <= 0 or size["height"] <= 0:
                 error(field, "Dimensions must be positive integers or layout.")
-        identity = json.dumps(
-            [name_key(src), mode, row["artboard"], row.get("trigger", "")],
-            ensure_ascii=False,
-        )
+        identity_key = (name_key(src), mode, row["artboard"], row.get("trigger") or "")
+        identity = json.dumps(list(identity_key), ensure_ascii=False)
         entry_id = hashlib.sha256(identity.encode("utf-8")).hexdigest()
         if entry_id in identities:
             raise ValueError(f"Ambiguous logical animation/artboard entry at CSV line {line_number}.")
@@ -173,8 +206,10 @@ def read_catalog(root: Path, *, tables=None) -> dict:
             "number": int(number_match.group(1)) if number_match else None,
             "file_size": file_size,
             "page_stem": row["page_stem"],
+            "gpu": bool(row.get("gpu", False)),
             "parameters": parameters,
             "notes": row["notes"],
+            "groups": list(groups_by_identity.get(identity_key, [])),
         })
     return {
         "entries": entries,
@@ -203,11 +238,12 @@ def prepare_draft(root, before, request):
     entries = {entry["id"]: entry for entry in snapshot["entries"]}
     lines = before["_anim_list.csv"].decode("utf-8-sig").splitlines(keepends=True)
     name_edits = {}
+    group_edits = {}
     seen = set()
     for edit in edits:
         if (not isinstance(edit, dict) or not isinstance(edit.get("id"), str)
-                or set(edit) - {"id", "fields", "name"} or len(edit) == 1):
-            raise ValueError("Each edit needs an id and fields or name; unknown edit properties are not supported.")
+                or set(edit) - {"id", "fields", "name", "groups"} or len(edit) == 1):
+            raise ValueError("Each edit needs an id and fields, name, or groups; unknown edit properties are not supported.")
         entry_id = edit["id"]
         if entry_id not in entries or entry_id in seen:
             raise ValueError(f"Unknown or repeated draft entry: {entry_id}")
@@ -228,17 +264,37 @@ def prepare_draft(root, before, request):
             if not isinstance(name, str) or any(c in name for c in "\r\n\0"):
                 raise ValueError(f"Row {entry['line']}, name: a single-line string is required.")
             name_edits[entry["line"]] = name
+        if "groups" in edit:
+            raw_groups = edit["groups"]
+            if not isinstance(raw_groups, list) or any(not isinstance(item, str) for item in raw_groups):
+                raise ValueError(f"Row {entry['line']}, groups: a list of strings is required.")
+            normalized = []
+            for item in raw_groups:
+                group = item.strip()
+                if not group or any(c in group for c in "\r\n\0;"):
+                    raise ValueError(f"Row {entry['line']}, groups: group names must be non-empty single-line strings without semicolons.")
+                if group not in normalized:
+                    normalized.append(group)
+            group_edits[entry["line"]] = normalized
     after = dict(before)
     after["_anim_list.csv"] = _encode_like("".join(lines), before["_anim_list.csv"])
     draft = read_catalog(root, tables=after)
     old_by_line = {entry["line"]: entry for entry in snapshot["entries"]}
     desired = {}
+    desired_groups = {}
     for entry in draft["entries"]:
         old = old_by_line[entry["line"]]
         name = name_edits.get(entry["line"], old["name"])
         variant = old["variant"]
         if name != entry["name"] or variant != entry["variant"]:
             desired[entry["name_key"]] = (name, variant)
+        old_identity = _group_identity(old)
+        new_identity = _group_identity(entry)
+        target_groups = group_edits.get(entry["line"], old["groups"] if new_identity != old_identity else entry["groups"])
+        if target_groups != entry["groups"]:
+            desired_groups[new_identity] = target_groups
+        if new_identity != old_identity and old["groups"]:
+            desired_groups.setdefault(old_identity, [])
     if desired:
         contents = before["_anim_names.csv"]
         existing = parse_navigation_names(contents) if contents is not None else []
@@ -285,6 +341,25 @@ def prepare_draft(root, before, request):
                 + "".join(_csv_record(value, ending) for value in values), contents,
             )
         draft = read_catalog(root, tables=after)
+    if desired_groups:
+        contents = before.get("_anim_groups.csv")
+        if contents is not None or any(desired_groups.values()):
+            existing_groups = parse_group_assignments(contents)
+            ending = "\r\n" if contents is None or b"\r\n" in contents else "\n"
+            kept = [
+                (*identity_key, group)
+                for identity_key, group in existing_groups
+                if identity_key not in desired_groups
+            ]
+            for identity_key, group_list in desired_groups.items():
+                for group in group_list:
+                    kept.append((*identity_key, group))
+            after["_anim_groups.csv"] = _encode_like(
+                _csv_record(GROUPS_HEADER, ending)
+                + "".join(_csv_record(row, ending) for row in kept),
+                contents,
+            )
+            draft = read_catalog(root, tables=after)
     return after, draft
 
 

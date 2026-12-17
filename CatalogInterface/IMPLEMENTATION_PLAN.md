@@ -24,7 +24,7 @@ expose writes.
 
 ## Priority 1: make the authored scene functional
 
-Verified: 9 native integration tests and 43 Python tests pass. Rive verification
+Verified: 9 native integration tests and 59 Python tests pass. Rive verification
 and inspection are clean. The original layout was rendered and compared with
 its pre-wiring screenshot; the authoritative CSV tables were not changed.
 
@@ -37,7 +37,8 @@ CatalogInterface -> MainVM
     tagsList[]   -> TagVM       -> Tag
   details        -> DetailsVM  -> existing ProjectDetails
     fileName / artboardLabel
-    parameters[] -> ParameterVM -> existing Param
+    parameters[] -> BooleanVM | NumberVM | FileVM | EnumVM | StringVM | NoteVM
+      -> ParamBoolean | ParamNumber | ParamFile | ParamEnum | ParamString | ParamNote
     triggerButton / previewButton -> StartButtonVM
     updateButton / pushButton / linkButton -> ButtonVM
   pushAllButton / serverButton / generateAllButton / syncButton -> ButtonVM
@@ -70,11 +71,11 @@ The added contracts and extracted tab component are in
   physics and virtualization.
 - Selection and checkboxes remain independent.
 - Selection updates the existing filename/artboard labels and replaces the
-  parameter list. Never leave sample parameters from the template.
-- Each `Param` receives the actual parsed name/type; its existing enum-driven
-  color state machine is preserved.
-- `configuredDefault`, `rawToken`, and `kind` retain the corresponding CSV data.
-  Notes use the existing `note` chip and retain their text in `noteProp`.
+  parameter list (clearing the template's sample items on load).
+- Each typed parameter component (`ParamBoolean`, `ParamNumber`, `ParamFile`,
+  `ParamEnum`, `ParamString`, `ParamNote`) receives the actual parsed CSV name
+  and default/bounds via its corresponding VM (`BooleanVM`, `NumberVM`,
+  `FileVM`, `EnumVM`, `StringVM`, `NoteVM`); notes use `NoteVM`.
 - No parameter editing or promotion of preview test values to CSV is exposed.
 
 ### Group tabs
@@ -94,7 +95,7 @@ The added contracts and extracted tab component are in
 
 - Original 934x800 layout remains visually recognizable, including all existing
   button and screen positions.
-- 118 real entries load without modifying source tables.
+- 143 real entries load without modifying source tables.
 - Real gestures select rows, check independently, scroll to the final entry,
   switch group tabs and activate the actual nested button VMs.
 - Selected filename/artboard/parameters come from the selected CSV row.
@@ -103,32 +104,34 @@ The added contracts and extracted tab component are in
 
 ## Priority 2: connect prepared operation buttons
 
-The buttons' listeners and VM paths are wired. Their external backend operations
-are **not implemented in the app** and are dimmed; an attempted action reports
-that limitation rather than returning success.
+Implemented and verified:
 
-Next, connect one operation at a time:
-
-1. `Update All`: maintained Python generator, without implicit export scanning.
-2. `Server`: owned loopback server and exact generated-page opening.
-3. Selected `Update` and `Link`: explicitly define generation scope and local
-   versus deployed URLs; do not promise a single-file publish.
-4. Git Push / Sync: later, reviewed operations with dry-run/scope/confirmation.
-   Never stage unrelated changes or delete an entire destination.
+1. `Update All`: runs `_generate_html.py --no-copy` without implicit export
+   scanning while preserving the generator's existing CLI behavior and import
+   tests.
+2. `Server`: manages an owned loopback `127.0.0.1` HTTP server and opens the
+   exact generated page (`pages/<page_stem>.html` or `index.html`).
+3. Selected `Update` and `Link`: `Update` runs `_generate_html.py --no-copy --page <stem>`
+   with explicit single-page scope; `Link` copies/opens the active local server
+   URL when running or the deployed GitHub Pages URL otherwise.
+4. Git Push / Sync: `Sync Files`, `Push`, and `Git Push All` run dry-run
+   diff/scope inspection first and require explicit confirmation before
+   copying changed files (never deleting extra destination `.riv` files) or
+   staging/pushing scoped catalog paths (never staging `.DS_Store` or
+   unrelated changes).
 
 Python remains responsible for CSV/token/size grammar and generation.
-Preserve the maintained generator's existing CLI behavior and import tests.
 
 ## Priority 3: persist group membership
 
-Prefer an additive `_anim_groups.csv`, one entry/group assignment per row,
-allowing many groups per animation. Final identity/migration handling must be
-tested before writes are enabled.
-Include the new file in conflict detection and the recoverable save transaction;
-test version changes and shared-artboard entries before committing membership.
-
-Do not add a third names-table column without updating and testing all consumers:
-the current navigation code explicitly expects `filename,name`.
+Implemented and verified via additive `_anim_groups.csv`
+(`filename,artboard_mode,artboard,trigger,group`), one entry/group assignment
+per row, allowing multiple groups per animation.
+- `_anim_groups.csv` participates in `catalog_persistence.py` revision
+  conflict detection, backups, and journaled rollback recovery.
+- Group identity survives version bumps (`_v1` -> `_v2`) and distinguishes
+  shared-artboard entries; `CatalogStore` loads persisted groups on startup and
+  exposes `saveGroups(_:for:)` through `CatalogBridge.save`.
 
 The existing `_anim_list.csv` and `_anim_names.csv` remain authoritative for
 configuration and names. Selected 1/2 remain presentation sets with their
@@ -136,30 +139,27 @@ existing public URLs; they are not ownership groups.
 
 ## Priority 4: animation renderer in the authored screen
 
-Do not build another preview pane.
+Implemented and verified using a transparent native `RiveUIView` (`previewView`)
+placed directly over `MainVM.details.screenX / screenY / screenWidth / screenHeight`
+(measured `630, 28, 296, 400` in the 934x800 scene under `rive 1.15.0`), scaled
+and clipped using the same contain-fit transform as `CatalogSurface`.
 
-The existing `Screen Display` exports its computed root coordinates through:
-
-```text
-MainVM.details.screenX / screenY / screenWidth / screenHeight
-```
-
-Measured in the original 934x800 scene: **610, 28, 296, 400**. These are measured
-bindings, not constants to hard-code in the host.
-
-The practical fallback is a transparent native Rive rendering view placed over
-that exact slot, using the same contain-fit scale/offset as the interface.
-Reposition on layout updates; test resizing, Retina, input routing and rapid
-selection before enabling it.
-
-The Apple SDK also exposes artboard-valued VM properties. Cross-file dynamic
-artboard rendering is a separate feasibility check, not a claimed capability.
-
-A Rive Node script is **not needed for the current details panel**: nested VMs,
-component lists, enums and listeners already supply its behavior. Consider
-scripting only if the renderer/live-control feasibility test demonstrates a
-simpler supported solution. Do not add a Node.js server or upload scenes merely
-to preview unsigned scripts.
+- Loads `riv/<src>.riv` (or `riv/<src>_preview.riv` / `"preview"` artboard when
+  `previewMode` is active), selects the configured `artboard` and `stateMachine`,
+  supports `gpu` via `Worker.Configuration(enableGPUCanvas:)`, and registers
+  referenced `fonts/` and `img/` assets.
+- Binds the animation's default `ViewModelInstance`, applies CSV parameter
+  defaults, propagates live `BooleanVM` / `NumberVM` updates from the details
+  panel, fires `triggerButton` (`Start`) on the preview `ViewModelInstance`, and
+  cancels stale loads on rapid selection.
+- Note on cross-file `ArtboardProperty` vs overlay rendering: `RiveRuntime`
+  6.29.0 exposes `ViewModelInstance.setValue(of: ArtboardProperty, to: Artboard?)`,
+  which swaps nested artboards but does not expose custom state-machine
+  selection, live parameter `ViewModelInstance` binding, referenced `fonts/` and
+  `img/` loading, or multi-engine comparison in the same slot.
+- Two-engine preview feasibility: the same `Screen Display` overlay slot can
+  swap between native `RiveUIView` (Apple Metal/`RiveRuntime`) and `WKWebView`
+  running `@rive-app/webgl2` when an engine switcher is added to the scene.
 
 ## Later: add/edit and distribution
 

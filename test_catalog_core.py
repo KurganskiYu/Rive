@@ -499,6 +499,28 @@ class CustomCatalogTests(unittest.TestCase):
             self.generate()
         self.assertEqual(main_page.read_text(encoding="utf-8"), "Existing main catalog.")
 
+    def test_cli_no_copy_and_single_page_scope(self):
+        self.write_catalog(
+            [["01_demo_v1", "80x80", ""], ["-02_hidden_v1", "80x80", ""]],
+            [["01_demo", "Demo", ""], ["02_hidden", "Hidden", ""]],
+        )
+        self.sets.write_text("client,01\n", encoding="utf-8")
+        with patch.object(generator, "copy_recent_riv_files") as copy_mock, \
+                contextlib.redirect_stdout(io.StringIO()):
+            generator.run_cli(["--no-copy", "--page", "01_demo_v1"])
+        copy_mock.assert_not_called()
+        self.assertTrue((self.root / "pages" / "01_demo_v1.html").exists())
+        self.assertFalse((self.root / "index.html").exists())
+        self.assertFalse((self.root / "client").exists())
+        with self.assertRaisesRegex(ValueError, "hidden"):
+            generator.run_cli(["--no-copy", "--page", "02_hidden_v1"])
+        with patch.object(generator, "copy_recent_riv_files") as copy_mock, \
+                contextlib.redirect_stdout(io.StringIO()):
+            generator.run_cli(["--no-copy"])
+        copy_mock.assert_not_called()
+        self.assertTrue((self.root / "index.html").exists())
+        self.assertTrue((self.root / "client" / "01_demo_v1.html").exists())
+
         self.write_catalog(
             [["03_first_v1", "80x80", ""], ["03_second_v1", "80x80", ""]],
             [["03_first", "First", "a"], ["03_second", "Second", "a"]],

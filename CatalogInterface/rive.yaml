@@ -1,4 +1,5 @@
 name: CatalogInterface
+workspace: 628104  # Yuri
 logs:
   file: build/rive.log
   problems: build/problems.log

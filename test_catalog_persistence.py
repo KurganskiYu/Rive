@@ -124,11 +124,89 @@ class PersistenceTests(unittest.TestCase):
         before = read_tables(self.root)
         for name in before:
             with self.subTest(name=name):
-                (self.root / name).write_bytes(before[name] + b"\n")
+                modified = (
+                    b"filename,artboard_mode,artboard,trigger,group\r\n"
+                    if before[name] is None else before[name] + b"\n"
+                )
+                (self.root / name).write_bytes(modified)
                 with self.assertRaises(CatalogConflict):
                     execute(self.request(edits=[{"id": self.entry["id"], "name": "Draft"}]))
-                self.assertEqual((self.root / name).read_bytes(), before[name] + b"\n")
-                (self.root / name).write_bytes(before[name])
+                self.assertEqual((self.root / name).read_bytes(), modified)
+                if before[name] is None:
+                    (self.root / name).unlink()
+                else:
+                    (self.root / name).write_bytes(before[name])
+
+    def test_missing_groups_file_stays_missing_until_assigned(self):
+        groups_file = self.root / "_anim_groups.csv"
+        self.assertFalse(groups_file.exists())
+        self.assertTrue(execute(self.request(edits=[{"id": self.entry["id"], "groups": []}]))["success"])
+        self.assertFalse(groups_file.exists())
+        saved = execute(self.request(edits=[{"id": self.entry["id"], "groups": ["Welltory", "Personal"]}]))
+        self.assertTrue(saved["success"])
+        self.assertTrue(groups_file.exists())
+        updated = next(entry for entry in saved["data"]["entries"] if entry["id"] == self.entry["id"])
+        self.assertEqual(updated["groups"], ["Welltory", "Personal"])
+
+    def test_group_membership_survives_version_bumps_and_distinguishes_shared_artboards(self):
+        (self.root / "_anim_list.csv").write_text(
+            "src,size,preview\n"
+            "01_demo_v1,80x80,\n"
+            "shared_v1,80x80,,artboard:A\n"
+            "shared_v1,80x80,,artboard:B\n"
+        )
+        (self.root / "_anim_groups.csv").write_text(
+            "filename,artboard_mode,artboard,trigger,group\n"
+            "unused_anim,implicit,main,,Crew Mingle\n"
+        )
+        self.snapshot = read_catalog(self.root)
+        demo = next(entry for entry in self.snapshot["entries"] if entry["src"] == "01_demo_v1")
+        art_a = next(entry for entry in self.snapshot["entries"] if entry["artboard"] == "A")
+        art_b = next(entry for entry in self.snapshot["entries"] if entry["artboard"] == "B")
+        saved = execute(self.request(edits=[
+            {"id": demo["id"], "groups": ["Welltory", "Personal", "Welltory"]},
+            {"id": art_a["id"], "groups": ["Welltory"]},
+            {"id": art_b["id"], "groups": ["Crew Mingle"]},
+        ]))
+        self.assertTrue(saved["success"])
+        # Version bump 01_demo_v1 -> 01_demo_v2 retains groups automatically.
+        (self.root / "_anim_list.csv").write_text(
+            "src,size,preview\n"
+            "01_demo_v2,80x80,\n"
+            "shared_v1,80x80,,artboard:A\n"
+            "shared_v1,80x80,,artboard:B\n"
+        )
+        reloaded = read_catalog(self.root)
+        demo_v2 = next(entry for entry in reloaded["entries"] if entry["src"] == "01_demo_v2")
+        reloaded_a = next(entry for entry in reloaded["entries"] if entry["artboard"] == "A")
+        reloaded_b = next(entry for entry in reloaded["entries"] if entry["artboard"] == "B")
+        self.assertEqual(demo_v2["groups"], ["Welltory", "Personal"])
+        self.assertEqual(reloaded_a["groups"], ["Welltory"])
+        self.assertEqual(reloaded_b["groups"], ["Crew Mingle"])
+        self.assertIn("unused_anim,implicit,main,,Crew Mingle", (self.root / "_anim_groups.csv").read_text())
+
+    def test_interrupted_group_save_recovers_cleanly(self):
+        before = read_tables(self.root)
+        replace = os.replace
+
+        def fail_groups_write(source, destination):
+            if Path(destination) == self.root / "_anim_groups.csv":
+                raise OSError("Simulated interruption on groups table")
+            return replace(source, destination)
+
+        with patch("catalog_persistence.os.replace", side_effect=fail_groups_write):
+            with self.assertRaisesRegex(RecoveryRequired, "Simulated interruption"):
+                execute(self.request(edits=[
+                    {"id": self.entry["id"], "name": "Renamed", "groups": ["Welltory"]},
+                ]))
+        self.assertTrue(execute(self.request("recover"))["success"])
+        self.assertEqual(read_tables(self.root), before)
+        self.assertFalse((self.root / "_anim_groups.csv").exists())
+
+    def test_invalid_group_edits_are_rejected(self):
+        for bad in ([""], ["a;b"], ["bad\nname"], "Welltory"):
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                execute(self.request(edits=[{"id": self.entry["id"], "groups": bad}]))
 
     def test_invalid_draft_returns_located_diagnostics_without_writes(self):
         before = read_tables(self.root)

@@ -126,6 +126,15 @@
             <ViewModelInstanceBoolean viewModelPropertyId="9:1503" id="10:610"/>
             <ViewModelInstanceBoolean viewModelPropertyId="9:1504" id="10:611"/>
         </ViewModelInstance>
+        <ViewModelInstance exports="true" name="Engine button" id="10:765">
+            <ViewModelInstanceString propertyValue="macOS" viewModelPropertyId="9:1501" id="10:766"/>
+            <ViewModelInstanceColor propertyValue="FF0082A5" viewModelPropertyId="9:1505" id="10:767"/>
+            <ViewModelInstanceNumber viewModelPropertyId="10:4" id="10:768"/>
+            <ViewModelInstanceTrigger viewModelPropertyId="10:3" id="10:769"/>
+            <ViewModelInstanceBoolean viewModelPropertyId="9:1502" id="10:770"/>
+            <ViewModelInstanceBoolean viewModelPropertyId="9:1503" id="10:771"/>
+            <ViewModelInstanceBoolean viewModelPropertyId="9:1504" id="10:772"/>
+        </ViewModelInstance>
     </ViewModel>
     <ViewModel defaultInstanceId="10:20" name="DetailsVM" id="10:10">
         <ViewModelPropertyString name="fileName" id="10:11"/>
@@ -133,10 +142,12 @@
         <ViewModelPropertyList name="parameters" id="10:13"/>
         <ViewModelPropertyViewModel viewModelReferenceId="9:1500" name="triggerButton" id="10:14"/>
         <ViewModelPropertyViewModel viewModelReferenceId="9:1500" name="previewButton" id="10:15"/>
+        <ViewModelPropertyViewModel viewModelReferenceId="9:1500" name="engineButton" id="10:773"/>
         <ViewModelPropertyViewModel viewModelReferenceId="1:33739" name="updateButton" id="10:16"/>
         <ViewModelPropertyViewModel viewModelReferenceId="1:33739" name="pushButton" id="10:17"/>
         <ViewModelPropertyViewModel viewModelReferenceId="1:33739" name="linkButton" id="10:18"/>
         <ViewModelPropertyBoolean name="previewMode" id="10:19"/>
+        <ViewModelPropertyBoolean name="webEngine" id="10:774"/>
         <ViewModelPropertyNumber name="scrollOffset" id="10:25"/>
         <ViewModelPropertyNumber name="contentHeight" id="10:26"/>
         <ViewModelPropertyNumber name="viewportHeight" id="10:27"/>
@@ -152,6 +163,7 @@
             <ViewModelInstanceString propertyValue="artboard: -" viewModelPropertyId="10:12" id="10:22"/>
             <ViewModelInstanceViewModel propertyValue="10:330" viewModelPropertyId="10:14" id="10:23"/>
             <ViewModelInstanceViewModel propertyValue="10:335" viewModelPropertyId="10:15" id="10:24"/>
+            <ViewModelInstanceViewModel propertyValue="10:765" viewModelPropertyId="10:773" id="10:775"/>
             <ViewModelInstanceViewModel propertyValue="10:316" viewModelPropertyId="10:16" id="10:28"/>
             <ViewModelInstanceViewModel propertyValue="10:320" viewModelPropertyId="10:17" id="10:29"/>
             <ViewModelInstanceViewModel propertyValue="10:324" viewModelPropertyId="10:18" id="10:30"/>
@@ -164,6 +176,7 @@
                 <ViewModelInstanceListItem name="List Item 6" viewModelId="38:1311" viewModelInstanceId="38:1312" id="29:26"/>
             </ViewModelInstanceList>
             <ViewModelInstanceBoolean viewModelPropertyId="10:19" id="10:613"/>
+            <ViewModelInstanceBoolean viewModelPropertyId="10:774" id="10:776"/>
             <ViewModelInstanceNumber viewModelPropertyId="10:25" id="10:614"/>
             <ViewModelInstanceNumber viewModelPropertyId="10:26" id="10:615"/>
             <ViewModelInstanceNumber viewModelPropertyId="10:27" id="10:616"/>

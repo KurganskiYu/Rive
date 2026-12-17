@@ -1,6 +1,8 @@
+import argparse
 import os
 import csv
 import re
+import sys
 from decimal import Decimal
 from functools import lru_cache
 import shutil
@@ -1255,8 +1257,7 @@ def remove_stale_main_pages(expected_names):
             os.remove(path)
 
 
-# Main execution
-def main():
+def _prepare_rows():
     rows = load_csv_rows(csv_path)[::-1]
 
     # Apply defaults
@@ -1275,6 +1276,23 @@ def main():
     # Give each row a unique detail-page filename (handles multiple artboards
     # sharing one .riv src).
     assign_page_stems(rows)
+    return rows
+
+
+def generate_single_page(page_stem):
+    rows = _prepare_rows()
+    match = next((row for row in rows if row.get("page_stem") == page_stem), None)
+    if match is None:
+        raise ValueError(f"Unknown page stem: {page_stem}")
+    if match.get("hidden"):
+        raise ValueError(f"{page_stem} is hidden from the main catalog (use Update All to refresh custom sets).")
+    make_animation_page(match)
+    print(f"Generated pages/{page_stem}.html (catalog index and custom sets unchanged).")
+
+
+# Main execution
+def main():
+    rows = _prepare_rows()
     index_animation_ids(rows)
     navigation_entries, variants = load_navigation_entries(rows, names_path)
     custom_catalogs = load_custom_catalogs(sets_path, descriptions_path, rows, navigation_entries, variants)
@@ -1317,14 +1335,32 @@ def main():
 
     generate_custom_catalogs(custom_catalogs)
 
+
+def run_cli(argv=None):
+    parser = argparse.ArgumentParser(description="Generate Rive animation catalog HTML pages.")
+    parser.add_argument("--no-copy", action="store_true", help="Skip scanning and copying recent .riv/.zip exports.")
+    parser.add_argument("--page", metavar="STEM", help="Regenerate only pages/<STEM>.html without updating index or sets.")
+    args = parser.parse_args(argv)
+
+    if not args.no_copy:
+        # Ensure destination riv folder exists
+        dest_riv_dir = os.path.join(script_dir, "riv")
+        os.makedirs(dest_riv_dir, exist_ok=True)
+
+        # Copy recent .riv files and extract ZIP exports before generating HTML.
+        src_dir = resolve_src_dir()
+        age = int(os.environ.get("RIV_COPY_AGE_SECONDS", "300"))
+        copy_recent_riv_files(src_dir, dest_riv_dir, age_seconds=age)
+
+    if args.page:
+        generate_single_page(args.page)
+    else:
+        main()
+
+
 if __name__ == "__main__":
-    # Ensure destination riv folder exists
-    dest_riv_dir = os.path.join(script_dir, "riv")
-    os.makedirs(dest_riv_dir, exist_ok=True)
-
-    # Copy recent .riv files and extract ZIP exports before generating HTML.
-    src_dir = resolve_src_dir()
-    age = int(os.environ.get("RIV_COPY_AGE_SECONDS", "300"))
-    copy_recent_riv_files(src_dir, dest_riv_dir, age_seconds=age)
-
-    main()
+    try:
+        run_cli()
+    except ValueError as error:
+        print(error, file=sys.stderr)
+        raise SystemExit(1) from error

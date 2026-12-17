@@ -4,6 +4,7 @@ struct CatalogEntry: Decodable, Identifiable, Sendable {
     let id: String
     let src: String
     let animationId: String?
+    let hidden: Bool
     let label: String
     let name: String
     let size: String
@@ -18,8 +19,11 @@ struct CatalogEntry: Decodable, Identifiable, Sendable {
     let version: Int?
     let number: Int?
     let fileSize: Int?
+    let pageStem: String
+    let gpu: Bool
     let parameters: [CatalogParameter]
     let notes: [String]
+    let groups: [String]
 
     var displayName: String {
         if let animationId, label.hasPrefix(animationId + " ") {
@@ -53,6 +57,77 @@ struct CatalogParameter: Decodable, Sendable {
         case token, kind, name
         case defaultValue = "default"
     }
+
+    var strippedName: String {
+        Self.stripQuotes(name)
+    }
+
+    var booleanValue: Bool {
+        let normalized = (defaultValue ?? "")
+            .trimmingCharacters(in: .whitespacesAndNewlines)
+            .lowercased()
+        return ["true", "1", "yes", "y", "on", "checked"].contains(normalized)
+    }
+
+    var numberSpec: (value: Float, min: Float, max: Float) {
+        if let defaultValue {
+            let pattern = #"^\s*(-?(?:\d+(?:\.\d*)?|\.\d+))\s*:\s*(-?(?:\d+(?:\.\d*)?|\.\d+))\s*-\s*(-?(?:\d+(?:\.\d*)?|\.\d+))\s*$"#
+            if let regex = try? NSRegularExpression(pattern: pattern),
+               let match = regex.firstMatch(in: defaultValue, range: NSRange(defaultValue.startIndex..., in: defaultValue)),
+               match.numberOfRanges == 4,
+               let currentRange = Range(match.range(at: 1), in: defaultValue),
+               let minRange = Range(match.range(at: 2), in: defaultValue),
+               let maxRange = Range(match.range(at: 3), in: defaultValue),
+               let current = Float(defaultValue[currentRange]),
+               let minValue = Float(defaultValue[minRange]),
+               let maxValue = Float(defaultValue[maxRange]) {
+                return (current, minValue, maxValue)
+            }
+            if let value = Float(defaultValue.trimmingCharacters(in: .whitespacesAndNewlines)) {
+                return (value, Swift.min(0, value), Swift.max(100, value))
+            }
+        }
+        return (0, 0, 100)
+    }
+
+    var enumSpec: (defaultChoice: String, options: [String]) {
+        let raw = defaultValue ?? ""
+        let defaultPart: String
+        let optionsPart: String
+        if let colon = raw.firstIndex(of: ":") {
+            defaultPart = String(raw[..<colon])
+            optionsPart = String(raw[raw.index(after: colon)...])
+        } else {
+            defaultPart = ""
+            optionsPart = raw
+        }
+        var options = optionsPart.split(separator: "|")
+            .map { Self.stripQuotes(String($0)) }
+            .filter { !$0.isEmpty }
+        var choice = Self.stripQuotes(defaultPart)
+        if !choice.isEmpty && !options.contains(choice) {
+            options.insert(choice, at: 0)
+        }
+        if choice.isEmpty, let first = options.first {
+            choice = first
+        }
+        return (choice, options)
+    }
+
+    var fontSpec: (label: String, file: String) {
+        if let defaultValue, !defaultValue.isEmpty {
+            return (strippedName, Self.stripQuotes(defaultValue))
+        }
+        return ("Font", strippedName)
+    }
+
+    private static func stripQuotes(_ raw: String) -> String {
+        let trimmed = raw.trimmingCharacters(in: .whitespacesAndNewlines)
+        if trimmed.count >= 2 && trimmed.first == "\"" && trimmed.last == "\"" {
+            return String(trimmed.dropFirst().dropLast())
+        }
+        return trimmed
+    }
 }
 
 struct CatalogDiagnostic: Decodable, Sendable {
@@ -70,7 +145,16 @@ struct CatalogSnapshot: Decodable, Sendable {
 
 struct CatalogEdit: Encodable, Sendable {
     let id: String
-    let name: String
+    let fields: [String]?
+    let name: String?
+    let groups: [String]?
+
+    init(id: String, fields: [String]? = nil, name: String? = nil, groups: [String]? = nil) {
+        self.id = id
+        self.fields = fields
+        self.name = name
+        self.groups = groups
+    }
 }
 
 struct CatalogFailure: LocalizedError {
