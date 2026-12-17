@@ -93,16 +93,36 @@
                 <AnimationState animationId="1:32894" x="160" id="1:32900"/>
             </StateMachineLayer>
         </StateMachine>
-        <LinearAnimation name="Timeline 1" id="1:32894"/>
+        <LinearAnimation name="Timeline 1" exportNameValue="export" id="1:32894"/>
     </Artboard>
     <Artboard defaultStateMachineId="1:33752" viewModelId="1:33717" viewModelInstanceId="1:33718" isComponent="true" spaceId="1:34092" width="578" height="24" styleId="1:33750" y="-124" name="Project" id="1:33749">
         <LayoutComponent width="22" height="22" styleId="1:33180" name="Checkbox" id="1:33179">
             <LayoutComponentStyle layoutAlignmentType="centerLeft" flexDirectionValue="column" cornerRadiusTL="16" id="1:33180"/>
-            <Stroke thickness="0.30000001" id="1:33529">
+            <Stroke thickness="0.30000001" isVisible="false" id="1:33529">
                 <SolidColor colorValue="FF626262" id="1:33530">
                     <DataBindContext sourcePathIds="3:34117-3:34123" propertyKey="37" nameBased="true" id="1:33639"/>
                 </SolidColor>
             </Stroke>
+            <Shape x="11" y="11" name="Check" id="36:12">
+                <PointsPath isClockwise="false" x="-8" y="-1.25" id="36:13">
+                    <StraightVertex x="3" y="0.5" id="36:16"/>
+                    <StraightVertex x="7" y="4.5" id="36:17"/>
+                    <StraightVertex x="13" y="-2" id="36:18"/>
+                </PointsPath>
+                <Stroke thickness="2" cap="round" join="round" id="36:19">
+                    <SolidColor colorValue="FFFFFFFF" id="36:20"/>
+                </Stroke>
+            </Shape>
+            <Shape id="36:1">
+                <Ellipse width="24" height="21" originX="0" originY="0" id="36:2"/>
+                <Fill fillRule="clockwise" id="36:3">
+                    <SolidColor colorValue="FF1E8C54" id="36:4"/>
+                    <Feather strength="4" isEnabled="false" id="36:21"/>
+                </Fill>
+                <Stroke thickness="0.30000001" id="36:24">
+                    <SolidColor colorValue="FF808080" id="36:25"/>
+                </Stroke>
+            </Shape>
             <Text id="8:10">
                 <TextStylePaint fontAssetId="1:32921" id="8:11">
                     <Fill id="8:12">
@@ -336,7 +356,71 @@
             </Stroke>
         </LayoutComponent>
         <LayoutComponentStyle gapHorizontal="16" layoutAlignmentType="centerLeft" id="1:33750"/>
-        <LinearAnimation name="Idle" id="6:34810">
+        <LinearAnimation name="Checkbox Checked" exportNameValue="export" id="36:27">
+            <KeyedObject objectId="36:4" id="36:28">
+                <KeyedProperty property="colorValue" id="36:29">
+                    <KeyFrameColor value="FF1E8C54" interpolationType="linear" id="36:30"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="36:25" id="36:31">
+                <KeyedProperty property="colorValue" id="36:32">
+                    <KeyFrameColor value="00808080" interpolationType="linear" id="36:33"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="36:12" id="36:44">
+                <KeyedProperty property="scaleX" id="36:45">
+                    <KeyFrameDouble value="1" interpolationType="linear" id="36:46"/>
+                </KeyedProperty>
+                <KeyedProperty property="scaleY" id="36:47">
+                    <KeyFrameDouble value="1" interpolationType="linear" id="36:48"/>
+                </KeyedProperty>
+                <KeyedProperty property="opacity" id="36:121">
+                    <KeyFrameDouble value="1" interpolationType="linear" id="36:122"/>
+                </KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+        <LinearAnimation name="Checkbox Hover" exportNameValue="export" id="36:49">
+            <KeyedObject objectId="36:12" id="36:50">
+                <KeyedProperty property="scaleX" id="36:51">
+                    <KeyFrameDouble value="0.5" interpolationType="linear" id="36:52"/>
+                </KeyedProperty>
+                <KeyedProperty property="scaleY" id="36:53">
+                    <KeyFrameDouble value="0.5" interpolationType="linear" id="36:54"/>
+                </KeyedProperty>
+                <KeyedProperty property="opacity" id="36:55">
+                    <KeyFrameDouble interpolationType="linear" id="36:56"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="36:4" id="36:57">
+                <KeyedProperty property="colorValue" id="36:58">
+                    <KeyFrameColor value="591E488C" interpolationType="linear" id="36:59"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="36:25" id="36:60">
+                <KeyedProperty property="colorValue" id="36:61">
+                    <KeyFrameColor value="FF808080" interpolationType="linear" id="36:62"/>
+                </KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+        <LinearAnimation name="Checkbox Idle" exportNameValue="export" id="36:26">
+            <KeyedObject objectId="36:4" id="36:34">
+                <KeyedProperty property="colorValue" id="36:35">
+                    <KeyFrameColor value="001E8C54" interpolationType="linear" id="36:36"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="36:12" id="36:37">
+                <KeyedProperty property="opacity" id="36:38">
+                    <KeyFrameDouble interpolationType="linear" id="36:39"/>
+                </KeyedProperty>
+                <KeyedProperty property="scaleX" id="36:40">
+                    <KeyFrameDouble value="0.5" interpolationType="linear" id="36:41"/>
+                </KeyedProperty>
+                <KeyedProperty property="scaleY" id="36:42">
+                    <KeyFrameDouble value="0.5" interpolationType="linear" id="36:43"/>
+                </KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+        <LinearAnimation name="Idle" exportNameValue="export" id="6:34810">
             <KeyedObject objectId="1:33185" id="6:34824">
                 <KeyedProperty property="colorValue" id="6:34825">
                     <KeyFrameColor value="FF000000" interpolationType="linear" id="6:34826"/>
@@ -360,6 +444,22 @@
             </KeyedObject>
         </LinearAnimation>
         <StateMachine name="State Machine 1" id="1:33752">
+            <StateMachineListener targetId="1:33179" name="Checkbox Exit" id="36:74">
+                <ListenerInputType listenerTypeValue="exit" id="36:76"/>
+                <ListenerViewModelChange id="36:75">
+                    <BindablePropertyBoolean id="36:83">
+                        <DataBindContext sourcePathIds="1:33717-36:77" propertyKey="634" direction="true" id="36:84"/>
+                    </BindablePropertyBoolean>
+                </ListenerViewModelChange>
+            </StateMachineListener>
+            <StateMachineListener targetId="1:33179" name="Checkbox Enter" id="36:71">
+                <ListenerInputType id="36:72"/>
+                <ListenerViewModelChange id="36:73">
+                    <BindablePropertyBoolean propertyValue="true" id="36:81">
+                        <DataBindContext sourcePathIds="1:33717-36:77" propertyKey="634" direction="true" id="36:82"/>
+                    </BindablePropertyBoolean>
+                </ListenerViewModelChange>
+            </StateMachineListener>
             <StateMachineLayer name="Selection" id="1:33753">
                 <AnyState x="400" id="1:33754"/>
                 <ExitState x="480" id="1:33755"/>
@@ -392,6 +492,74 @@
                     </StateTransition>
                 </AnimationState>
             </StateMachineLayer>
+            <StateMachineLayer name="Checkbox" id="36:8">
+                <AnyState x="463" y="74" id="36:9"/>
+                <ExitState x="480" id="36:10"/>
+                <EntryState x="-56" y="-23" id="36:11">
+                    <StateTransition stateToId="36:63" id="36:66"/>
+                </EntryState>
+                <AnimationState animationId="36:26" x="127.65479" y="-21.019531" id="36:63">
+                    <StateTransition stateToId="36:64" enableEarlyExit="true" duration="200" interpolationType="elastic" id="36:67">
+                        <TransitionViewModelCondition id="36:86">
+                            <TransitionPropertyViewModelComparator id="36:87">
+                                <BindablePropertyBoolean id="36:88">
+                                    <DataBindContext sourcePathIds="1:33717-36:77" propertyKey="634" id="36:89"/>
+                                </BindablePropertyBoolean>
+                            </TransitionPropertyViewModelComparator>
+                            <TransitionValueBooleanComparator value="true" id="36:90"/>
+                        </TransitionViewModelCondition>
+                        <ElasticInterpolator id="36:116"/>
+                    </StateTransition>
+                    <StateTransition stateToId="36:65" enableEarlyExit="true" duration="200" interpolationType="elastic" id="36:70">
+                        <TransitionViewModelCondition id="36:111">
+                            <TransitionPropertyViewModelComparator id="36:112">
+                                <BindablePropertyBoolean id="36:113">
+                                    <DataBindContext sourcePathIds="1:33717-6:34856" propertyKey="634" id="36:114"/>
+                                </BindablePropertyBoolean>
+                            </TransitionPropertyViewModelComparator>
+                            <TransitionValueBooleanComparator value="true" id="36:115"/>
+                        </TransitionViewModelCondition>
+                        <ElasticInterpolator id="36:120"/>
+                    </StateTransition>
+                </AnimationState>
+                <AnimationState animationId="36:49" x="272" y="-125" id="36:64">
+                    <StateTransition stateToId="36:65" enableEarlyExit="true" duration="200" interpolationType="elastic" id="36:68">
+                        <TransitionViewModelCondition id="36:100">
+                            <TransitionPropertyViewModelComparator id="36:101">
+                                <BindablePropertyBoolean id="36:102">
+                                    <DataBindContext sourcePathIds="1:33717-6:34856" propertyKey="634" id="36:103"/>
+                                </BindablePropertyBoolean>
+                            </TransitionPropertyViewModelComparator>
+                            <TransitionValueBooleanComparator value="true" id="36:104"/>
+                        </TransitionViewModelCondition>
+                        <ElasticInterpolator id="36:117"/>
+                    </StateTransition>
+                    <StateTransition stateToId="36:63" enableEarlyExit="true" duration="200" interpolationType="elastic" id="36:91">
+                        <TransitionViewModelCondition id="36:93">
+                            <TransitionPropertyViewModelComparator id="36:94">
+                                <BindablePropertyBoolean id="36:95">
+                                    <DataBindContext sourcePathIds="1:33717-36:77" propertyKey="634" id="36:96"/>
+                                </BindablePropertyBoolean>
+                            </TransitionPropertyViewModelComparator>
+                            <TransitionValueBooleanComparator id="36:97"/>
+                        </TransitionViewModelCondition>
+                        <ElasticInterpolator id="36:118"/>
+                    </StateTransition>
+                </AnimationState>
+                <AnimationState animationId="36:27" x="402" y="-16" id="36:65">
+                    <StateTransition stateToId="36:64" enableEarlyExit="true" duration="200" interpolationType="elastic" id="36:69">
+                        <TransitionViewModelCondition id="36:105">
+                            <TransitionPropertyViewModelComparator id="36:106">
+                                <BindablePropertyBoolean id="36:107">
+                                    <DataBindContext sourcePathIds="1:33717-6:34856" propertyKey="634" id="36:108"/>
+                                </BindablePropertyBoolean>
+                            </TransitionPropertyViewModelComparator>
+                            <TransitionValueBooleanComparator id="36:109"/>
+                        </TransitionViewModelCondition>
+                        <ElasticInterpolator id="36:119"/>
+                    </StateTransition>
+                </AnimationState>
+            </StateMachineLayer>
             <StateMachineListener targetId="1:33181" name="ProjectBlock" id="6:34874">
                 <ListenerInputType listenerTypeValue="click" id="6:34875"/>
                 <ListenerViewModelChange fromDataBindId="0:0" id="6:34876">
@@ -416,7 +584,7 @@
                 </ListenerViewModelChange>
             </StateMachineListener>
         </StateMachine>
-        <LinearAnimation workStart="0" workEnd="30" enableWorkArea="true" name="Selected" id="1:33751">
+        <LinearAnimation workStart="0" workEnd="30" enableWorkArea="true" name="Selected" exportNameValue="export" id="1:33751">
             <KeyedObject objectId="1:33185" id="6:34811">
                 <KeyedProperty property="colorValue" id="6:34812">
                     <KeyFrameColor value="FF000000" interpolationType="cubic" id="6:34837">
@@ -487,42 +655,42 @@
             <LayoutComponentStyle layoutAlignmentType="center" cornerRadiusTL="6" id="1:33268"/>
         </LayoutComponent>
         <LayoutComponentStyle id="1:33785"/>
-        <LinearAnimation name="preview" folderId="3:34317" id="1:33786">
+        <LinearAnimation name="preview" exportNameValue="export" folderId="3:34317" id="1:33786">
             <KeyedObject objectId="1:33270" id="1:33857">
                 <KeyedProperty property="colorValue" id="1:33858">
                     <KeyFrameColor value="FFBB7D00" interpolationType="linear" id="1:33859"/>
                 </KeyedProperty>
             </KeyedObject>
         </LinearAnimation>
-        <LinearAnimation name="trigger" folderId="3:34317" id="1:33860">
+        <LinearAnimation name="trigger" exportNameValue="export" folderId="3:34317" id="1:33860">
             <KeyedObject objectId="1:33270" id="1:33861">
                 <KeyedProperty property="colorValue" id="1:33862">
                     <KeyFrameColor value="FF4B8F02" interpolationType="linear" id="1:33863"/>
                 </KeyedProperty>
             </KeyedObject>
         </LinearAnimation>
-        <LinearAnimation name="number" folderId="3:34317" id="1:33864">
+        <LinearAnimation name="number" exportNameValue="export" folderId="3:34317" id="1:33864">
             <KeyedObject objectId="1:33270" id="1:33865">
                 <KeyedProperty property="colorValue" id="1:33866">
                     <KeyFrameColor value="FF2752B0" interpolationType="linear" id="1:33867"/>
                 </KeyedProperty>
             </KeyedObject>
         </LinearAnimation>
-        <LinearAnimation name="boolean" folderId="3:34317" id="1:33868">
+        <LinearAnimation name="boolean" exportNameValue="export" folderId="3:34317" id="1:33868">
             <KeyedObject objectId="1:33270" id="1:33869">
                 <KeyedProperty property="colorValue" id="1:33870">
                     <KeyFrameColor value="FF7B0B77" interpolationType="linear" id="1:33871"/>
                 </KeyedProperty>
             </KeyedObject>
         </LinearAnimation>
-        <LinearAnimation name="string" folderId="3:34317" id="1:33872">
+        <LinearAnimation name="string" exportNameValue="export" folderId="3:34317" id="1:33872">
             <KeyedObject objectId="1:33270" id="1:33873">
                 <KeyedProperty property="colorValue" id="1:33874">
                     <KeyFrameColor value="FF008086" interpolationType="linear" id="1:33875"/>
                 </KeyedProperty>
             </KeyedObject>
         </LinearAnimation>
-        <LinearAnimation name="enum" folderId="3:34317" id="1:33876">
+        <LinearAnimation name="enum" exportNameValue="export" folderId="3:34317" id="1:33876">
             <KeyedObject objectId="1:33270" id="1:33877">
                 <KeyedProperty property="colorValue" id="1:33878">
                     <KeyFrameColor value="FF9D3816" interpolationType="linear" id="1:33879"/>
@@ -626,14 +794,14 @@
                 <AnimationState animationId="1:33884" x="228" y="196" id="1:33894"/>
             </StateMachineLayer>
         </StateMachine>
-        <LinearAnimation name="file" folderId="3:34317" id="1:33880">
+        <LinearAnimation name="file" exportNameValue="export" folderId="3:34317" id="1:33880">
             <KeyedObject objectId="1:33270" id="1:33881">
                 <KeyedProperty property="colorValue" id="1:33882">
                     <KeyFrameColor value="FF1D32B8" interpolationType="linear" id="1:33883"/>
                 </KeyedProperty>
             </KeyedObject>
         </LinearAnimation>
-        <LinearAnimation name="note" folderId="3:34317" id="1:33884">
+        <LinearAnimation name="note" exportNameValue="export" folderId="3:34317" id="1:33884">
             <KeyedObject objectId="1:33270" id="1:33885">
                 <KeyedProperty property="colorValue" id="1:33886">
                     <KeyFrameColor value="FF6A6A6A" interpolationType="linear" id="1:33887"/>
@@ -719,21 +887,21 @@
                 <AnimationState animationId="1:34055" x="160" id="1:34061"/>
             </StateMachineLayer>
         </StateMachine>
-        <LinearAnimation name="Timeline 1" id="1:34055"/>
+        <LinearAnimation name="Timeline 1" exportNameValue="export" id="1:34055"/>
     </Artboard>
-    <Artboard defaultStateMachineId="1:34069" viewModelId="1:33739" viewModelInstanceId="1:33740" isComponent="true" spaceId="1:34092" clip="true" width="89" height="27" styleId="1:34067" x="1005" y="732" name="Button" id="1:34066">
+    <Artboard defaultStateMachineId="1:34069" viewModelId="1:33739" viewModelInstanceId="1:33740" isComponent="true" spaceId="1:34092" width="89" height="27" styleId="1:34067" x="1005" y="732" name="Button" id="1:34066">
         <LayoutComponent styleId="1:33142" name="UpdateButton" id="1:33141">
+            <Fill fillRule="clockwise" id="36:125">
+                <SolidColor colorValue="FF1F4884" id="36:126"/>
+                <Feather isEnabled="false" id="36:127"/>
+            </Fill>
             <Fill fillRule="clockwise" id="1:33143">
-                <SolidColor colorValue="33000000" id="1:33144">
-                    <DataBindContext sourcePathIds="3:34117-3:34139" propertyKey="37" nameBased="true" id="1:33627"/>
-                </SolidColor>
+                <SolidColor colorValue="33000000" id="1:33144"/>
             </Fill>
             <Text id="1:33145">
                 <TextStylePaint fontSize="16" fontAssetId="1:32921" familyName="Inter" styleName="Regular" id="1:33146">
                     <Fill fillRule="clockwise" id="1:33147">
-                        <SolidColor colorValue="FF969696" id="1:33148">
-                            <DataBindContext sourcePathIds="3:34117-3:34157" propertyKey="37" nameBased="true" id="1:33667"/>
-                        </SolidColor>
+                        <SolidColor colorValue="FF969696" id="1:33148"/>
                     </Fill>
                     <TextStyleAxis tag="1869640570" axisValue="14" id="1:33149"/>
                     <TextStyleAxis tag="2003265652" axisValue="700" id="1:33150"/>
@@ -756,29 +924,17 @@
                     </BindablePropertyBoolean>
                 </ListenerViewModelChange>
             </StateMachineListenerSingle>
-            <StateMachineListenerSingle listenerTypeValue="down" targetId="1:33141" name="Press" id="10:424">
-                <ListenerViewModelChange id="10:425">
-                    <BindablePropertyBoolean propertyValue="true" id="10:426">
-                        <DataBindContext sourcePathIds="1:33739-1:33745" propertyKey="634" direction="true" id="10:427"/>
-                    </BindablePropertyBoolean>
-                </ListenerViewModelChange>
-            </StateMachineListenerSingle>
-            <StateMachineListenerSingle listenerTypeValue="up" targetId="1:33141" name="Release" id="10:428">
-                <ListenerViewModelChange id="10:429">
-                    <BindablePropertyBoolean id="10:430">
-                        <DataBindContext sourcePathIds="1:33739-1:33745" propertyKey="634" direction="true" id="10:431"/>
-                    </BindablePropertyBoolean>
-                </ListenerViewModelChange>
-            </StateMachineListenerSingle>
             <StateMachineListenerSingle listenerTypeValue="exit" targetId="1:33141" name="Leave" id="10:432">
                 <ListenerViewModelChange id="10:433">
                     <BindablePropertyBoolean id="10:434">
                         <DataBindContext sourcePathIds="1:33739-1:33743" propertyKey="634" direction="true" id="10:435"/>
                     </BindablePropertyBoolean>
                 </ListenerViewModelChange>
-                <ListenerViewModelChange id="10:436">
-                    <BindablePropertyBoolean id="10:437">
-                        <DataBindContext sourcePathIds="1:33739-1:33745" propertyKey="634" direction="true" id="10:438"/>
+            </StateMachineListenerSingle>
+            <StateMachineListenerSingle listenerTypeValue="down" targetId="1:33141" name="Press" id="10:424">
+                <ListenerViewModelChange id="10:425">
+                    <BindablePropertyBoolean propertyValue="true" id="10:426">
+                        <DataBindContext sourcePathIds="1:33739-1:33745" propertyKey="634" direction="true" id="10:427"/>
                     </BindablePropertyBoolean>
                 </ListenerViewModelChange>
             </StateMachineListenerSingle>
@@ -791,209 +947,221 @@
                 </ListenerViewModelChange>
             </StateMachineListener>
             <StateMachineLayer name="Layer 1" id="1:34070">
-                <AnyState x="400" id="1:34071"/>
-                <ExitState x="480" id="1:34072"/>
+                <AnyState x="614" y="4" id="1:34071"/>
+                <ExitState x="610" y="49" id="1:34072"/>
                 <EntryState id="1:34073">
                     <StateTransition stateToId="1:34074" id="1:34075"/>
                 </EntryState>
-                <AnimationState animationId="1:34068" x="160" id="1:34074"/>
+                <AnimationState animationId="1:34068" x="160" id="1:34074">
+                    <StateTransition stateToId="36:146" enableEarlyExit="true" duration="200" interpolationType="elastic" id="36:148">
+                        <TransitionViewModelCondition id="36:155">
+                            <TransitionPropertyViewModelComparator id="36:156">
+                                <BindablePropertyBoolean id="36:157">
+                                    <DataBindContext sourcePathIds="1:33739-1:33743" propertyKey="634" id="36:158"/>
+                                </BindablePropertyBoolean>
+                            </TransitionPropertyViewModelComparator>
+                            <TransitionValueBooleanComparator value="true" id="36:159"/>
+                        </TransitionViewModelCondition>
+                        <ElasticInterpolator id="36:177"/>
+                    </StateTransition>
+                </AnimationState>
+                <AnimationState animationId="36:123" x="295" y="-78" id="36:146">
+                    <StateTransition stateToId="1:34074" enableEarlyExit="true" duration="200" interpolationType="elastic" id="36:149">
+                        <TransitionViewModelCondition id="36:160">
+                            <TransitionPropertyViewModelComparator id="36:161">
+                                <BindablePropertyBoolean id="36:162">
+                                    <DataBindContext sourcePathIds="1:33739-1:33743" propertyKey="634" id="36:163"/>
+                                </BindablePropertyBoolean>
+                            </TransitionPropertyViewModelComparator>
+                            <TransitionValueBooleanComparator id="36:164"/>
+                        </TransitionViewModelCondition>
+                        <ElasticInterpolator id="36:179"/>
+                    </StateTransition>
+                    <StateTransition stateToId="36:147" enableEarlyExit="true" duration="200" interpolationType="elastic" id="36:150">
+                        <TransitionViewModelCondition id="36:172">
+                            <TransitionPropertyViewModelComparator id="36:173">
+                                <BindablePropertyBoolean id="36:174">
+                                    <DataBindContext sourcePathIds="1:33739-1:33745" propertyKey="634" id="36:175"/>
+                                </BindablePropertyBoolean>
+                            </TransitionPropertyViewModelComparator>
+                            <TransitionValueBooleanComparator value="true" id="36:176"/>
+                        </TransitionViewModelCondition>
+                        <ElasticInterpolator id="36:180"/>
+                    </StateTransition>
+                </AnimationState>
+                <AnimationState animationId="36:124" x="410" y="8" id="36:147">
+                    <StateTransition stateToId="36:146" enableExitTime="true" duration="200" exitTime="300" interpolationType="elastic" id="36:151">
+                        <StateMachineFireEvent occursValue="atEnd" id="37:1"/>
+                        <ListenerViewModelChange flags="3" id="37:2">
+                            <BindablePropertyBoolean id="37:3">
+                                <DataBindContext sourcePathIds="1:33739-1:33745" propertyKey="634" direction="true" id="37:4"/>
+                            </BindablePropertyBoolean>
+                        </ListenerViewModelChange>
+                        <ElasticInterpolator id="36:178"/>
+                    </StateTransition>
+                </AnimationState>
             </StateMachineLayer>
         </StateMachine>
-        <LinearAnimation name="Timeline 1" id="1:34068"/>
+        <LinearAnimation name="Pressed" exportNameValue="export" id="36:124">
+            <KeyedObject objectId="36:126" id="36:134">
+                <KeyedProperty property="colorValue" id="36:135">
+                    <KeyFrameColor value="FF1567DF" interpolationType="linear" id="36:136"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="1:33148" id="36:143">
+                <KeyedProperty property="colorValue" id="36:144">
+                    <KeyFrameColor value="FFFFFFFF" interpolationType="linear" id="36:145"/>
+                </KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+        <LinearAnimation name="Hover" exportNameValue="export" id="36:123">
+            <KeyedObject objectId="36:126" id="36:131">
+                <KeyedProperty property="colorValue" id="36:132">
+                    <KeyFrameColor value="FF1F4884" interpolationType="linear" id="36:133"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="1:33148" id="36:140">
+                <KeyedProperty property="colorValue" id="36:141">
+                    <KeyFrameColor value="FF969696" interpolationType="linear" id="36:142"/>
+                </KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+        <LinearAnimation name="Idle" exportNameValue="export" id="1:34068">
+            <KeyedObject objectId="36:126" id="36:128">
+                <KeyedProperty property="colorValue" id="36:129">
+                    <KeyFrameColor value="001F4884" interpolationType="linear" id="36:130"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="1:33148" id="36:137">
+                <KeyedProperty property="colorValue" id="36:138">
+                    <KeyFrameColor value="FF969696" interpolationType="linear" id="36:139"/>
+                </KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
     </Artboard>
-    <Artboard defaultStateMachineId="3:34309" viewModelId="1:33797" viewModelInstanceId="1:33798" isComponent="true" spaceId="1:34092" clip="true" width="20" height="15" styleId="3:34220" x="1005" y="510" name="Param" id="3:34207">
-        <LayoutComponent width="20" height="15" styleId="3:34209" name="ParamName" id="3:34208">
-            <Fill fillRule="clockwise" id="3:34210">
-                <SolidColor colorValue="FF7B0B77" id="3:34211"/>
+    <Artboard defaultStateMachineId="3:34309" viewModelId="38:1301" viewModelInstanceId="38:1302" isComponent="true" spaceId="1:34092" clip="true" width="320" height="30" styleId="3:34220" x="1005" y="841" name="ParamBoolean" id="3:34207">
+        <LayoutComponent width="320" height="872" styleId="29:16" id="29:15">
+            <LayoutComponent width="20" height="15" styleId="3:34209" name="ParamName" id="3:34208">
+                <Fill fillRule="clockwise" id="3:34210">
+                    <SolidColor colorValue="FF7B0B77" id="3:34211"/>
+                </Fill>
+                <Text id="3:34212">
+                    <TextStylePaint fontAssetId="1:32921" familyName="Inter" styleName="SemiBold" id="3:34213">
+                        <Fill fillRule="clockwise" id="3:34214">
+                            <SolidColor colorValue="FF000000" id="3:34215"/>
+                        </Fill>
+                        <TextStyleAxis tag="1869640570" axisValue="14" id="29:19"/>
+                        <TextStyleAxis tag="2003265652" axisValue="600" id="29:20"/>
+                        <DataBindContext sourcePathIds="3:34117-21:9" propertyKey="279" nameBased="true" id="21:12"/>
+                    </TextStylePaint>
+                    <TextValueRun styleId="3:34213" text="isDark" id="3:34218">
+                        <DataBindContext sourcePathIds="38:1301-38:1333" propertyKey="268" id="30:27"/>
+                    </TextValueRun>
+                    <LayoutParticipant width="20" layoutWidthScaleType="hug" layoutHeightScaleType="hug" id="3:34219"/>
+                </Text>
+                <LayoutComponentStyle paddingLeft="6" paddingRight="6" layoutAlignmentType="center" intrinsicallySizedValue="true" cornerRadiusTL="6" layoutWidthScaleType="hug" id="3:34209"/>
+            </LayoutComponent>
+            <LayoutComponent width="28" height="14" styleId="30:36" name="Boolean" id="30:35">
+                <Node x="12" y="7.5" name="Switcher" id="30:34">
+                    <Shape x="-5" id="30:41">
+                        <Ellipse width="12" height="12" id="30:42"/>
+                        <Fill fillRule="clockwise" id="30:43">
+                            <SolidColor colorValue="FF7B0B77" id="30:44"/>
+                        </Fill>
+                    </Shape>
+                    <Shape x="-12" y="-7" id="30:30">
+                        <Rectangle cornerRadiusTL="7" width="24" height="14" originX="0" originY="0" id="30:31"/>
+                        <Fill fillRule="clockwise" id="30:32">
+                            <SolidColor colorValue="FF000000" id="30:33"/>
+                        </Fill>
+                    </Shape>
+                </Node>
+                <LayoutComponentStyle edgeConstraints="16" id="30:36"/>
+            </LayoutComponent>
+            <LayoutComponentStyle gapHorizontal="4" intrinsicallySizedValue="true" cornerRadiusTL="6" layoutWidthScaleType="fill" layoutHeightScaleType="hug" id="29:16"/>
+            <Fill fillRule="clockwise" isVisible="false" id="30:28">
+                <SolidColor colorValue="407B0B77" id="30:29"/>
             </Fill>
-            <Text id="3:34212">
-                <TextStylePaint fontAssetId="1:32921" familyName="Inter" styleName="SemiBold" id="3:34213">
-                    <Fill fillRule="clockwise" id="3:34214">
-                        <SolidColor colorValue="FF000000" id="3:34215"/>
-                    </Fill>
-                    <TextStyleAxis tag="1869640570" axisValue="14" id="3:34216"/>
-                    <TextStyleAxis tag="2003265652" axisValue="600" id="3:34217"/>
-                    <DataBindContext sourcePathIds="3:34117-21:9" propertyKey="279" nameBased="true" id="21:12"/>
-                </TextStylePaint>
-                <TextValueRun styleId="3:34213" text="isDark" id="3:34218">
-                    <DataBindContext sourcePathIds="1:33797-1:33799" propertyKey="268" nameBased="true" id="3:34315"/>
-                </TextValueRun>
-                <LayoutParticipant width="20" layoutWidthScaleType="hug" layoutHeightScaleType="hug" id="3:34219"/>
-            </Text>
-            <LayoutComponentStyle paddingLeft="6" paddingRight="6" layoutAlignmentType="center" intrinsicallySizedValue="true" cornerRadiusTL="6" layoutWidthScaleType="hug" id="3:34209"/>
         </LayoutComponent>
-        <LayoutComponentStyle intrinsicallySizedValue="true" layoutWidthScaleType="hug" layoutHeightScaleType="hug" id="3:34220"/>
-        <LinearAnimation name="preview" folderId="3:34316" id="3:34253">
-            <KeyedObject objectId="3:34211" id="3:34254">
-                <KeyedProperty property="colorValue" id="3:34255">
-                    <KeyFrameColor value="FFBB7D00" interpolationType="linear" id="3:34256"/>
+        <LayoutComponentStyle flexDirectionValue="column" intrinsicallySizedValue="true" layoutWidthScaleType="fill" layoutHeightScaleType="hug" id="3:34220"/>
+        <LinearAnimation name="booleanOn" exportNameValue="export" id="30:61">
+            <KeyedObject objectId="30:44" id="30:62">
+                <KeyedProperty property="colorValue" id="30:63">
+                    <KeyFrameColor value="FF7B0B77" interpolationType="linear" id="30:64"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="30:41" id="30:65">
+                <KeyedProperty property="x" id="30:66">
+                    <KeyFrameDouble value="5" interpolationType="linear" id="30:67"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="30:33" id="30:68">
+                <KeyedProperty property="colorValue" id="30:69">
+                    <KeyFrameColor value="FF269712" interpolationType="linear" id="30:70"/>
                 </KeyedProperty>
             </KeyedObject>
         </LinearAnimation>
-        <LinearAnimation name="trigger" folderId="3:34316" id="3:34260">
-            <KeyedObject objectId="3:34211" id="3:34264">
-                <KeyedProperty property="colorValue" id="3:34265">
-                    <KeyFrameColor value="FF4B8F02" interpolationType="linear" id="3:34266"/>
+        <LinearAnimation name="booleanOff" exportNameValue="export" id="30:51">
+            <KeyedObject objectId="30:33" id="30:52">
+                <KeyedProperty property="colorValue" id="30:53">
+                    <KeyFrameColor value="FF000000" interpolationType="linear" id="30:54"/>
                 </KeyedProperty>
             </KeyedObject>
-        </LinearAnimation>
-        <LinearAnimation name="number" folderId="3:34316" id="3:34267">
-            <KeyedObject objectId="3:34211" id="3:34268">
-                <KeyedProperty property="colorValue" id="3:34269">
-                    <KeyFrameColor value="FF2752B0" interpolationType="linear" id="3:34270"/>
+            <KeyedObject objectId="30:44" id="30:55">
+                <KeyedProperty property="colorValue" id="30:56">
+                    <KeyFrameColor value="FF7B0B77" interpolationType="linear" id="30:57"/>
                 </KeyedProperty>
             </KeyedObject>
-        </LinearAnimation>
-        <LinearAnimation name="boolean" folderId="3:34316" id="3:34274">
-            <KeyedObject objectId="3:34211" id="3:34275">
-                <KeyedProperty property="colorValue" id="3:34276">
-                    <KeyFrameColor value="FF7B0B77" interpolationType="linear" id="3:34277"/>
-                </KeyedProperty>
-            </KeyedObject>
-        </LinearAnimation>
-        <LinearAnimation name="string" folderId="3:34316" id="3:34281">
-            <KeyedObject objectId="3:34211" id="3:34285">
-                <KeyedProperty property="colorValue" id="3:34286">
-                    <KeyFrameColor value="FF008086" interpolationType="linear" id="3:34287"/>
-                </KeyedProperty>
-            </KeyedObject>
-        </LinearAnimation>
-        <LinearAnimation name="enum" folderId="3:34316" id="3:34288">
-            <KeyedObject objectId="3:34211" id="3:34292">
-                <KeyedProperty property="colorValue" id="3:34293">
-                    <KeyFrameColor value="FF9D3816" interpolationType="linear" id="3:34294"/>
-                </KeyedProperty>
-            </KeyedObject>
-        </LinearAnimation>
-        <AnimationFolder name="Colors" id="3:34316"/>
-        <LinearAnimation name="file" folderId="3:34316" id="3:34295">
-            <KeyedObject objectId="3:34211" id="3:34299">
-                <KeyedProperty property="colorValue" id="3:34300">
-                    <KeyFrameColor value="FF1D32B8" interpolationType="linear" id="3:34301"/>
+            <KeyedObject objectId="30:41" id="30:58">
+                <KeyedProperty property="x" id="30:59">
+                    <KeyFrameDouble value="-5" interpolationType="linear" id="30:60"/>
                 </KeyedProperty>
             </KeyedObject>
         </LinearAnimation>
         <StateMachine name="State Machine 1" id="3:34309">
-            <StateMachineLayer name="color" id="3:34310">
-                <AnimationState animationId="3:34253" x="236" y="-109" id="3:34257"/>
-                <AnimationState animationId="3:34260" x="232.90701" y="-67.307755" id="3:34261"/>
-                <AnimationState animationId="3:34267" x="236" y="-22" id="3:34271"/>
-                <AnimationState animationId="3:34274" x="236" y="21" id="3:34278"/>
-                <AnimationState animationId="3:34281" x="230" y="65" id="3:34282"/>
-                <AnimationState animationId="3:34288" x="230" y="108" id="3:34289"/>
-                <AnimationState animationId="3:34295" x="223" y="152" id="3:34296"/>
-                <AnimationState animationId="3:34302" x="228" y="196" id="3:34306"/>
-                <AnyState x="-11" y="14" id="3:34311">
-                    <StateTransition stateToId="3:34257" id="3:34258">
-                        <TransitionViewModelCondition id="3:34259">
-                            <TransitionPropertyViewModelComparator id="3:34223">
-                                <BindablePropertyEnum id="3:34222">
-                                    <DataBindContext sourcePathIds="1:33797-1:33810" propertyKey="637" nameBased="true" id="3:34221"/>
-                                </BindablePropertyEnum>
+            <StateMachineListener targetId="30:34" name="Switcher" id="30:45">
+                <ListenerInputType listenerTypeValue="click" id="30:46"/>
+                <ListenerViewModelChange fromViewModelProperty="true" fromDataBindId="38:1462" id="38:1459">
+                    <BindablePropertyBoolean id="38:1460">
+                        <DataBindContext sourcePathIds="38:1301-6:34639" propertyKey="634" direction="true" id="38:1461"/>
+                        <DataBindContext sourcePathIds="38:1301-6:34639" propertyKey="634" converterId="6:34879" id="38:1462"/>
+                    </BindablePropertyBoolean>
+                </ListenerViewModelChange>
+            </StateMachineListener>
+            <StateMachineLayer name="booleanSwitcher" id="30:71">
+                <AnyState x="400" id="30:72"/>
+                <ExitState x="480" id="30:73"/>
+                <EntryState id="30:74">
+                    <StateTransition stateToId="30:75" id="30:77"/>
+                </EntryState>
+                <AnimationState animationId="30:51" x="143.6626" y="-22.9375" id="30:75">
+                    <StateTransition stateToId="30:76" duration="200" interpolationType="cubic" id="30:78">
+                        <TransitionViewModelCondition id="38:1439">
+                            <TransitionPropertyViewModelComparator id="38:1440">
+                                <BindablePropertyBoolean id="38:1441">
+                                    <DataBindContext sourcePathIds="38:1301-6:34639" propertyKey="634" id="38:1442"/>
+                                </BindablePropertyBoolean>
                             </TransitionPropertyViewModelComparator>
-                            <TransitionValueEnumComparator value="1:33997" id="3:34224"/>
+                            <TransitionValueBooleanComparator value="true" id="38:1443"/>
                         </TransitionViewModelCondition>
+                        <CubicEaseInterpolator x1="0.15177473" y1="0.59389669" x2="0.43867508" id="30:93"/>
                     </StateTransition>
-                    <StateTransition stateToId="3:34261" id="3:34262">
-                        <TransitionViewModelCondition id="3:34263">
-                            <TransitionPropertyViewModelComparator id="3:34227">
-                                <BindablePropertyEnum id="3:34226">
-                                    <DataBindContext sourcePathIds="1:33797-1:33810" propertyKey="637" nameBased="true" id="3:34225"/>
-                                </BindablePropertyEnum>
+                </AnimationState>
+                <AnimationState animationId="30:61" x="351" y="-59" id="30:76">
+                    <StateTransition stateToId="30:75" duration="200" interpolationType="cubic" id="30:79">
+                        <TransitionViewModelCondition id="38:1444">
+                            <TransitionPropertyViewModelComparator id="38:1445">
+                                <BindablePropertyBoolean id="38:1446">
+                                    <DataBindContext sourcePathIds="38:1301-6:34639" propertyKey="634" id="38:1447"/>
+                                </BindablePropertyBoolean>
                             </TransitionPropertyViewModelComparator>
-                            <TransitionValueEnumComparator value="1:33998" id="3:34228"/>
+                            <TransitionValueBooleanComparator id="38:1448"/>
                         </TransitionViewModelCondition>
+                        <CubicEaseInterpolator x1="0.15177473" y1="0.59389669" x2="0.43867508" id="30:92"/>
                     </StateTransition>
-                    <StateTransition stateToId="3:34271" id="3:34272">
-                        <TransitionViewModelCondition id="3:34273">
-                            <TransitionPropertyViewModelComparator id="3:34231">
-                                <BindablePropertyEnum id="3:34230">
-                                    <DataBindContext sourcePathIds="1:33797-1:33810" propertyKey="637" nameBased="true" id="3:34229"/>
-                                </BindablePropertyEnum>
-                            </TransitionPropertyViewModelComparator>
-                            <TransitionValueEnumComparator value="1:33804" id="3:34232"/>
-                        </TransitionViewModelCondition>
-                    </StateTransition>
-                    <StateTransition stateToId="3:34278" id="3:34279">
-                        <TransitionViewModelCondition id="3:34280">
-                            <TransitionPropertyViewModelComparator id="3:34235">
-                                <BindablePropertyEnum id="3:34234">
-                                    <DataBindContext sourcePathIds="1:33797-1:33810" propertyKey="637" nameBased="true" id="3:34233"/>
-                                </BindablePropertyEnum>
-                            </TransitionPropertyViewModelComparator>
-                            <TransitionValueEnumComparator value="1:33805" id="3:34236"/>
-                        </TransitionViewModelCondition>
-                    </StateTransition>
-                    <StateTransition stateToId="3:34282" id="3:34283">
-                        <TransitionViewModelCondition id="3:34284">
-                            <TransitionPropertyViewModelComparator id="3:34239">
-                                <BindablePropertyEnum id="3:34238">
-                                    <DataBindContext sourcePathIds="1:33797-1:33810" propertyKey="637" nameBased="true" id="3:34237"/>
-                                </BindablePropertyEnum>
-                            </TransitionPropertyViewModelComparator>
-                            <TransitionValueEnumComparator value="1:33806" id="3:34240"/>
-                        </TransitionViewModelCondition>
-                    </StateTransition>
-                    <StateTransition stateToId="3:34289" id="3:34290">
-                        <TransitionViewModelCondition id="3:34291">
-                            <TransitionPropertyViewModelComparator id="3:34243">
-                                <BindablePropertyEnum id="3:34242">
-                                    <DataBindContext sourcePathIds="1:33797-1:33810" propertyKey="637" nameBased="true" id="3:34241"/>
-                                </BindablePropertyEnum>
-                            </TransitionPropertyViewModelComparator>
-                            <TransitionValueEnumComparator value="1:33807" id="3:34244"/>
-                        </TransitionViewModelCondition>
-                    </StateTransition>
-                    <StateTransition stateToId="3:34296" id="3:34297">
-                        <TransitionViewModelCondition id="3:34298">
-                            <TransitionPropertyViewModelComparator id="3:34247">
-                                <BindablePropertyEnum id="3:34246">
-                                    <DataBindContext sourcePathIds="1:33797-1:33810" propertyKey="637" nameBased="true" id="3:34245"/>
-                                </BindablePropertyEnum>
-                            </TransitionPropertyViewModelComparator>
-                            <TransitionValueEnumComparator value="1:33808" id="3:34248"/>
-                        </TransitionViewModelCondition>
-                    </StateTransition>
-                    <StateTransition stateToId="3:34306" id="3:34307">
-                        <TransitionViewModelCondition id="3:34308">
-                            <TransitionPropertyViewModelComparator id="3:34251">
-                                <BindablePropertyEnum id="3:34250">
-                                    <DataBindContext sourcePathIds="1:33797-1:33810" propertyKey="637" nameBased="true" id="3:34249"/>
-                                </BindablePropertyEnum>
-                            </TransitionPropertyViewModelComparator>
-                            <TransitionValueEnumComparator value="1:33809" id="3:34252"/>
-                        </TransitionViewModelCondition>
-                    </StateTransition>
-                    <StateTransition stateToId="3:34472" id="3:34473">
-                        <TransitionViewModelCondition id="3:34475">
-                            <TransitionPropertyViewModelComparator id="3:34476">
-                                <BindablePropertyEnum id="3:34477">
-                                    <DataBindContext sourcePathIds="1:33797-1:33810" propertyKey="637" nameBased="true" id="3:34478"/>
-                                </BindablePropertyEnum>
-                            </TransitionPropertyViewModelComparator>
-                            <TransitionValueEnumComparator value="3:34471" id="3:34479"/>
-                        </TransitionViewModelCondition>
-                    </StateTransition>
-                </AnyState>
-                <ExitState x="505" y="-99" id="3:34312"/>
-                <EntryState x="-100" y="15" id="3:34313"/>
-                <AnimationState animationId="3:34467" x="225" y="236" id="3:34472"/>
+                </AnimationState>
             </StateMachineLayer>
         </StateMachine>
-        <LinearAnimation name="font" folderId="3:34316" id="3:34467">
-            <KeyedObject objectId="3:34211" id="3:34468">
-                <KeyedProperty property="colorValue" id="3:34469">
-                    <KeyFrameColor value="FF1D32B8" interpolationType="linear" id="3:34470"/>
-                </KeyedProperty>
-            </KeyedObject>
-        </LinearAnimation>
-        <LinearAnimation name="note" folderId="3:34316" id="3:34302">
-            <KeyedObject objectId="3:34211" id="3:34303">
-                <KeyedProperty property="colorValue" id="3:34304">
-                    <KeyFrameColor value="FF6A6A6A" interpolationType="linear" id="3:34305"/>
-                </KeyedProperty>
-            </KeyedObject>
-        </LinearAnimation>
     </Artboard>
     <Artboard defaultStateMachineId="4:34490" viewModelId="10:10" viewModelInstanceId="10:20" isComponent="true" spaceId="1:34092" width="300" height="768" styleId="4:34488" x="1278" name="ProjectDetails" id="4:34487">
         <LayoutComponent width="320" height="736" styleId="4:34501" id="4:34500">
@@ -1077,7 +1245,7 @@
                     <DataBindContext sourcePathIds="10:10-10:751" propertyKey="865" direction="true" id="10:763"/>
                     <DataBindContext sourcePathIds="10:10-10:752" propertyKey="810" direction="true" id="10:764"/>
                 </LayoutComponent>
-                <LayoutComponentStyle gapVertical="8" paddingTop="16" paddingBottom="16" flexDirectionValue="column" layoutWidthScaleType="fill" layoutHeightScaleType="fill" widthUnitsValue="auto" heightUnitsValue="auto" id="1:33066"/>
+                <LayoutComponentStyle flexDirectionValue="column" layoutWidthScaleType="fill" layoutHeightScaleType="fill" widthUnitsValue="auto" heightUnitsValue="auto" id="1:33066"/>
             </LayoutComponent>
             <LayoutComponent height="47" styleId="1:33140" name="BottomButtons Preview" id="1:33139">
                 <NestedArtboardLayout instanceWidth="0" instanceHeight="0" instanceWidthUnitsValue="auto" instanceHeightUnitsValue="auto" instanceWidthScaleType="hug" instanceHeightScaleType="hug" artboardId="1:34066" dataBindPathIds="10:10-10:16" name="UpdateButton" id="1:34077">
@@ -1116,7 +1284,7 @@
                 <AnimationState animationId="4:34489" x="160" id="4:34495"/>
             </StateMachineLayer>
         </StateMachine>
-        <LinearAnimation name="Timeline 1" id="4:34489"/>
+        <LinearAnimation name="Timeline 1" exportNameValue="export" id="4:34489"/>
     </Artboard>
     <Artboard defaultStateMachineId="6:34886" viewModelId="0:0" viewModelInstanceId="0:0" isComponent="true" spaceId="1:34092" width="578" height="600" styleId="6:34884" x="-754" name="AddProjectForm" id="6:34881">
         <LayoutComponentStyle id="6:34884"/>
@@ -1136,7 +1304,440 @@
                 <AnimationState animationId="6:34885" x="160" id="6:34891"/>
             </StateMachineLayer>
         </StateMachine>
-        <LinearAnimation name="Timeline 1" id="6:34885"/>
+        <LinearAnimation name="Timeline 1" exportNameValue="export" id="6:34885"/>
+    </Artboard>
+    <Artboard defaultStateMachineId="21:33" includeInExport="false" spaceId="1:34092" width="182" height="67" styleId="21:31" y="-313" name="Artboard 1" id="21:28">
+        <Text alignValue="right" x="44" y="27" id="21:40">
+            <TextStylePaint fontSize="24" fontAssetId="23:68" familyName="PT Sans" styleName="Regular" id="21:41">
+                <Fill fillRule="clockwise" id="21:42">
+                    <SolidColor colorValue="FFFFFFFF" id="21:43"/>
+                </Fill>
+            </TextStylePaint>
+            <TextValueRun styleId="21:41" text="text" id="21:46"/>
+        </Text>
+        <Fill fillRule="clockwise" id="21:29">
+            <SolidColor colorValue="FF282828" id="21:30"/>
+        </Fill>
+        <LayoutComponentStyle id="21:31"/>
+        <StateMachine name="State Machine 1" id="21:33">
+            <StateMachineLayer name="Layer 1" id="21:34">
+                <AnyState x="400" id="21:35"/>
+                <ExitState x="480" id="21:36"/>
+                <EntryState id="21:37">
+                    <StateTransition stateToId="21:38" id="21:39"/>
+                </EntryState>
+                <AnimationState animationId="21:32" x="160" id="21:38"/>
+            </StateMachineLayer>
+        </StateMachine>
+        <LinearAnimation name="Timeline 1" exportNameValue="export" id="21:32"/>
+    </Artboard>
+    <Artboard defaultStateMachineId="32:272" includeInExport="false" spaceId="1:34092" width="324" height="185" styleId="32:270" x="577" y="884" name="Artboard 2" id="32:267">
+        <LayoutComponent width="41" height="10" styleId="32:296" name="Layout 2" id="32:288">
+            <Text alignValue="right" id="32:289">
+                <TextStylePaint fontSize="16" fontAssetId="1:32921" familyName="Inter" styleName="Regular" id="32:290">
+                    <Fill fillRule="clockwise" id="32:291">
+                        <SolidColor colorValue="FFFFFFFF" id="32:292"/>
+                    </Fill>
+                    <TextStyleAxis tag="1869640570" axisValue="14" id="32:293"/>
+                    <TextStyleAxis tag="2003265652" axisValue="400" id="32:294"/>
+                </TextStylePaint>
+                <TextValueRun styleId="32:290" text="Fast Notes" id="32:295"/>
+            </Text>
+            <LayoutComponentStyle edgeConstraints="16" intrinsicallySizedValue="true" layoutWidthScaleType="hug" layoutHeightScaleType="hug" id="32:296"/>
+        </LayoutComponent>
+        <LayoutComponent width="155" height="45" styleId="32:287" id="32:286">
+            <Text id="32:279">
+                <TextStylePaint fontAssetId="1:32921" familyName="Inter" styleName="Regular" id="32:280">
+                    <Fill fillRule="clockwise" id="32:281">
+                        <SolidColor colorValue="FFFFFFFF" id="32:282"/>
+                    </Fill>
+                    <TextStyleAxis tag="1869640570" axisValue="14" id="32:283"/>
+                    <TextStyleAxis tag="2003265652" axisValue="400" id="32:284"/>
+                </TextStylePaint>
+                <TextValueRun styleId="32:280" text="- File or Assets instead of Font
+- Enum configure
+- Mouse wheel scroll
+- Slider script
+" id="32:285"/>
+            </Text>
+            <LayoutComponentStyle edgeConstraints="16" layoutWidthScaleType="fill" id="32:287"/>
+        </LayoutComponent>
+        <Fill fillRule="clockwise" id="32:268">
+            <SolidColor colorValue="FF282828" id="32:269"/>
+        </Fill>
+        <LayoutComponentStyle gapVertical="8" flexDirectionValue="column" id="32:270"/>
+        <StateMachine name="State Machine 1" id="32:272">
+            <StateMachineLayer name="Layer 1" id="32:273">
+                <AnyState x="400" id="32:274"/>
+                <ExitState x="480" id="32:275"/>
+                <EntryState id="32:276">
+                    <StateTransition stateToId="32:277" id="32:278"/>
+                </EntryState>
+                <AnimationState animationId="32:271" x="160" id="32:277"/>
+            </StateMachineLayer>
+        </StateMachine>
+        <LinearAnimation name="Timeline 1" exportNameValue="export" id="32:271"/>
+    </Artboard>
+    <Artboard defaultStateMachineId="38:154" viewModelId="38:1303" viewModelInstanceId="38:1304" isComponent="true" spaceId="1:34092" clip="true" width="320" height="30" styleId="38:2" x="1005" y="884" name="ParamNumber" id="38:1">
+        <Joystick x="-0.29966331" posX="148.5" posY="47.396729" width="297" height="0" handleSourceId="38:1406" id="38:1468">
+            <DataBindContext sourcePathIds="38:1303-6:34591" propertyKey="299" direction="true" converterId="38:1470" id="38:1473"/>
+        </Joystick>
+        <LayoutComponent width="320" height="872" styleId="38:16" id="38:3">
+            <LayoutComponent width="20" height="15" styleId="38:5" name="ParamName" id="38:4">
+                <Fill fillRule="clockwise" id="38:6">
+                    <SolidColor colorValue="FF2752B0" id="38:7"/>
+                </Fill>
+                <Text id="38:8">
+                    <TextStylePaint fontAssetId="1:32921" familyName="Inter" styleName="SemiBold" id="38:9">
+                        <Fill fillRule="clockwise" id="38:10">
+                            <SolidColor colorValue="FF000000" id="38:11"/>
+                        </Fill>
+                        <TextStyleAxis tag="1869640570" axisValue="14" id="38:12"/>
+                        <TextStyleAxis tag="2003265652" axisValue="600" id="38:13"/>
+                        <DataBindContext sourcePathIds="3:34117-21:9" propertyKey="279" nameBased="true" id="38:246"/>
+                    </TextStylePaint>
+                    <TextValueRun styleId="38:9" text="isDark" id="38:14">
+                        <DataBindContext sourcePathIds="38:1303-38:1331" propertyKey="268" id="38:247"/>
+                    </TextValueRun>
+                    <LayoutParticipant width="20" layoutWidthScaleType="hug" layoutHeightScaleType="hug" id="38:15"/>
+                </Text>
+                <LayoutComponentStyle paddingLeft="6" paddingRight="6" layoutAlignmentType="center" intrinsicallySizedValue="true" cornerRadiusTL="6" layoutWidthScaleType="hug" id="38:5"/>
+            </LayoutComponent>
+            <LayoutComponent width="20" height="15" styleId="38:30" name="Number" id="38:29">
+                <Fill fillRule="clockwise" id="38:31">
+                    <SolidColor colorValue="402752B0" id="38:32"/>
+                </Fill>
+                <Text id="38:33">
+                    <TextStylePaint fontAssetId="1:32921" familyName="Inter" styleName="Regular" id="38:34">
+                        <Fill fillRule="clockwise" id="38:35">
+                            <SolidColor colorValue="FF2752B0" id="38:36"/>
+                        </Fill>
+                        <TextStyleAxis tag="1869640570" axisValue="14" id="38:37"/>
+                        <TextStyleAxis tag="2003265652" axisValue="400" id="38:38"/>
+                        <DataBindContext sourcePathIds="3:34117-21:9" propertyKey="279" nameBased="true" id="38:249"/>
+                    </TextStylePaint>
+                    <TextValueRun styleId="38:34" text="69" id="38:39">
+                        <DataBindContext sourcePathIds="38:1303-6:34591" propertyKey="268" converterId="1:33763" id="38:1337"/>
+                    </TextValueRun>
+                    <TextValueRun styleId="38:34" text=" : " name="Run 2" id="38:40"/>
+                    <TextValueRun styleId="38:34" text="0" name="Run 3" id="38:41">
+                        <DataBindContext sourcePathIds="38:1303-6:34607" propertyKey="268" converterId="1:33763" id="38:1338"/>
+                    </TextValueRun>
+                    <TextValueRun styleId="38:34" text=" - " name="Run 4" id="38:42"/>
+                    <TextValueRun styleId="38:34" text="100" name="Run 5" id="38:43">
+                        <DataBindContext sourcePathIds="38:1303-6:34623" propertyKey="268" converterId="1:33763" id="38:1339"/>
+                    </TextValueRun>
+                    <LayoutParticipant width="20" layoutWidthScaleType="hug" layoutHeightScaleType="hug" id="38:44"/>
+                </Text>
+                <LayoutComponentStyle paddingLeft="6" paddingRight="6" layoutAlignmentType="center" intrinsicallySizedValue="true" cornerRadiusTL="6" layoutWidthScaleType="hug" id="38:30"/>
+            </LayoutComponent>
+            <Fill fillRule="clockwise" isVisible="false" id="38:93">
+                <SolidColor colorValue="402752B0" id="38:94"/>
+            </Fill>
+            <LayoutComponentStyle gapHorizontal="4" intrinsicallySizedValue="true" cornerRadiusTL="6" layoutWidthScaleType="fill" layoutHeightScaleType="hug" id="38:16"/>
+        </LayoutComponent>
+        <LayoutComponent width="140" height="7" styleId="38:1347" id="38:1346">
+            <LayoutComponent width="15" height="15" styleId="38:1407" isTargetOpaque="true" x="104" id="38:1406">
+                <LayoutComponentStyle paddingLeft="4" paddingRight="4" edgeConstraints="16" intrinsicallySizedValue="true" cornerRadiusTL="6" layoutWidthScaleType="hug" layoutHeightScaleType="hug" id="38:1407"/>
+                <Fill fillRule="clockwise" id="38:1408">
+                    <SolidColor colorValue="FF2752B0" id="38:1409"/>
+                </Fill>
+                <Text isTargetOpaque="true" name="ValueSlider" id="38:1358">
+                    <TextStylePaint fontAssetId="1:32921" familyName="Inter" styleName="Regular" id="38:1359">
+                        <Fill fillRule="clockwise" id="38:1360">
+                            <SolidColor colorValue="FF000000" id="38:1361"/>
+                        </Fill>
+                        <TextStyleAxis tag="1869640570" axisValue="14" id="38:1362"/>
+                        <TextStyleAxis tag="2003265652" axisValue="400" id="38:1363"/>
+                        <DataBindContext sourcePathIds="3:34117-21:9" propertyKey="279" nameBased="true" id="38:1370"/>
+                    </TextStylePaint>
+                    <TextValueRun styleId="38:1359" text="69" id="38:1364">
+                        <DataBindContext sourcePathIds="38:1303-6:34591" propertyKey="268" converterId="1:33763" id="38:1371"/>
+                    </TextValueRun>
+                    <LayoutParticipant width="20" layoutWidthScaleType="hug" layoutHeightScaleType="hug" id="38:1369"/>
+                    <GridItemPlacement id="38:1422"/>
+                </Text>
+                <GridItemPlacement id="38:1424"/>
+                <TranslationConstraint minValueY="19" maxValueY="19" minY="true" maxY="true" maxValue="297" offset="true" doesCopy="false" min="true" max="true" id="38:1467"/>
+            </LayoutComponent>
+            <LayoutComponent width="14" height="15" styleId="38:1421" id="38:1420">
+                <LayoutComponent width="14" height="15" styleId="38:1436" name="Layout Min" id="38:1427">
+                    <Text name="ValueMin" id="38:1428">
+                        <TextStylePaint fontAssetId="1:32921" familyName="Inter" styleName="Regular" id="38:1429">
+                            <Fill fillRule="clockwise" id="38:1430">
+                                <SolidColor colorValue="FF2752B0" id="38:1431"/>
+                            </Fill>
+                            <TextStyleAxis tag="1869640570" axisValue="14" id="38:1432"/>
+                            <TextStyleAxis tag="2003265652" axisValue="400" id="38:1433"/>
+                            <DataBindContext sourcePathIds="3:34117-21:9" propertyKey="279" nameBased="true" id="38:1437"/>
+                        </TextStylePaint>
+                        <TextValueRun styleId="38:1429" text="0" id="38:1434">
+                            <DataBindContext sourcePathIds="38:1303-6:34607" propertyKey="268" converterId="1:33763" id="38:1438"/>
+                        </TextValueRun>
+                        <LayoutParticipant width="20" layoutWidthScaleType="hug" layoutHeightScaleType="hug" id="38:1435"/>
+                    </Text>
+                    <LayoutComponentStyle edgeConstraints="16" intrinsicallySizedValue="true" layoutWidthScaleType="hug" layoutHeightScaleType="hug" id="38:1436"/>
+                </LayoutComponent>
+                <LayoutComponent width="14" height="15" styleId="38:1426" name="Layout Max" id="38:1425">
+                    <Text name="ValueMax" id="38:1410">
+                        <TextStylePaint fontAssetId="1:32921" familyName="Inter" styleName="Regular" id="38:1411">
+                            <Fill fillRule="clockwise" id="38:1412">
+                                <SolidColor colorValue="FF2752B0" id="38:1413"/>
+                            </Fill>
+                            <TextStyleAxis tag="1869640570" axisValue="14" id="38:1414"/>
+                            <TextStyleAxis tag="2003265652" axisValue="400" id="38:1415"/>
+                            <DataBindContext sourcePathIds="3:34117-21:9" propertyKey="279" nameBased="true" id="38:1418"/>
+                        </TextStylePaint>
+                        <TextValueRun styleId="38:1411" text="69" id="38:1416">
+                            <DataBindContext sourcePathIds="38:1303-6:34623" propertyKey="268" converterId="1:33763" id="38:1419"/>
+                        </TextValueRun>
+                        <LayoutParticipant width="20" layoutWidthScaleType="hug" layoutHeightScaleType="hug" id="38:1417"/>
+                    </Text>
+                    <LayoutComponentStyle edgeConstraints="16" intrinsicallySizedValue="true" layoutWidthScaleType="hug" layoutHeightScaleType="hug" id="38:1426"/>
+                </LayoutComponent>
+                <LayoutComponentStyle paddingLeft="4" paddingRight="4" edgeConstraints="16" layoutAlignmentType="spaceBetweenStart" intrinsicallySizedValue="true" layoutWidthScaleType="fill" layoutHeightScaleType="hug" id="38:1421"/>
+                <GridItemPlacement id="38:1423"/>
+            </LayoutComponent>
+            <LayoutComponentStyle edgeConstraints="16" layoutAlignmentType="spaceBetweenStart" intrinsicallySizedValue="true" layoutTypeValue="stack" cornerRadiusTL="6" layoutWidthScaleType="fill" layoutHeightScaleType="hug" id="38:1347"/>
+            <Fill fillRule="clockwise" id="38:1349">
+                <SolidColor colorValue="402752B0" id="38:1350"/>
+            </Fill>
+        </LayoutComponent>
+        <LayoutComponentStyle gapVertical="4" flexDirectionValue="column" intrinsicallySizedValue="true" layoutWidthScaleType="fill" layoutHeightScaleType="hug" id="38:2"/>
+        <StateMachine name="State Machine 1" id="38:154">
+            <StateMachineListener targetId="38:1406" name="Layout" id="38:1463">
+                <ListenerInputType listenerTypeValue="drag" id="38:1464"/>
+                <ListenerAlignTarget targetId="38:1406" preserveOffset="true" id="38:1465"/>
+            </StateMachineListener>
+            <StateMachineLayer name="booleanSwitcher" id="38:177">
+                <EntryState id="38:185"/>
+                <ExitState x="480" id="38:186"/>
+                <AnyState x="400" id="38:187"/>
+            </StateMachineLayer>
+        </StateMachine>
+    </Artboard>
+    <Artboard defaultStateMachineId="38:414" viewModelId="38:1305" viewModelInstanceId="38:1306" isComponent="true" spaceId="1:34092" clip="true" width="320" height="30" styleId="38:354" x="1005" y="953" name="ParamFile" id="38:261">
+        <LayoutComponent width="320" height="872" styleId="38:353" id="38:262">
+            <LayoutComponent width="20" height="15" styleId="38:274" name="ParamName" id="38:263">
+                <Fill fillRule="clockwise" id="38:264">
+                    <SolidColor colorValue="FF3C27FF" id="38:265"/>
+                </Fill>
+                <Text id="38:266">
+                    <TextStylePaint fontAssetId="1:32921" familyName="Inter" styleName="SemiBold" id="38:267">
+                        <Fill fillRule="clockwise" id="38:268">
+                            <SolidColor colorValue="FF000000" id="38:269"/>
+                        </Fill>
+                        <TextStyleAxis tag="1869640570" axisValue="14" id="38:270"/>
+                        <TextStyleAxis tag="2003265652" axisValue="600" id="38:271"/>
+                        <DataBindContext sourcePathIds="3:34117-21:9" propertyKey="279" nameBased="true" id="38:506"/>
+                    </TextStylePaint>
+                    <TextValueRun styleId="38:267" text="isDark" id="38:272">
+                        <DataBindContext sourcePathIds="38:1305-38:1329" propertyKey="268" id="38:507"/>
+                    </TextValueRun>
+                    <LayoutParticipant width="20" layoutWidthScaleType="hug" layoutHeightScaleType="hug" id="38:273"/>
+                </Text>
+                <LayoutComponentStyle paddingLeft="6" paddingRight="6" layoutAlignmentType="center" intrinsicallySizedValue="true" cornerRadiusTL="6" layoutWidthScaleType="hug" id="38:274"/>
+            </LayoutComponent>
+            <LayoutComponent width="20" height="15" styleId="38:314" name="Font" id="38:303">
+                <Fill fillRule="clockwise" id="38:304">
+                    <SolidColor colorValue="403C27FF" id="38:305"/>
+                </Fill>
+                <Text id="38:306">
+                    <TextStylePaint fontAssetId="1:32921" familyName="Inter" styleName="Regular" id="38:307">
+                        <Fill fillRule="clockwise" id="38:308">
+                            <SolidColor colorValue="FF3C27FF" id="38:309"/>
+                        </Fill>
+                        <TextStyleAxis tag="1869640570" axisValue="14" id="38:310"/>
+                        <TextStyleAxis tag="2003265652" axisValue="400" id="38:311"/>
+                        <DataBindContext sourcePathIds="3:34117-21:9" propertyKey="279" nameBased="true" id="38:513"/>
+                    </TextStylePaint>
+                    <TextValueRun styleId="38:307" text="NovemberLC-Bold" id="38:312">
+                        <DataBindContext sourcePathIds="38:1305-6:34671" propertyKey="268" id="38:1336"/>
+                    </TextValueRun>
+                    <LayoutParticipant width="20" layoutWidthScaleType="hug" layoutHeightScaleType="hug" id="38:313"/>
+                </Text>
+                <LayoutComponentStyle paddingLeft="6" paddingRight="6" layoutAlignmentType="center" intrinsicallySizedValue="true" cornerRadiusTL="6" layoutWidthScaleType="hug" id="38:314"/>
+            </LayoutComponent>
+            <Fill fillRule="clockwise" isVisible="false" id="38:351">
+                <SolidColor colorValue="403C27FF" id="38:352"/>
+            </Fill>
+            <LayoutComponentStyle gapHorizontal="4" intrinsicallySizedValue="true" cornerRadiusTL="6" layoutWidthScaleType="fill" layoutHeightScaleType="hug" id="38:353"/>
+        </LayoutComponent>
+        <LayoutComponentStyle flexDirectionValue="column" intrinsicallySizedValue="true" layoutWidthScaleType="fill" layoutHeightScaleType="hug" id="38:354"/>
+        <StateMachine name="State Machine 1" id="38:414">
+            <StateMachineLayer name="booleanSwitcher" id="38:434">
+                <AnyState x="400" id="38:440"/>
+                <ExitState x="480" id="38:441"/>
+                <EntryState id="38:442"/>
+            </StateMachineLayer>
+        </StateMachine>
+    </Artboard>
+    <Artboard defaultStateMachineId="38:674" viewModelId="38:1307" viewModelInstanceId="38:1308" isComponent="true" spaceId="1:34092" clip="true" width="320" height="30" styleId="38:614" x="1005" y="1007" name="ParamEnum" id="38:521">
+        <LayoutComponent width="320" height="872" styleId="38:613" id="38:522">
+            <LayoutComponent width="20" height="15" styleId="38:534" name="ParamName" id="38:523">
+                <Fill fillRule="clockwise" id="38:524">
+                    <SolidColor colorValue="FF9D3816" id="38:525"/>
+                </Fill>
+                <Text id="38:526">
+                    <TextStylePaint fontAssetId="1:32921" familyName="Inter" styleName="SemiBold" id="38:527">
+                        <Fill fillRule="clockwise" id="38:528">
+                            <SolidColor colorValue="FF000000" id="38:529"/>
+                        </Fill>
+                        <TextStyleAxis tag="1869640570" axisValue="14" id="38:530"/>
+                        <TextStyleAxis tag="2003265652" axisValue="600" id="38:531"/>
+                        <DataBindContext sourcePathIds="3:34117-21:9" propertyKey="279" nameBased="true" id="38:766"/>
+                    </TextStylePaint>
+                    <TextValueRun styleId="38:527" text="isDark" id="38:532">
+                        <DataBindContext sourcePathIds="38:1307-38:1340" propertyKey="268" id="38:767"/>
+                    </TextValueRun>
+                    <LayoutParticipant width="20" layoutWidthScaleType="hug" layoutHeightScaleType="hug" id="38:533"/>
+                </Text>
+                <LayoutComponentStyle paddingLeft="6" paddingRight="6" layoutAlignmentType="center" intrinsicallySizedValue="true" cornerRadiusTL="6" layoutWidthScaleType="hug" id="38:534"/>
+            </LayoutComponent>
+            <LayoutComponent width="20" height="15" styleId="38:586" name="Enum" id="38:575">
+                <Fill fillRule="clockwise" id="38:576">
+                    <SolidColor colorValue="409D3816" id="38:577"/>
+                </Fill>
+                <Text id="38:578">
+                    <TextStylePaint fontAssetId="1:32921" familyName="Inter" styleName="Regular" id="38:579">
+                        <Fill fillRule="clockwise" id="38:580">
+                            <SolidColor colorValue="FF9D3816" id="38:581"/>
+                        </Fill>
+                        <TextStyleAxis tag="1869640570" axisValue="14" id="38:582"/>
+                        <TextStyleAxis tag="2003265652" axisValue="400" id="38:583"/>
+                        <DataBindContext sourcePathIds="3:34117-21:9" propertyKey="279" nameBased="true" id="38:775"/>
+                    </TextStylePaint>
+                    <TextValueRun styleId="38:579" text="Spanish" id="38:584">
+                        <DataBindContext sourcePathIds="38:1307-30:227" propertyKey="268" id="38:1335"/>
+                    </TextValueRun>
+                    <LayoutParticipant width="20" layoutWidthScaleType="hug" layoutHeightScaleType="hug" id="38:585"/>
+                </Text>
+                <LayoutComponentStyle paddingLeft="6" paddingRight="6" layoutAlignmentType="center" intrinsicallySizedValue="true" cornerRadiusTL="6" layoutWidthScaleType="hug" id="38:586"/>
+            </LayoutComponent>
+            <Fill fillRule="clockwise" isVisible="false" id="38:611">
+                <SolidColor colorValue="409D3816" id="38:612"/>
+            </Fill>
+            <LayoutComponentStyle gapHorizontal="4" intrinsicallySizedValue="true" cornerRadiusTL="6" layoutWidthScaleType="fill" layoutHeightScaleType="hug" id="38:613"/>
+        </LayoutComponent>
+        <LayoutComponentStyle flexDirectionValue="column" intrinsicallySizedValue="true" layoutWidthScaleType="fill" layoutHeightScaleType="hug" id="38:614"/>
+        <StateMachine name="State Machine 1" id="38:674">
+            <StateMachineLayer name="booleanSwitcher" id="38:675">
+                <EntryState id="38:676"/>
+                <ExitState x="480" id="38:678"/>
+                <AnyState x="400" id="38:679"/>
+            </StateMachineLayer>
+        </StateMachine>
+    </Artboard>
+    <Artboard defaultStateMachineId="38:934" viewModelId="38:1309" viewModelInstanceId="38:1310" isComponent="true" spaceId="1:34092" clip="true" width="320" height="30" styleId="38:874" x="1005" y="1059" name="ParamString" id="38:781">
+        <LayoutComponent width="320" height="872" styleId="38:873" id="38:782">
+            <LayoutComponent width="20" height="15" styleId="38:794" name="ParamName" id="38:783">
+                <Fill fillRule="clockwise" id="38:784">
+                    <SolidColor colorValue="FF008086" id="38:785"/>
+                </Fill>
+                <Text id="38:786">
+                    <TextStylePaint fontAssetId="1:32921" familyName="Inter" styleName="SemiBold" id="38:787">
+                        <Fill fillRule="clockwise" id="38:788">
+                            <SolidColor colorValue="FF000000" id="38:789"/>
+                        </Fill>
+                        <TextStyleAxis tag="1869640570" axisValue="14" id="38:790"/>
+                        <TextStyleAxis tag="2003265652" axisValue="600" id="38:791"/>
+                        <DataBindContext sourcePathIds="3:34117-21:9" propertyKey="279" nameBased="true" id="38:1026"/>
+                    </TextStylePaint>
+                    <TextValueRun styleId="38:787" text="isDark" id="38:792">
+                        <DataBindContext sourcePathIds="38:1309-38:1325" propertyKey="268" id="38:1027"/>
+                    </TextValueRun>
+                    <LayoutParticipant width="20" layoutWidthScaleType="hug" layoutHeightScaleType="hug" id="38:793"/>
+                </Text>
+                <LayoutComponentStyle paddingLeft="6" paddingRight="6" layoutAlignmentType="center" intrinsicallySizedValue="true" cornerRadiusTL="6" layoutWidthScaleType="hug" id="38:794"/>
+            </LayoutComponent>
+            <LayoutComponent width="20" height="15" styleId="38:870" name="note" id="38:859">
+                <Fill fillRule="clockwise" id="38:860">
+                    <SolidColor colorValue="40008086" id="38:861"/>
+                </Fill>
+                <Text verticalAlignValue="middle" id="38:862">
+                    <TextStylePaint fontSize="10" fontAssetId="1:32921" familyName="Inter" styleName="Regular" id="38:863">
+                        <Fill fillRule="clockwise" id="38:864">
+                            <SolidColor colorValue="FF008086" id="38:865"/>
+                        </Fill>
+                        <TextStyleAxis tag="1869640570" axisValue="14" id="38:866"/>
+                        <TextStyleAxis tag="2003265652" axisValue="400" id="38:867"/>
+                        <DataBindContext sourcePathIds="3:34117-21:9" propertyKey="279" nameBased="true" id="38:1039"/>
+                    </TextStylePaint>
+                    <TextValueRun styleId="38:863" text="Taxt parameter value, that can be quite long sometimes, depends." id="38:868"/>
+                    <LayoutParticipant width="230" layoutWidthScaleType="fill" layoutHeightScaleType="hug" id="38:869"/>
+                </Text>
+                <LayoutComponentStyle paddingLeft="6" paddingRight="6" paddingTop="2" paddingBottom="2" flexBasis="246" flexBasisUnitsValue="points" layoutAlignmentType="center" intrinsicallySizedValue="true" cornerRadiusTL="6" layoutWidthScaleType="fill" layoutHeightScaleType="hug" id="38:870"/>
+            </LayoutComponent>
+            <Fill fillRule="clockwise" isVisible="false" id="38:871">
+                <SolidColor colorValue="40008086" id="38:872"/>
+            </Fill>
+            <LayoutComponentStyle gapHorizontal="4" intrinsicallySizedValue="true" cornerRadiusTL="6" layoutWidthScaleType="fill" layoutHeightScaleType="hug" id="38:873"/>
+        </LayoutComponent>
+        <LayoutComponentStyle flexDirectionValue="column" intrinsicallySizedValue="true" layoutWidthScaleType="fill" layoutHeightScaleType="hug" id="38:874"/>
+        <StateMachine name="State Machine 1" id="38:934">
+            <StateMachineLayer name="booleanSwitcher" id="38:957">
+                <EntryState id="38:963"/>
+                <AnyState x="400" id="38:965"/>
+                <ExitState x="480" id="38:967"/>
+            </StateMachineLayer>
+        </StateMachine>
+    </Artboard>
+    <Artboard defaultStateMachineId="38:1194" viewModelId="38:1311" viewModelInstanceId="38:1312" isComponent="true" spaceId="1:34092" clip="true" width="320" height="30" styleId="38:1134" x="1005" y="1122" name="ParamNote" id="38:1041">
+        <LayoutComponent width="320" height="872" styleId="38:1133" id="38:1042">
+            <LayoutComponent width="20" height="15" styleId="38:1054" name="ParamName" id="38:1043">
+                <Fill fillRule="clockwise" id="38:1044">
+                    <SolidColor colorValue="FF6A6A6A" id="38:1045"/>
+                </Fill>
+                <Text id="38:1046">
+                    <TextStylePaint fontAssetId="1:32921" familyName="Inter" styleName="SemiBold" id="38:1047">
+                        <Fill fillRule="clockwise" id="38:1048">
+                            <SolidColor colorValue="FF000000" id="38:1049"/>
+                        </Fill>
+                        <TextStyleAxis tag="1869640570" axisValue="14" id="38:1050"/>
+                        <TextStyleAxis tag="2003265652" axisValue="600" id="38:1051"/>
+                        <DataBindContext sourcePathIds="3:34117-21:9" propertyKey="279" nameBased="true" id="38:1286"/>
+                    </TextStylePaint>
+                    <TextValueRun styleId="38:1047" text="isDark" id="38:1052">
+                        <DataBindContext sourcePathIds="38:1311-38:1323" propertyKey="268" id="38:1287"/>
+                    </TextValueRun>
+                    <LayoutParticipant width="20" layoutWidthScaleType="hug" layoutHeightScaleType="hug" id="38:1053"/>
+                </Text>
+                <LayoutComponentStyle paddingLeft="6" paddingRight="6" layoutAlignmentType="center" intrinsicallySizedValue="true" cornerRadiusTL="6" layoutWidthScaleType="hug" id="38:1054"/>
+            </LayoutComponent>
+            <LayoutComponent width="20" height="15" styleId="38:1130" name="note" id="38:1119">
+                <Fill fillRule="clockwise" id="38:1120">
+                    <SolidColor colorValue="406B6B6B" id="38:1121"/>
+                </Fill>
+                <Text verticalAlignValue="middle" id="38:1122">
+                    <TextStylePaint fontSize="10" fontAssetId="1:32921" familyName="Inter" styleName="Regular" id="38:1123">
+                        <Fill fillRule="clockwise" id="38:1124">
+                            <SolidColor colorValue="FF6A6A6A" id="38:1125"/>
+                        </Fill>
+                        <TextStyleAxis tag="1869640570" axisValue="14" id="38:1126"/>
+                        <TextStyleAxis tag="2003265652" axisValue="400" id="38:1127"/>
+                        <DataBindContext sourcePathIds="3:34117-21:9" propertyKey="279" nameBased="true" id="38:1299"/>
+                    </TextStylePaint>
+                    <TextValueRun styleId="38:1123" text="This is a note in teh description of the animation that tells important information you need to know about the animation and parameters.
+Useful to share with the developers." id="38:1128">
+                        <DataBindContext sourcePathIds="38:1311-6:34719" propertyKey="268" id="38:1322"/>
+                    </TextValueRun>
+                    <LayoutParticipant width="230" layoutWidthScaleType="fill" layoutHeightScaleType="hug" id="38:1129"/>
+                </Text>
+                <LayoutComponentStyle paddingLeft="6" paddingRight="6" paddingTop="2" paddingBottom="2" flexBasis="246" flexBasisUnitsValue="points" layoutAlignmentType="center" intrinsicallySizedValue="true" cornerRadiusTL="6" layoutWidthScaleType="fill" layoutHeightScaleType="hug" id="38:1130"/>
+            </LayoutComponent>
+            <Fill fillRule="clockwise" isVisible="false" id="38:1131">
+                <SolidColor colorValue="406A6A6A" id="38:1132"/>
+            </Fill>
+            <LayoutComponentStyle gapHorizontal="4" intrinsicallySizedValue="true" cornerRadiusTL="6" layoutWidthScaleType="fill" layoutHeightScaleType="hug" id="38:1133"/>
+        </LayoutComponent>
+        <LayoutComponentStyle flexDirectionValue="column" intrinsicallySizedValue="true" layoutWidthScaleType="fill" layoutHeightScaleType="hug" id="38:1134"/>
+        <StateMachine name="State Machine 1" id="38:1194">
+            <StateMachineLayer name="booleanSwitcher" id="38:1195">
+                <EntryState id="38:1202"/>
+                <AnyState x="400" id="38:1203"/>
+                <ExitState x="480" id="38:1204"/>
+            </StateMachineLayer>
+        </StateMachine>
     </Artboard>
     <ComponentAsset artboardId="1:32890" name="Catalog Interface" id="1:33716"/>
     <ComponentAsset artboardId="1:33749" name="Project76" id="1:33759"/>
@@ -1146,7 +1747,21 @@
     <ComponentAsset artboardId="4:34487" name="ProjectPreviewBlock" id="4:34497"/>
     <ComponentAsset artboardId="6:34881" name="AddProjectForm" id="6:34893"/>
     <ComponentAsset artboardId="3:34207" name="Parameter" id="8:17"/>
+    <CubicEaseInterpolator x1="0.15177473" y1="0.59389669" x2="0.43867508" id="38:244"/>
+    <CubicEaseInterpolator x1="0.15177473" y1="0.59389669" x2="0.43867508" id="38:245"/>
+    <CubicEaseInterpolator x1="0.15177473" y1="0.59389669" x2="0.43867508" id="38:504"/>
+    <CubicEaseInterpolator x1="0.15177473" y1="0.59389669" x2="0.43867508" id="38:505"/>
+    <CubicEaseInterpolator x1="0.15177473" y1="0.59389669" x2="0.43867508" id="38:764"/>
+    <CubicEaseInterpolator x1="0.15177473" y1="0.59389669" x2="0.43867508" id="38:765"/>
+    <CubicEaseInterpolator x1="0.15177473" y1="0.59389669" x2="0.43867508" id="38:1024"/>
+    <CubicEaseInterpolator x1="0.15177473" y1="0.59389669" x2="0.43867508" id="38:1025"/>
+    <CubicEaseInterpolator x1="0.15177473" y1="0.59389669" x2="0.43867508" id="38:1284"/>
+    <CubicEaseInterpolator x1="0.15177473" y1="0.59389669" x2="0.43867508" id="38:1285"/>
     <DataConverterBooleanNegate name="Toggle 1" id="6:34879"/>
+    <DataConverterRangeMapper minInput="-1" name="Range Map 1" id="38:1470">
+        <DataBindContext sourcePathIds="38:1303-6:34607" propertyKey="718" id="38:1471"/>
+        <DataBindContext sourcePathIds="38:1303-6:34623" propertyKey="719" id="38:1472"/>
+    </DataConverterRangeMapper>
     <DataConverterToString round="true" trailingZeros="true" name="Convert to String 1" id="1:33763"/>
     <DataEnumCustom name="ParamType" id="1:33803">
         <DataEnumValue key="Font" id="3:34471"/>
@@ -1159,6 +1774,61 @@
         <DataEnumValue key="Boolean" id="1:33805"/>
         <DataEnumValue key="Number" id="1:33804"/>
     </DataEnumCustom>
+    <DataFolder name="Params" id="38:1313">
+        <ViewModel defaultInstanceId="38:1312" name="NoteVM" id="38:1311">
+            <ViewModelPropertyString name="name" id="38:1323"/>
+            <ViewModelPropertyString name="value" id="6:34719"/>
+            <ViewModelInstance exports="true" id="38:1312">
+                <ViewModelInstanceString propertyValue="This is a note in teh description of the animation that tells important information you need to know about the animation and parameters.
+Useful to share with the developers." viewModelPropertyId="6:34719" id="38:1321"/>
+                <ViewModelInstanceString propertyValue="note" viewModelPropertyId="38:1323" id="38:1324"/>
+            </ViewModelInstance>
+        </ViewModel>
+        <ViewModel defaultInstanceId="38:1310" name="StringVM" id="38:1309">
+            <ViewModelPropertyString name="name" id="38:1325"/>
+            <ViewModelPropertyString name="value" id="30:148"/>
+            <ViewModelInstance exports="true" id="38:1310">
+                <ViewModelInstanceString propertyValue="Taxt parameter value, that can be quite long sometimes, depends." viewModelPropertyId="30:148" id="38:1317"/>
+                <ViewModelInstanceString propertyValue="cardText" viewModelPropertyId="38:1325" id="38:1326"/>
+            </ViewModelInstance>
+        </ViewModel>
+        <ViewModel defaultInstanceId="38:1308" name="EnumVM" id="38:1307">
+            <ViewModelPropertyString name="name" id="38:1340"/>
+            <ViewModelPropertyString name="value" id="30:227"/>
+            <ViewModelInstance exports="true" id="38:1308">
+                <ViewModelInstanceString propertyValue="Spanish" viewModelPropertyId="30:227" id="38:1314"/>
+                <ViewModelInstanceString propertyValue="Language" viewModelPropertyId="38:1340" id="38:1341"/>
+            </ViewModelInstance>
+        </ViewModel>
+        <ViewModel defaultInstanceId="38:1306" name="FileVM" id="38:1305">
+            <ViewModelPropertyString name="name" id="38:1329"/>
+            <ViewModelPropertyString name="value" id="6:34671"/>
+            <ViewModelInstance exports="true" id="38:1306">
+                <ViewModelInstanceString propertyValue="NovemberLC-Bold" viewModelPropertyId="6:34671" id="38:1315"/>
+                <ViewModelInstanceString propertyValue="Font1" viewModelPropertyId="38:1329" id="38:1330"/>
+            </ViewModelInstance>
+        </ViewModel>
+        <ViewModel defaultInstanceId="38:1304" name="NumberVM" id="38:1303">
+            <ViewModelPropertyString name="name" id="38:1331"/>
+            <ViewModelPropertyNumber name="value" id="6:34591"/>
+            <ViewModelPropertyNumber name="valueMin" id="6:34607"/>
+            <ViewModelPropertyNumber name="valueMax" id="6:34623"/>
+            <ViewModelInstance exports="true" id="38:1304">
+                <ViewModelInstanceNumber propertyValue="75" viewModelPropertyId="6:34591" id="38:1318"/>
+                <ViewModelInstanceNumber viewModelPropertyId="6:34607" id="38:1319"/>
+                <ViewModelInstanceNumber propertyValue="100" viewModelPropertyId="6:34623" id="38:1320"/>
+                <ViewModelInstanceString propertyValue="stressPercent" viewModelPropertyId="38:1331" id="38:1332"/>
+            </ViewModelInstance>
+        </ViewModel>
+        <ViewModel defaultInstanceId="38:1302" name="BooleanVM" id="38:1301">
+            <ViewModelPropertyString name="name" id="38:1333"/>
+            <ViewModelPropertyBoolean name="value" id="6:34639"/>
+            <ViewModelInstance exports="true" id="38:1302">
+                <ViewModelInstanceBoolean viewModelPropertyId="6:34639" id="38:1316"/>
+                <ViewModelInstanceString propertyValue="isDark" viewModelPropertyId="38:1333" id="38:1334"/>
+            </ViewModelInstance>
+        </ViewModel>
+    </DataFolder>
     <FontAsset file="Inter.ttf" isCustom="false" assetId="4228759" name="Inter" id="1:32921"/>
     <FontAsset file="Inter.ttf" isCustom="false" assetId="4228759" name="Inter" id="1:32932"/>
     <FontAsset file="Inter.ttf" isCustom="false" assetId="4228759" name="Inter" id="1:32943"/>
@@ -1166,6 +1836,19 @@
     <FontAsset file="Inter.ttf" isCustom="false" assetId="4228759" name="Inter" id="1:32975"/>
     <FontAsset file="Inter.ttf" isCustom="false" assetId="4228759" name="Inter" id="1:32988"/>
     <FontAsset file="Inter.ttf" isCustom="false" assetId="4228759" name="Inter" id="1:33001"/>
+    <FontAsset file="Intel One Mono.ttf" isCustom="false" assetId="4228757" name="Intel One Mono" id="20:1"/>
+    <FontAsset file="Inter Tight.ttf" isCustom="false" assetId="4228761" name="Inter Tight" id="20:3"/>
+    <FontAsset file="Roboto Mono.ttf" isCustom="false" assetId="4230199" name="Roboto Mono" id="21:47"/>
+    <FontAsset file="Oxygen Mono.ttf" isCustom="false" assetId="4229811" name="Oxygen Mono" id="22:50"/>
+    <FontAsset file="Reddit Mono.ttf" isCustom="false" assetId="4230165" name="Reddit Mono" id="22:51"/>
+    <FontAsset file="JetBrains Mono.ttf" isCustom="false" assetId="4228795" name="JetBrains Mono" id="22:53"/>
+    <FontAsset file="Victor Mono.ttf" isCustom="false" assetId="4230766" name="Victor Mono" id="22:55"/>
+    <FontAsset file="IBM Plex Mono.ttf" isCustom="false" assetId="4228527" name="IBM Plex Mono" id="22:57"/>
+    <FontAsset file="Roboto.ttf" isCustom="false" assetId="4230194" name="Roboto" id="22:58"/>
+    <FontAsset file="Rubik.ttf" isCustom="false" assetId="4230227" name="Rubik" id="23:61"/>
+    <FontAsset file="Manrope.ttf" isCustom="false" assetId="4229200" name="Manrope" id="23:63"/>
+    <FontAsset file="IBM Plex Sans.ttf" isCustom="false" assetId="4228533" name="IBM Plex Sans" id="23:65"/>
+    <FontAsset file="PT Sans.ttf" isCustom="false" assetId="4230089" name="PT Sans" id="23:68"/>
     <LibraryAsset libraryId="592" assetId="1" name="Text Input" id="7:34961">
         <LibraryArtboard name="TextInput" componentId="2:45" groupId="7:34961" id="7:34962">
             <LibraryStateMachine componentId="2:98" name="TextInputStateMachine" id="7:34971"/>
@@ -1179,38 +1862,38 @@
             <LibraryLinearAnimation componentId="6:60" name="VerticalAlignmentBottom" id="7:34970"/>
         </LibraryArtboard>
         <LibraryViewModel componentId="2:16" defaultInstanceId="7:34977" viewModelType="textInput" name="TextInputViewModel" id="7:34976">
-            <LibraryViewModelPropertyColor componentId="0:145" componentProps="1" displayName="Placeholder Color" name="placeholderColor" id="7:34982"/>
-            <LibraryViewModelPropertyString componentId="0:142" componentProps="1" displayName="Placeholder Text" name="placeholderText" id="7:34980"/>
+            <LibraryViewModelPropertyColor componentId="0:145" input="true" displayName="Placeholder Color" name="placeholderColor" id="7:34982"/>
+            <LibraryViewModelPropertyString componentId="0:142" input="true" displayName="Placeholder Text" name="placeholderText" id="7:34980"/>
             <LibraryViewModelPropertyBoolean componentId="0:50" name="_isFocused" id="7:34984"/>
-            <LibraryViewModelPropertyBoolean componentId="0:1" componentProps="1" displayName="Obscured" name="isObscured" id="7:34978"/>
-            <LibraryViewModelPropertyEnumSystem componentId="1:139" enumId="0:0" componentProps="1" displayName="Horizontal Alignment" name="horizontalAlignment" id="7:35006"/>
-            <LibraryViewModelPropertyBoolean componentId="1:134" componentProps="1" displayName="Link Corners" name="linkCorners" id="7:35004"/>
-            <LibraryViewModelPropertyNumber componentId="1:116" componentProps="1" displayName="Corner Left Top" name="cornerLeftTop" id="7:34996"/>
-            <LibraryViewModelPropertyNumber componentId="1:119" componentProps="1" displayName="Corner Right Top" name="cornerRightTop" id="7:34998"/>
-            <LibraryViewModelPropertyNumber componentId="1:122" componentProps="1" displayName="Corner Right Bottom" name="cornerRightBottom" id="7:35000"/>
-            <LibraryViewModelPropertyNumber componentId="1:125" componentProps="1" displayName="Corner Left Bottom" name="cornerLeftBottom" id="7:35002"/>
-            <LibraryViewModelPropertyNumber componentId="1:113" componentProps="1" displayName="Stroke Width" name="strokeWidth" id="7:34994"/>
-            <LibraryViewModelPropertyColor componentId="1:110" componentProps="1" displayName="Stroke Color" name="strokeColor" id="7:34992"/>
-            <LibraryViewModelPropertyNumber componentId="1:92" componentProps="1" displayName="Left Padding" name="leftPadding" id="7:35008"/>
-            <LibraryViewModelPropertyNumber componentId="1:95" componentProps="1" displayName="Top Padding" name="topPadding" id="7:35010"/>
-            <LibraryViewModelPropertyNumber componentId="1:98" componentProps="1" displayName="Right Padding" name="rightPadding" id="7:35012"/>
-            <LibraryViewModelPropertyNumber componentId="1:101" componentProps="1" displayName="Bottom Padding" name="bottomPadding" id="7:34990"/>
-            <LibraryViewModelPropertyEnumSystem componentId="2:169" enumType="verticalTextAlign" enumId="0:0" componentProps="1" displayName="Vertical Alignment" name="verticalAlignment" id="7:35014"/>
-            <LibraryViewModelPropertyString componentId="2:20" componentProps="3" displayName="Value" name="text" id="7:35018"/>
-            <LibraryViewModelPropertyAssetFont componentId="2:22" componentProps="1" displayName="Font" name="font" id="7:35020"/>
-            <LibraryViewModelPropertyNumber componentId="2:25" componentProps="1" displayName="Font Size" name="fontSize" id="7:35022"/>
+            <LibraryViewModelPropertyBoolean componentId="0:1" input="true" displayName="Obscured" name="isObscured" id="7:34978"/>
+            <LibraryViewModelPropertyEnumSystem componentId="1:139" enumId="0:0" input="true" displayName="Horizontal Alignment" name="horizontalAlignment" id="7:35006"/>
+            <LibraryViewModelPropertyBoolean componentId="1:134" input="true" displayName="Link Corners" name="linkCorners" id="7:35004"/>
+            <LibraryViewModelPropertyNumber componentId="1:116" input="true" displayName="Corner Left Top" name="cornerLeftTop" id="7:34996"/>
+            <LibraryViewModelPropertyNumber componentId="1:119" input="true" displayName="Corner Right Top" name="cornerRightTop" id="7:34998"/>
+            <LibraryViewModelPropertyNumber componentId="1:122" input="true" displayName="Corner Right Bottom" name="cornerRightBottom" id="7:35000"/>
+            <LibraryViewModelPropertyNumber componentId="1:125" input="true" displayName="Corner Left Bottom" name="cornerLeftBottom" id="7:35002"/>
+            <LibraryViewModelPropertyNumber componentId="1:113" input="true" displayName="Stroke Width" name="strokeWidth" id="7:34994"/>
+            <LibraryViewModelPropertyColor componentId="1:110" input="true" displayName="Stroke Color" name="strokeColor" id="7:34992"/>
+            <LibraryViewModelPropertyNumber componentId="1:92" input="true" displayName="Left Padding" name="leftPadding" id="7:35008"/>
+            <LibraryViewModelPropertyNumber componentId="1:95" input="true" displayName="Top Padding" name="topPadding" id="7:35010"/>
+            <LibraryViewModelPropertyNumber componentId="1:98" input="true" displayName="Right Padding" name="rightPadding" id="7:35012"/>
+            <LibraryViewModelPropertyNumber componentId="1:101" input="true" displayName="Bottom Padding" name="bottomPadding" id="7:34990"/>
+            <LibraryViewModelPropertyEnumSystem componentId="2:169" enumType="verticalTextAlign" enumId="0:0" input="true" displayName="Vertical Alignment" name="verticalAlignment" id="7:35014"/>
+            <LibraryViewModelPropertyString componentId="2:20" input="true" output="true" displayName="Value" name="text" id="7:35018"/>
+            <LibraryViewModelPropertyAssetFont componentId="2:22" input="true" displayName="Font" name="font" id="7:35020"/>
+            <LibraryViewModelPropertyNumber componentId="2:25" input="true" displayName="Font Size" name="fontSize" id="7:35022"/>
             <LibraryViewModelPropertyNumber componentId="2:171" name="_fontWeight" id="7:35016"/>
-            <LibraryViewModelPropertyColor componentId="2:27" componentProps="1" displayName="Text" name="textColor" id="7:35024"/>
-            <LibraryViewModelPropertyColor componentId="2:29" componentProps="1" displayName="Background" name="backgroundColor" id="7:35026"/>
-            <LibraryViewModelPropertyColor componentId="2:31" componentProps="1" displayName="Cursor" name="cursorColor" id="7:35028"/>
-            <LibraryViewModelPropertyColor componentId="2:33" componentProps="1" displayName="Selection" name="selectionColor" id="7:35030"/>
-            <LibraryViewModelPropertyNumber componentId="2:35" componentProps="1" displayName="Select Radius" name="selectionRadius" id="7:35032"/>
-            <LibraryViewModelPropertyBoolean componentId="2:37" componentProps="1" displayName="Multiline" name="multiline" id="7:35034"/>
+            <LibraryViewModelPropertyColor componentId="2:27" input="true" displayName="Text" name="textColor" id="7:35024"/>
+            <LibraryViewModelPropertyColor componentId="2:29" input="true" displayName="Background" name="backgroundColor" id="7:35026"/>
+            <LibraryViewModelPropertyColor componentId="2:31" input="true" displayName="Cursor" name="cursorColor" id="7:35028"/>
+            <LibraryViewModelPropertyColor componentId="2:33" input="true" displayName="Selection" name="selectionColor" id="7:35030"/>
+            <LibraryViewModelPropertyNumber componentId="2:35" input="true" displayName="Select Radius" name="selectionRadius" id="7:35032"/>
+            <LibraryViewModelPropertyBoolean componentId="2:37" input="true" displayName="Multiline" name="multiline" id="7:35034"/>
             <LibraryViewModelPropertyEnumSystem componentId="2:39" enumType="scrollDirection" enumId="0:0" name="scrollDirection" id="7:35036"/>
             <LibraryViewModelPropertyEnumSystem componentId="2:41" enumType="layoutScaleType" enumId="0:0" name="_widthScaleType" id="7:35038"/>
-            <LibraryViewModelPropertyTrigger componentId="2:43" componentProps="1" displayName="Focus" name="focus" id="7:35040"/>
-            <LibraryViewModelPropertyNumber componentId="0:6" componentProps="1" displayName="Max Characters" name="maxCharacters" id="7:34986"/>
-            <LibraryViewModelPropertyNumber componentId="0:7" componentProps="1" displayName="Max Lines" name="maxLines" id="7:34988"/>
+            <LibraryViewModelPropertyTrigger componentId="2:43" input="true" displayName="Focus" name="focus" id="7:35040"/>
+            <LibraryViewModelPropertyNumber componentId="0:6" input="true" displayName="Max Characters" name="maxCharacters" id="7:34986"/>
+            <LibraryViewModelPropertyNumber componentId="0:7" input="true" displayName="Max Lines" name="maxLines" id="7:34988"/>
             <ViewModelInstance name="Instance" id="7:34977">
                 <ViewModelInstanceBoolean viewModelPropertyId="7:34978" id="7:34979"/>
                 <ViewModelInstanceString propertyValue="placeholder" viewModelPropertyId="7:34980" id="7:34981"/>
@@ -1257,6 +1940,7 @@
         <ViewModelPropertyTrigger name="openDetails" id="8:2"/>
         <ViewModelPropertyString name="checkedLabel" id="8:9"/>
         <ViewModelPropertyBoolean name="checked" id="6:34856"/>
+        <ViewModelPropertyBoolean name="checkBoxHover" id="36:77"/>
         <ViewModelPropertyBoolean name="selected" id="3:34170"/>
         <ViewModelPropertyNumber name="number" id="1:33719"/>
         <ViewModelPropertyString name="name" id="1:33721"/>
@@ -1292,12 +1976,13 @@
             <ViewModelInstanceBoolean viewModelPropertyId="3:34170" id="5:34567"/>
             <ViewModelInstanceBoolean viewModelPropertyId="6:34856" id="6:34857"/>
             <ViewModelInstanceList viewModelPropertyId="6:34895" id="6:34896">
-                <ViewModelInstanceListItem name="List Item 1" viewModelId="1:33797" viewModelInstanceId="1:33798" id="6:34899"/>
+                <ViewModelInstanceListItem name="List Item 1" viewModelId="0:0" viewModelInstanceId="0:0" id="6:34899"/>
             </ViewModelInstanceList>
             <ViewModelInstanceString propertyValue="76" viewModelPropertyId="8:200" id="8:210"/>
             <ViewModelInstanceString propertyValue="v5" viewModelPropertyId="8:201" id="8:211"/>
             <ViewModelInstanceString viewModelPropertyId="8:202" id="8:212"/>
             <ViewModelInstanceString propertyValue="256" viewModelPropertyId="8:203" id="8:213"/>
+            <ViewModelInstanceBoolean viewModelPropertyId="36:77" id="36:78"/>
         </ViewModelInstance>
         <ViewModelInstance exports="true" name="Instance 1" id="5:34546">
             <ViewModelInstanceNumber propertyValue="78" viewModelPropertyId="1:33719" id="5:34547"/>
@@ -1318,12 +2003,13 @@
             <ViewModelInstanceBoolean viewModelPropertyId="3:34170" id="5:34568"/>
             <ViewModelInstanceBoolean viewModelPropertyId="6:34856" id="6:34858"/>
             <ViewModelInstanceList viewModelPropertyId="6:34895" id="6:34897">
-                <ViewModelInstanceListItem name="List Item 1" viewModelId="1:33797" viewModelInstanceId="1:33798" id="6:34900"/>
+                <ViewModelInstanceListItem name="List Item 1" viewModelId="0:0" viewModelInstanceId="0:0" id="6:34900"/>
             </ViewModelInstanceList>
             <ViewModelInstanceString propertyValue="78" viewModelPropertyId="8:200" id="8:220"/>
             <ViewModelInstanceString propertyValue="v3" viewModelPropertyId="8:201" id="8:221"/>
             <ViewModelInstanceString propertyValue="v12" viewModelPropertyId="8:202" id="8:222"/>
             <ViewModelInstanceString propertyValue="1453" viewModelPropertyId="8:203" id="8:223"/>
+            <ViewModelInstanceBoolean viewModelPropertyId="36:77" id="36:79"/>
         </ViewModelInstance>
         <ViewModelInstance exports="true" name="Instance 2" id="5:34569">
             <ViewModelInstanceNumber propertyValue="124" viewModelPropertyId="1:33719" id="5:34570"/>
@@ -1346,12 +2032,13 @@
             <ViewModelInstanceBoolean viewModelPropertyId="3:34170" id="5:34588"/>
             <ViewModelInstanceBoolean viewModelPropertyId="6:34856" id="6:34859"/>
             <ViewModelInstanceList viewModelPropertyId="6:34895" id="6:34898">
-                <ViewModelInstanceListItem name="List Item 1" viewModelId="1:33797" viewModelInstanceId="1:33798" id="6:34901"/>
+                <ViewModelInstanceListItem name="List Item 1" viewModelId="0:0" viewModelInstanceId="0:0" id="6:34901"/>
             </ViewModelInstanceList>
             <ViewModelInstanceString propertyValue="124" viewModelPropertyId="8:200" id="8:230"/>
             <ViewModelInstanceString propertyValue="v25" viewModelPropertyId="8:201" id="8:231"/>
             <ViewModelInstanceString propertyValue="v26" viewModelPropertyId="8:202" id="8:232"/>
             <ViewModelInstanceString propertyValue="475" viewModelPropertyId="8:203" id="8:233"/>
+            <ViewModelInstanceBoolean viewModelPropertyId="36:77" id="36:80"/>
         </ViewModelInstance>
     </ViewModel>
     <ViewModel defaultInstanceId="1:33740" name="ButtonVM" id="1:33739">
@@ -1360,8 +2047,8 @@
         <ViewModelPropertyBoolean name="active" id="1:33747"/>
         <ViewModelPropertyBoolean name="pressed" id="1:33745"/>
         <ViewModelPropertyBoolean name="hover" id="1:33743"/>
-        <ViewModelPropertyColor componentProps="1" name="buttonColor" id="3:34194"/>
-        <ViewModelPropertyString componentProps="1" name="buttonName" id="1:33741"/>
+        <ViewModelPropertyColor input="true" name="buttonColor" id="3:34194"/>
+        <ViewModelPropertyString input="true" name="buttonName" id="1:33741"/>
         <ViewModelInstance exports="true" name="Push all" id="10:300">
             <ViewModelInstanceString propertyValue="Git Push All" viewModelPropertyId="1:33741" id="10:301"/>
             <ViewModelInstanceNumber viewModelPropertyId="9:206" id="10:302"/>
@@ -1419,99 +2106,6 @@
             <ViewModelInstanceColor propertyValue="FF4B8F02" viewModelPropertyId="3:34194" id="3:34206"/>
             <ViewModelInstanceNumber viewModelPropertyId="9:206" id="10:439"/>
             <ViewModelInstanceTrigger viewModelPropertyId="9:204" id="10:651"/>
-        </ViewModelInstance>
-    </ViewModel>
-    <ViewModel defaultInstanceId="1:33798" name="ParameterVM" id="1:33797">
-        <ViewModelPropertyString name="configuredDefault" id="10:350"/>
-        <ViewModelPropertyString name="rawToken" id="10:351"/>
-        <ViewModelPropertyString name="kind" id="10:352"/>
-        <ViewModelPropertyString name="noteProp" id="6:34719"/>
-        <ViewModelPropertyString name="fontProp" id="6:34671"/>
-        <ViewModelPropertyBoolean name="booleanProp" id="6:34639"/>
-        <ViewModelPropertyNumber name="numberProp" id="6:34591"/>
-        <ViewModelPropertyNumber name="numberPropMin" id="6:34607"/>
-        <ViewModelPropertyNumber name="numberPropMax" id="6:34623"/>
-        <ViewModelPropertyEnumCustom enumId="1:33803" componentProps="1" name="paramType" id="1:33810"/>
-        <ViewModelPropertyString componentProps="1" name="paramName" id="1:33799"/>
-        <ViewModelInstance exports="true" name="Preview" id="1:33798">
-            <ViewModelInstanceString propertyValue="Preview" viewModelPropertyId="1:33799" id="1:33800"/>
-            <ViewModelInstanceEnum propertyValue="1:33997" playbackValue="1:33997" viewModelPropertyId="1:33810" id="1:33811"/>
-            <ViewModelInstanceNumber viewModelPropertyId="6:34591" id="6:34599"/>
-            <ViewModelInstanceNumber viewModelPropertyId="6:34607" id="6:34615"/>
-            <ViewModelInstanceNumber viewModelPropertyId="6:34623" id="6:34631"/>
-            <ViewModelInstanceBoolean viewModelPropertyId="6:34639" id="6:34647"/>
-            <ViewModelInstanceString propertyValue="Initial value" viewModelPropertyId="6:34671" id="6:34679"/>
-            <ViewModelInstanceString propertyValue="Initial value" viewModelPropertyId="6:34719" id="6:34727"/>
-        </ViewModelInstance>
-        <ViewModelInstance exports="true" name="Trigger" id="1:33827">
-            <ViewModelInstanceString propertyValue="Trigger" viewModelPropertyId="1:33799" id="1:33828"/>
-            <ViewModelInstanceEnum propertyValue="1:33998" playbackValue="1:33998" viewModelPropertyId="1:33810" id="1:33830"/>
-            <ViewModelInstanceNumber viewModelPropertyId="6:34591" id="6:34600"/>
-            <ViewModelInstanceNumber viewModelPropertyId="6:34607" id="6:34616"/>
-            <ViewModelInstanceNumber viewModelPropertyId="6:34623" id="6:34632"/>
-            <ViewModelInstanceBoolean viewModelPropertyId="6:34639" id="6:34648"/>
-            <ViewModelInstanceString propertyValue="Initial value" viewModelPropertyId="6:34671" id="6:34680"/>
-            <ViewModelInstanceString propertyValue="Initial value" viewModelPropertyId="6:34719" id="6:34728"/>
-        </ViewModelInstance>
-        <ViewModelInstance exports="true" name="Number" id="1:33831">
-            <ViewModelInstanceString propertyValue="daysAmount" viewModelPropertyId="1:33799" id="1:33832"/>
-            <ViewModelInstanceEnum propertyValue="1:33804" playbackValue="1:33804" viewModelPropertyId="1:33810" id="1:33834"/>
-            <ViewModelInstanceNumber viewModelPropertyId="6:34591" id="6:34601"/>
-            <ViewModelInstanceNumber viewModelPropertyId="6:34607" id="6:34617"/>
-            <ViewModelInstanceNumber viewModelPropertyId="6:34623" id="6:34633"/>
-            <ViewModelInstanceBoolean viewModelPropertyId="6:34639" id="6:34649"/>
-            <ViewModelInstanceString propertyValue="Initial value" viewModelPropertyId="6:34671" id="6:34681"/>
-            <ViewModelInstanceString propertyValue="Initial value" viewModelPropertyId="6:34719" id="6:34729"/>
-        </ViewModelInstance>
-        <ViewModelInstance exports="true" name="Boolean" id="1:33835">
-            <ViewModelInstanceString propertyValue="Boolean" viewModelPropertyId="1:33799" id="1:33836"/>
-            <ViewModelInstanceEnum propertyValue="1:33805" playbackValue="1:33805" viewModelPropertyId="1:33810" id="1:33838"/>
-            <ViewModelInstanceNumber viewModelPropertyId="6:34591" id="6:34602"/>
-            <ViewModelInstanceNumber viewModelPropertyId="6:34607" id="6:34618"/>
-            <ViewModelInstanceNumber viewModelPropertyId="6:34623" id="6:34634"/>
-            <ViewModelInstanceBoolean viewModelPropertyId="6:34639" id="6:34650"/>
-            <ViewModelInstanceString propertyValue="Initial value" viewModelPropertyId="6:34671" id="6:34682"/>
-            <ViewModelInstanceString propertyValue="Initial value" viewModelPropertyId="6:34719" id="6:34730"/>
-        </ViewModelInstance>
-        <ViewModelInstance exports="true" name="String" id="1:33839">
-            <ViewModelInstanceString propertyValue="String" viewModelPropertyId="1:33799" id="1:33840"/>
-            <ViewModelInstanceEnum propertyValue="1:33806" playbackValue="1:33806" viewModelPropertyId="1:33810" id="1:33842"/>
-            <ViewModelInstanceNumber viewModelPropertyId="6:34591" id="6:34603"/>
-            <ViewModelInstanceNumber viewModelPropertyId="6:34607" id="6:34619"/>
-            <ViewModelInstanceNumber viewModelPropertyId="6:34623" id="6:34635"/>
-            <ViewModelInstanceBoolean viewModelPropertyId="6:34639" id="6:34651"/>
-            <ViewModelInstanceString propertyValue="Initial value" viewModelPropertyId="6:34671" id="6:34683"/>
-            <ViewModelInstanceString propertyValue="Initial value" viewModelPropertyId="6:34719" id="6:34731"/>
-        </ViewModelInstance>
-        <ViewModelInstance exports="true" name="Enum" id="1:33843">
-            <ViewModelInstanceString propertyValue="language" viewModelPropertyId="1:33799" id="1:33844"/>
-            <ViewModelInstanceEnum propertyValue="1:33807" playbackValue="1:33807" viewModelPropertyId="1:33810" id="1:33846"/>
-            <ViewModelInstanceNumber viewModelPropertyId="6:34591" id="6:34604"/>
-            <ViewModelInstanceNumber viewModelPropertyId="6:34607" id="6:34620"/>
-            <ViewModelInstanceNumber viewModelPropertyId="6:34623" id="6:34636"/>
-            <ViewModelInstanceBoolean viewModelPropertyId="6:34639" id="6:34652"/>
-            <ViewModelInstanceString propertyValue="Initial value" viewModelPropertyId="6:34671" id="6:34684"/>
-            <ViewModelInstanceString propertyValue="Initial value" viewModelPropertyId="6:34719" id="6:34732"/>
-        </ViewModelInstance>
-        <ViewModelInstance exports="true" name="File" id="1:33847">
-            <ViewModelInstanceString propertyValue="NovemberLC-Bold" viewModelPropertyId="1:33799" id="1:33848"/>
-            <ViewModelInstanceEnum propertyValue="1:33808" playbackValue="1:33808" viewModelPropertyId="1:33810" id="1:33850"/>
-            <ViewModelInstanceNumber viewModelPropertyId="6:34591" id="6:34605"/>
-            <ViewModelInstanceNumber viewModelPropertyId="6:34607" id="6:34621"/>
-            <ViewModelInstanceNumber viewModelPropertyId="6:34623" id="6:34637"/>
-            <ViewModelInstanceBoolean viewModelPropertyId="6:34639" id="6:34653"/>
-            <ViewModelInstanceString propertyValue="Initial value" viewModelPropertyId="6:34671" id="6:34685"/>
-            <ViewModelInstanceString propertyValue="Initial value" viewModelPropertyId="6:34719" id="6:34733"/>
-        </ViewModelInstance>
-        <ViewModelInstance exports="true" name="note" id="1:33851">
-            <ViewModelInstanceString propertyValue="Description text" viewModelPropertyId="1:33799" id="1:33852"/>
-            <ViewModelInstanceEnum propertyValue="1:33809" playbackValue="1:33809" viewModelPropertyId="1:33810" id="1:33854"/>
-            <ViewModelInstanceNumber viewModelPropertyId="6:34591" id="6:34606"/>
-            <ViewModelInstanceNumber viewModelPropertyId="6:34607" id="6:34622"/>
-            <ViewModelInstanceNumber viewModelPropertyId="6:34623" id="6:34638"/>
-            <ViewModelInstanceBoolean viewModelPropertyId="6:34639" id="6:34654"/>
-            <ViewModelInstanceString propertyValue="Initial value" viewModelPropertyId="6:34671" id="6:34686"/>
-            <ViewModelInstanceString propertyValue="Initial value" viewModelPropertyId="6:34719" id="6:34734"/>
         </ViewModelInstance>
     </ViewModel>
     <ViewModel defaultInstanceId="3:34116" name="MainVM" id="3:34115">

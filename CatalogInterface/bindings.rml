@@ -62,7 +62,7 @@
                 </ListenerViewModelChange>
             </StateMachineListener>
         </StateMachine>
-        <LinearAnimation name="Unselected" id="10:170">
+        <LinearAnimation name="Unselected" exportNameValue="export" id="10:170">
             <KeyedObject objectId="10:135" id="10:171">
                 <KeyedProperty property="colorValue" id="10:172">
                     <KeyFrameColor value="1A000000" id="10:173"/>
@@ -74,7 +74,7 @@
                 </KeyedProperty>
             </KeyedObject>
         </LinearAnimation>
-        <LinearAnimation name="Selected" id="10:175">
+        <LinearAnimation name="Selected" exportNameValue="export" id="10:175">
             <KeyedObject objectId="10:135" id="10:176">
                 <KeyedProperty property="colorValue" id="10:177">
                     <KeyFrameColor value="4D000000" id="10:178"/>
@@ -87,54 +87,16 @@
             </KeyedObject>
         </LinearAnimation>
     </Artboard>
-    <Artboard defaultStateMachineId="21:33" includeInExport="false" spaceId="1:34092" width="182" height="67" styleId="21:31" y="-313" name="Artboard 1" id="21:28">
-        <Text alignValue="right" x="44" y="27" id="21:40">
-            <TextStylePaint fontSize="24" fontAssetId="23:68" familyName="PT Sans" styleName="Regular" id="21:41">
-                <Fill fillRule="clockwise" id="21:42">
-                    <SolidColor colorValue="FFFFFFFF" id="21:43"/>
-                </Fill>
-            </TextStylePaint>
-            <TextValueRun styleId="21:41" text="text" id="21:46"/>
-        </Text>
-        <Fill fillRule="clockwise" id="21:29">
-            <SolidColor colorValue="FF282828" id="21:30"/>
-        </Fill>
-        <LayoutComponentStyle id="21:31"/>
-        <StateMachine name="State Machine 1" id="21:33">
-            <StateMachineLayer name="Layer 1" id="21:34">
-                <AnyState x="400" id="21:35"/>
-                <ExitState x="480" id="21:36"/>
-                <EntryState id="21:37">
-                    <StateTransition stateToId="21:38" id="21:39"/>
-                </EntryState>
-                <AnimationState animationId="21:32" x="160" id="21:38"/>
-            </StateMachineLayer>
-        </StateMachine>
-        <LinearAnimation name="Timeline 1" id="21:32"/>
-    </Artboard>
     <ComponentAsset artboardId="10:130" name="Set tab" id="10:191"/>
     <DataConverterRangeMapper minInput="0" maxOutput="0.34999999" name="Disabled button appearance" id="9:208"/>
     <ElasticScrollPhysics friction="2.5" speedMultiplier="1.2" constraintId="10:230" name="Catalog list physics" id="10:1"/>
     <ElasticScrollPhysics friction="2.5" speedMultiplier="1.2" constraintId="10:271" name="Parameter list physics" id="10:2"/>
-    <FontAsset file="Intel One Mono.ttf" isCustom="false" assetId="4228757" name="Intel One Mono" id="20:1"/>
-    <FontAsset file="Inter Tight.ttf" isCustom="false" assetId="4228761" name="Inter Tight" id="20:3"/>
-    <FontAsset file="Roboto Mono.ttf" isCustom="false" assetId="4230199" name="Roboto Mono" id="21:47"/>
-    <FontAsset file="Oxygen Mono.ttf" isCustom="false" assetId="4229811" name="Oxygen Mono" id="22:50"/>
-    <FontAsset file="Reddit Mono.ttf" isCustom="false" assetId="4230165" name="Reddit Mono" id="22:51"/>
-    <FontAsset file="JetBrains Mono.ttf" isCustom="false" assetId="4228795" name="JetBrains Mono" id="22:53"/>
-    <FontAsset file="Victor Mono.ttf" isCustom="false" assetId="4230766" name="Victor Mono" id="22:55"/>
-    <FontAsset file="IBM Plex Mono.ttf" isCustom="false" assetId="4228527" name="IBM Plex Mono" id="22:57"/>
-    <FontAsset file="Roboto.ttf" isCustom="false" assetId="4230194" name="Roboto" id="22:58"/>
-    <FontAsset file="Rubik.ttf" isCustom="false" assetId="4230227" name="Rubik" id="23:61"/>
-    <FontAsset file="Manrope.ttf" isCustom="false" assetId="4229200" name="Manrope" id="23:63"/>
-    <FontAsset file="IBM Plex Sans.ttf" isCustom="false" assetId="4228533" name="IBM Plex Sans" id="23:65"/>
-    <FontAsset file="PT Sans.ttf" isCustom="false" assetId="4230089" name="PT Sans" id="23:68"/>
     <ViewModel defaultInstanceId="9:1510" name="StartButtonVM" id="9:1500">
-        <ViewModelPropertyString componentProps="1" name="buttonName" id="9:1501"/>
+        <ViewModelPropertyString input="true" name="buttonName" id="9:1501"/>
         <ViewModelPropertyBoolean name="hover" id="9:1502"/>
         <ViewModelPropertyBoolean name="pressed" id="9:1503"/>
         <ViewModelPropertyBoolean name="active" id="9:1504"/>
-        <ViewModelPropertyColor componentProps="1" name="buttonColor" id="9:1505"/>
+        <ViewModelPropertyColor input="true" name="buttonColor" id="9:1505"/>
         <ViewModelPropertyTrigger name="activate" id="10:3"/>
         <ViewModelPropertyNumber name="dimming" id="10:4"/>
         <ViewModelInstance id="9:1510">
@@ -193,7 +155,14 @@
             <ViewModelInstanceViewModel propertyValue="10:316" viewModelPropertyId="10:16" id="10:28"/>
             <ViewModelInstanceViewModel propertyValue="10:320" viewModelPropertyId="10:17" id="10:29"/>
             <ViewModelInstanceViewModel propertyValue="10:324" viewModelPropertyId="10:18" id="10:30"/>
-            <ViewModelInstanceList viewModelPropertyId="10:13" id="10:612"/>
+            <ViewModelInstanceList viewModelPropertyId="10:13" id="10:612">
+                <ViewModelInstanceListItem name="List Item 1" viewModelId="38:1301" viewModelInstanceId="38:1302" id="29:21"/>
+                <ViewModelInstanceListItem name="List Item 2" viewModelId="38:1303" viewModelInstanceId="38:1304" id="29:22"/>
+                <ViewModelInstanceListItem name="List Item 3" viewModelId="38:1305" viewModelInstanceId="38:1306" id="29:23"/>
+                <ViewModelInstanceListItem name="List Item 4" viewModelId="38:1307" viewModelInstanceId="38:1308" id="29:24"/>
+                <ViewModelInstanceListItem name="List Item 5" viewModelId="38:1309" viewModelInstanceId="38:1310" id="29:25"/>
+                <ViewModelInstanceListItem name="List Item 6" viewModelId="38:1311" viewModelInstanceId="38:1312" id="29:26"/>
+            </ViewModelInstanceList>
             <ViewModelInstanceBoolean viewModelPropertyId="10:19" id="10:613"/>
             <ViewModelInstanceNumber viewModelPropertyId="10:25" id="10:614"/>
             <ViewModelInstanceNumber viewModelPropertyId="10:26" id="10:615"/>
