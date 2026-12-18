@@ -139,6 +139,7 @@ contra2_hmi,,
 94_blackgradient,Black Gradient,
 95_textcards,Text Cards,
 96_handswipe,Hand Swipe,
-97_discountbox,,
-98_cattree_a,,a
-98_cattree_b,,b
+97_discountbox,Discount Box,
+98_cattree_a,Cattree A,a
+98_cattree_b,Cattree B,b
+99_santaleg,Santa Leg,

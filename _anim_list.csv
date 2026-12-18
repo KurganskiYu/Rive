@@ -142,3 +142,4 @@ src,size,preview,params...
 97_discountbox_v2,393x524,393x524,trigger:"start",font:"NovemberLC-Heavy.otf",txt:text1("Up to"),txt:text2("off Premium"),txt:percentNumber("67"),txt:percentSign("%")
 98_cattree_a_v2,393x206,,
 98_cattree_b_v2,457x709,,
+99_santaleg_v2,393x206,,
